@@ -1,0 +1,732 @@
+{
+  "note": "The committee ranks resume; the Power Index ranks predictive strength. Disagreement is not an error by definition, so agreement and future ordering accuracy are reported separately. Pooled future numbers cover finished seasons only and count a game once per release that precedes it.",
+  "cuts": [
+    {
+      "season": 2024,
+      "games_through_week": 12,
+      "committee_release_week": 13,
+      "games_seen": 613,
+      "games_after": 185,
+      "top25_overlap": 21,
+      "rank_correlation_ranked": 0.7247293433870797,
+      "mean_displacement": 8.2,
+      "disagreements": [
+        {
+          "team": "Illinois",
+          "committee": 25,
+          "ours": 71,
+          "gap": 46
+        },
+        {
+          "team": "Missouri",
+          "committee": 23,
+          "ours": 57,
+          "gap": 34
+        },
+        {
+          "team": "Tulane",
+          "committee": 20,
+          "ours": 8,
+          "gap": -12
+        },
+        {
+          "team": "UNLV",
+          "committee": 24,
+          "ours": 36,
+          "gap": 12
+        },
+        {
+          "team": "Arizona State",
+          "committee": 21,
+          "ours": 32,
+          "gap": 11
+        },
+        {
+          "team": "Penn State",
+          "committee": 4,
+          "ours": 12,
+          "gap": 8
+        }
+      ],
+      "ours_top25_unranked_by_committee": [
+        {
+          "team": "Louisville",
+          "ours": 18
+        },
+        {
+          "team": "James Madison",
+          "ours": 20
+        },
+        {
+          "team": "Kansas",
+          "ours": 24
+        },
+        {
+          "team": "Texas State",
+          "ours": 25
+        }
+      ],
+      "future_both_ranked": {
+        "decision": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "iterative_margin": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "committee": {
+          "n": 25.0,
+          "accuracy": 0.64,
+          "hits": 16.0
+        }
+      },
+      "future_either_ranked": {
+        "decision": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "iterative_margin": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "committee": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        }
+      },
+      "our_top12": [
+        "Ohio State",
+        "Notre Dame",
+        "Alabama",
+        "Ole Miss",
+        "Boise State",
+        "Oregon",
+        "Georgia",
+        "Tulane",
+        "Texas",
+        "Miami",
+        "Indiana",
+        "Penn State"
+      ]
+    },
+    {
+      "season": 2024,
+      "games_through_week": 15,
+      "committee_release_week": 16,
+      "games_seen": 751,
+      "games_after": 47,
+      "top25_overlap": 19,
+      "rank_correlation_ranked": 0.7774289530551919,
+      "mean_displacement": 6.32,
+      "disagreements": [
+        {
+          "team": "Missouri",
+          "committee": 19,
+          "ours": 50,
+          "gap": 31
+        },
+        {
+          "team": "Illinois",
+          "committee": 20,
+          "ours": 49,
+          "gap": 29
+        },
+        {
+          "team": "UNLV",
+          "committee": 24,
+          "ours": 35,
+          "gap": 11
+        },
+        {
+          "team": "Iowa State",
+          "committee": 18,
+          "ours": 27,
+          "gap": 9
+        },
+        {
+          "team": "Syracuse",
+          "committee": 21,
+          "ours": 30,
+          "gap": 9
+        },
+        {
+          "team": "Ole Miss",
+          "committee": 14,
+          "ours": 6,
+          "gap": -8
+        }
+      ],
+      "ours_top25_unranked_by_committee": [
+        {
+          "team": "Tulane",
+          "ours": 16
+        },
+        {
+          "team": "Louisville",
+          "ours": 17
+        },
+        {
+          "team": "LSU",
+          "ours": 22
+        },
+        {
+          "team": "Ohio",
+          "ours": 23
+        },
+        {
+          "team": "Virginia Tech",
+          "ours": 24
+        },
+        {
+          "team": "Kansas",
+          "ours": 25
+        }
+      ],
+      "future_both_ranked": {
+        "decision": {
+          "n": 14.0,
+          "accuracy": 0.7142857142857143,
+          "hits": 10.0
+        },
+        "iterative_margin": {
+          "n": 14.0,
+          "accuracy": 0.5714285714285714,
+          "hits": 8.0
+        },
+        "committee": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        }
+      },
+      "future_either_ranked": {
+        "decision": {
+          "n": 22.0,
+          "accuracy": 0.6818181818181818,
+          "hits": 15.0
+        },
+        "iterative_margin": {
+          "n": 22.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 12.0
+        },
+        "committee": {
+          "n": 22.0,
+          "accuracy": 0.5909090909090909,
+          "hits": 13.0
+        }
+      },
+      "our_top12": [
+        "Notre Dame",
+        "Ohio State",
+        "Oregon",
+        "Georgia",
+        "Boise State",
+        "Ole Miss",
+        "Texas",
+        "Alabama",
+        "Penn State",
+        "Indiana",
+        "Tennessee",
+        "Miami"
+      ],
+      "playoff_field": [
+        "Arizona State",
+        "Boise State",
+        "Clemson",
+        "Georgia",
+        "Indiana",
+        "Notre Dame",
+        "Ohio State",
+        "Oregon",
+        "Penn State",
+        "SMU",
+        "Tennessee",
+        "Texas"
+      ],
+      "playoff_in_our_top12": 9,
+      "playoff_our_positions": {
+        "Arizona State": 15,
+        "Boise State": 5,
+        "Clemson": 19,
+        "Georgia": 4,
+        "Indiana": 10,
+        "Notre Dame": 1,
+        "Ohio State": 2,
+        "Oregon": 3,
+        "Penn State": 9,
+        "SMU": 13,
+        "Tennessee": 11,
+        "Texas": 7
+      }
+    },
+    {
+      "season": 2025,
+      "games_through_week": 12,
+      "committee_release_week": 13,
+      "games_seen": 625,
+      "games_after": 183,
+      "top25_overlap": 17,
+      "rank_correlation_ranked": 0.8018493698649837,
+      "mean_displacement": 9.52,
+      "disagreements": [
+        {
+          "team": "Houston",
+          "committee": 23,
+          "ours": 56,
+          "gap": 33
+        },
+        {
+          "team": "Arizona State",
+          "committee": 25,
+          "ours": 58,
+          "gap": 33
+        },
+        {
+          "team": "Georgia Tech",
+          "committee": 16,
+          "ours": 48,
+          "gap": 32
+        },
+        {
+          "team": "Tulane",
+          "committee": 24,
+          "ours": 44,
+          "gap": 20
+        },
+        {
+          "team": "Ole Miss",
+          "committee": 6,
+          "ours": 19,
+          "gap": 13
+        },
+        {
+          "team": "Illinois",
+          "committee": 21,
+          "ours": 34,
+          "gap": 13
+        }
+      ],
+      "ours_top25_unranked_by_committee": [
+        {
+          "team": "North Texas",
+          "ours": 13
+        },
+        {
+          "team": "James Madison",
+          "ours": 14
+        },
+        {
+          "team": "South Florida",
+          "ours": 17
+        },
+        {
+          "team": "Iowa",
+          "ours": 18
+        },
+        {
+          "team": "East Carolina",
+          "ours": 20
+        },
+        {
+          "team": "Louisville",
+          "ours": 23
+        },
+        {
+          "team": "Arizona",
+          "ours": 24
+        },
+        {
+          "team": "Florida State",
+          "ours": 25
+        }
+      ],
+      "future_both_ranked": {
+        "decision": {
+          "n": 23.0,
+          "accuracy": 0.6956521739130435,
+          "hits": 16.0
+        },
+        "iterative_margin": {
+          "n": 23.0,
+          "accuracy": 0.782608695652174,
+          "hits": 18.0
+        },
+        "committee": {
+          "n": 23.0,
+          "accuracy": 0.6086956521739131,
+          "hits": 14.0
+        }
+      },
+      "future_either_ranked": {
+        "decision": {
+          "n": 63.0,
+          "accuracy": 0.7936507936507936,
+          "hits": 50.0
+        },
+        "iterative_margin": {
+          "n": 63.0,
+          "accuracy": 0.8095238095238095,
+          "hits": 51.0
+        },
+        "committee": {
+          "n": 63.0,
+          "accuracy": 0.7301587301587301,
+          "hits": 46.0
+        }
+      },
+      "our_top12": [
+        "Texas Tech",
+        "Indiana",
+        "Notre Dame",
+        "Ohio State",
+        "Utah",
+        "Miami",
+        "Georgia",
+        "Alabama",
+        "Oklahoma",
+        "Oregon",
+        "USC",
+        "BYU"
+      ]
+    },
+    {
+      "season": 2025,
+      "games_through_week": 15,
+      "committee_release_week": 16,
+      "games_seen": 761,
+      "games_after": 47,
+      "top25_overlap": 21,
+      "rank_correlation_ranked": 0.6361321911011407,
+      "mean_displacement": 7.32,
+      "disagreements": [
+        {
+          "team": "Houston",
+          "committee": 21,
+          "ours": 61,
+          "gap": 40
+        },
+        {
+          "team": "Georgia Tech",
+          "committee": 22,
+          "ours": 46,
+          "gap": 24
+        },
+        {
+          "team": "Texas A&M",
+          "committee": 7,
+          "ours": 20,
+          "gap": 13
+        },
+        {
+          "team": "James Madison",
+          "committee": 24,
+          "ours": 11,
+          "gap": -13
+        },
+        {
+          "team": "Virginia",
+          "committee": 19,
+          "ours": 31,
+          "gap": 12
+        },
+        {
+          "team": "Ole Miss",
+          "committee": 6,
+          "ours": 16,
+          "gap": 10
+        }
+      ],
+      "ours_top25_unranked_by_committee": [
+        {
+          "team": "South Florida",
+          "ours": 10
+        },
+        {
+          "team": "SMU",
+          "ours": 19
+        },
+        {
+          "team": "Toledo",
+          "ours": 22
+        },
+        {
+          "team": "Boise State",
+          "ours": 23
+        }
+      ],
+      "future_both_ranked": {
+        "decision": {
+          "n": 14.0,
+          "accuracy": 0.7142857142857143,
+          "hits": 10.0
+        },
+        "iterative_margin": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        },
+        "committee": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        }
+      },
+      "future_either_ranked": {
+        "decision": {
+          "n": 20.0,
+          "accuracy": 0.7,
+          "hits": 14.0
+        },
+        "iterative_margin": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        },
+        "committee": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        }
+      },
+      "our_top12": [
+        "Indiana",
+        "Texas Tech",
+        "Ohio State",
+        "Notre Dame",
+        "Miami",
+        "Georgia",
+        "Oregon",
+        "Vanderbilt",
+        "Alabama",
+        "South Florida",
+        "James Madison",
+        "Utah"
+      ],
+      "playoff_field": [
+        "Alabama",
+        "Georgia",
+        "Indiana",
+        "James Madison",
+        "Miami",
+        "Ohio State",
+        "Oklahoma",
+        "Ole Miss",
+        "Oregon",
+        "Texas A&M",
+        "Texas Tech",
+        "Tulane"
+      ],
+      "playoff_in_our_top12": 8,
+      "playoff_our_positions": {
+        "Alabama": 9,
+        "Georgia": 6,
+        "Indiana": 1,
+        "James Madison": 11,
+        "Miami": 5,
+        "Ohio State": 3,
+        "Oklahoma": 13,
+        "Ole Miss": 16,
+        "Oregon": 7,
+        "Texas A&M": 20,
+        "Texas Tech": 2,
+        "Tulane": 25
+      }
+    },
+    {
+      "season": 2026,
+      "games_through_week": 14,
+      "committee_release_week": 15,
+      "games_seen": 774,
+      "games_after": 9,
+      "top25_overlap": 18,
+      "rank_correlation_ranked": 0.7919412060820609,
+      "mean_displacement": 6.68,
+      "disagreements": [
+        {
+          "team": "Kentucky",
+          "committee": 24,
+          "ours": 56,
+          "gap": 32
+        },
+        {
+          "team": "Florida",
+          "committee": 19,
+          "ours": 37,
+          "gap": 18
+        },
+        {
+          "team": "UCLA",
+          "committee": 15,
+          "ours": 30,
+          "gap": 15
+        },
+        {
+          "team": "Ohio State",
+          "committee": 20,
+          "ours": 7,
+          "gap": -13
+        },
+        {
+          "team": "BYU",
+          "committee": 8,
+          "ours": 20,
+          "gap": 12
+        },
+        {
+          "team": "Oklahoma",
+          "committee": 14,
+          "ours": 26,
+          "gap": 12
+        }
+      ],
+      "ours_top25_unranked_by_committee": [
+        {
+          "team": "New Mexico",
+          "ours": 10
+        },
+        {
+          "team": "Boise State",
+          "ours": 16
+        },
+        {
+          "team": "Liberty",
+          "ours": 17
+        },
+        {
+          "team": "Georgia Southern",
+          "ours": 18
+        },
+        {
+          "team": "LSU",
+          "ours": 19
+        },
+        {
+          "team": "North Dakota State",
+          "ours": 21
+        },
+        {
+          "team": "James Madison",
+          "ours": 24
+        }
+      ],
+      "future_both_ranked": {
+        "decision": {
+          "n": 2.0,
+          "accuracy": 0.0,
+          "hits": 0.0
+        },
+        "iterative_margin": {
+          "n": 2.0,
+          "accuracy": 0.0,
+          "hits": 0.0
+        },
+        "committee": {
+          "n": 2.0,
+          "accuracy": 0.5,
+          "hits": 1.0
+        }
+      },
+      "future_either_ranked": {
+        "decision": {
+          "n": 4.0,
+          "accuracy": 0.5,
+          "hits": 2.0
+        },
+        "iterative_margin": {
+          "n": 4.0,
+          "accuracy": 0.5,
+          "hits": 2.0
+        },
+        "committee": {
+          "n": 4.0,
+          "accuracy": 0.75,
+          "hits": 3.0
+        }
+      },
+      "our_top12": [
+        "Georgia",
+        "Notre Dame",
+        "Wake Forest",
+        "Miami",
+        "Utah",
+        "Texas",
+        "Ohio State",
+        "Indiana",
+        "Texas Tech",
+        "New Mexico",
+        "Tennessee",
+        "Oregon"
+      ],
+      "playoff_field": [
+        "BYU",
+        "Boise State",
+        "Georgia",
+        "Indiana",
+        "Iowa",
+        "Miami",
+        "Notre Dame",
+        "Tennessee",
+        "Texas",
+        "Texas Tech",
+        "Utah",
+        "Wake Forest"
+      ],
+      "playoff_in_our_top12": 9,
+      "playoff_our_positions": {
+        "BYU": 20,
+        "Boise State": 16,
+        "Georgia": 1,
+        "Indiana": 8,
+        "Iowa": 13,
+        "Miami": 4,
+        "Notre Dame": 2,
+        "Tennessee": 11,
+        "Texas": 6,
+        "Texas Tech": 9,
+        "Utah": 5,
+        "Wake Forest": 3
+      }
+    }
+  ],
+  "pooled_future_both_ranked": {
+    "decision": {
+      "n": 76.0,
+      "hits": 53.0,
+      "accuracy": 0.6973684210526315
+    },
+    "iterative_margin": {
+      "n": 76.0,
+      "hits": 50.0,
+      "accuracy": 0.6578947368421053
+    },
+    "committee": {
+      "n": 76.0,
+      "hits": 44.0,
+      "accuracy": 0.5789473684210527
+    }
+  },
+  "pooled_future_either_ranked": {
+    "decision": {
+      "n": 174.0,
+      "hits": 128.0,
+      "accuracy": 0.735632183908046
+    },
+    "iterative_margin": {
+      "n": 174.0,
+      "hits": 123.0,
+      "accuracy": 0.7068965517241379
+    },
+    "committee": {
+      "n": 174.0,
+      "hits": 119.0,
+      "accuracy": 0.6839080459770115
+    }
+  }
+}
