@@ -1,0 +1,1840 @@
+{
+  "season": 2026,
+  "cutoff": "2026-through-2026-12-19",
+  "generated_at": "2026-12-20T06:11:41+00:00",
+  "games": 783,
+  "last_game_date": "2026-12-19",
+  "sigma": 15.5,
+  "home_field": 2.5,
+  "graph": {
+    "random_rounds": 8,
+    "swiss_waves": [
+      6,
+      6
+    ],
+    "degree": 20,
+    "seed": 2026
+  },
+  "model": "google/gemini-decision-2",
+  "gamma": 2.2771496031862184,
+  "order_inconsistency": 0.105060707531064,
+  "residual_mae": 0.058646384667724864,
+  "pairs": 1380,
+  "observations": 2760,
+  "waves": [
+    552,
+    414,
+    414
+  ],
+  "requests": 90,
+  "prompt_tokens": 1403550,
+  "cost_usd": 0.0,
+  "refusals": 0,
+  "seconds": 0.0,
+  "subsampling": {
+    "6": {
+      "correlation": 0.9801974314946369,
+      "rating_mae": 2.920532087839101
+    },
+    "12": {
+      "correlation": 0.9979704836653376,
+      "rating_mae": 1.051943179755602
+    }
+  },
+  "teams": [
+    {
+      "rank": 1,
+      "team": "Georgia",
+      "record": "11-1",
+      "power_index": 29.82,
+      "interval_80": [
+        27.23,
+        30.79
+      ],
+      "win_prob_vs_average": 0.973,
+      "iterative_rank": 1,
+      "iterative_points": 36.21
+    },
+    {
+      "rank": 2,
+      "team": "Notre Dame",
+      "record": "11-1",
+      "power_index": 29.38,
+      "interval_80": [
+        27.52,
+        30.04
+      ],
+      "win_prob_vs_average": 0.971,
+      "iterative_rank": 2,
+      "iterative_points": 32.38
+    },
+    {
+      "rank": 3,
+      "team": "Wake Forest",
+      "record": "11-1",
+      "power_index": 25.52,
+      "interval_80": [
+        23.58,
+        26.26
+      ],
+      "win_prob_vs_average": 0.95,
+      "iterative_rank": 3,
+      "iterative_points": 28.11
+    },
+    {
+      "rank": 4,
+      "team": "Miami",
+      "record": "10-2",
+      "power_index": 24.75,
+      "interval_80": [
+        23.09,
+        25.55
+      ],
+      "win_prob_vs_average": 0.945,
+      "iterative_rank": 5,
+      "iterative_points": 24.77
+    },
+    {
+      "rank": 5,
+      "team": "Texas",
+      "record": "11-3",
+      "power_index": 21.81,
+      "interval_80": [
+        20.45,
+        22.33
+      ],
+      "win_prob_vs_average": 0.92,
+      "iterative_rank": 4,
+      "iterative_points": 25.49
+    },
+    {
+      "rank": 6,
+      "team": "Utah",
+      "record": "12-0",
+      "power_index": 21.75,
+      "interval_80": [
+        20.2,
+        22.57
+      ],
+      "win_prob_vs_average": 0.92,
+      "iterative_rank": 7,
+      "iterative_points": 20.44
+    },
+    {
+      "rank": 7,
+      "team": "Ohio State",
+      "record": "8-4",
+      "power_index": 21.59,
+      "interval_80": [
+        20.13,
+        22.16
+      ],
+      "win_prob_vs_average": 0.918,
+      "iterative_rank": 11,
+      "iterative_points": 17.06
+    },
+    {
+      "rank": 8,
+      "team": "Indiana",
+      "record": "10-3",
+      "power_index": 18.78,
+      "interval_80": [
+        17.37,
+        19.61
+      ],
+      "win_prob_vs_average": 0.887,
+      "iterative_rank": 10,
+      "iterative_points": 17.56
+    },
+    {
+      "rank": 9,
+      "team": "Texas Tech",
+      "record": "10-2",
+      "power_index": 18.06,
+      "interval_80": [
+        16.69,
+        18.78
+      ],
+      "win_prob_vs_average": 0.878,
+      "iterative_rank": 15,
+      "iterative_points": 15.19
+    },
+    {
+      "rank": 10,
+      "team": "Tennessee",
+      "record": "9-3",
+      "power_index": 17.5,
+      "interval_80": [
+        16.44,
+        18.18
+      ],
+      "win_prob_vs_average": 0.871,
+      "iterative_rank": 8,
+      "iterative_points": 18.52
+    },
+    {
+      "rank": 11,
+      "team": "BYU",
+      "record": "10-2",
+      "power_index": 16.71,
+      "interval_80": [
+        15.59,
+        17.22
+      ],
+      "win_prob_vs_average": 0.859,
+      "iterative_rank": 20,
+      "iterative_points": 12.8
+    },
+    {
+      "rank": 12,
+      "team": "New Mexico",
+      "record": "10-2",
+      "power_index": 16.57,
+      "interval_80": [
+        15.33,
+        17.4
+      ],
+      "win_prob_vs_average": 0.857,
+      "iterative_rank": 22,
+      "iterative_points": 12.47
+    },
+    {
+      "rank": 13,
+      "team": "USC",
+      "record": "9-3",
+      "power_index": 16.44,
+      "interval_80": [
+        15.07,
+        17.22
+      ],
+      "win_prob_vs_average": 0.856,
+      "iterative_rank": 14,
+      "iterative_points": 16.51
+    },
+    {
+      "rank": 14,
+      "team": "Iowa",
+      "record": "10-2",
+      "power_index": 16.12,
+      "interval_80": [
+        14.86,
+        16.86
+      ],
+      "win_prob_vs_average": 0.851,
+      "iterative_rank": 13,
+      "iterative_points": 16.78
+    },
+    {
+      "rank": 15,
+      "team": "Oregon",
+      "record": "7-4",
+      "power_index": 15.63,
+      "interval_80": [
+        14.46,
+        16.29
+      ],
+      "win_prob_vs_average": 0.843,
+      "iterative_rank": 27,
+      "iterative_points": 10.8
+    },
+    {
+      "rank": 16,
+      "team": "Georgia Southern",
+      "record": "8-4",
+      "power_index": 15.47,
+      "interval_80": [
+        14.23,
+        16.25
+      ],
+      "win_prob_vs_average": 0.841,
+      "iterative_rank": 16,
+      "iterative_points": 14.23
+    },
+    {
+      "rank": 17,
+      "team": "Liberty",
+      "record": "10-2",
+      "power_index": 15.4,
+      "interval_80": [
+        13.66,
+        16.29
+      ],
+      "win_prob_vs_average": 0.84,
+      "iterative_rank": 9,
+      "iterative_points": 17.63
+    },
+    {
+      "rank": 18,
+      "team": "LSU",
+      "record": "6-5",
+      "power_index": 13.86,
+      "interval_80": [
+        12.76,
+        14.48
+      ],
+      "win_prob_vs_average": 0.814,
+      "iterative_rank": 12,
+      "iterative_points": 16.94
+    },
+    {
+      "rank": 19,
+      "team": "Alabama",
+      "record": "9-3",
+      "power_index": 13.84,
+      "interval_80": [
+        12.51,
+        14.75
+      ],
+      "win_prob_vs_average": 0.814,
+      "iterative_rank": 6,
+      "iterative_points": 20.47
+    },
+    {
+      "rank": 20,
+      "team": "Arizona",
+      "record": "8-3",
+      "power_index": 13.06,
+      "interval_80": [
+        12.02,
+        13.95
+      ],
+      "win_prob_vs_average": 0.8,
+      "iterative_rank": 24,
+      "iterative_points": 11.51
+    },
+    {
+      "rank": 21,
+      "team": "James Madison",
+      "record": "8-3",
+      "power_index": 12.9,
+      "interval_80": [
+        12.03,
+        13.56
+      ],
+      "win_prob_vs_average": 0.797,
+      "iterative_rank": 21,
+      "iterative_points": 12.63
+    },
+    {
+      "rank": 22,
+      "team": "Boise State",
+      "record": "10-3",
+      "power_index": 12.86,
+      "interval_80": [
+        11.37,
+        13.91
+      ],
+      "win_prob_vs_average": 0.797,
+      "iterative_rank": 26,
+      "iterative_points": 10.95
+    },
+    {
+      "rank": 23,
+      "team": "North Dakota State",
+      "record": "9-3",
+      "power_index": 12.75,
+      "interval_80": [
+        11.59,
+        13.95
+      ],
+      "win_prob_vs_average": 0.795,
+      "iterative_rank": 31,
+      "iterative_points": 8.99
+    },
+    {
+      "rank": 24,
+      "team": "Ole Miss",
+      "record": "7-4",
+      "power_index": 12.14,
+      "interval_80": [
+        11.13,
+        12.77
+      ],
+      "win_prob_vs_average": 0.783,
+      "iterative_rank": 18,
+      "iterative_points": 13.65
+    },
+    {
+      "rank": 25,
+      "team": "Wisconsin",
+      "record": "7-4",
+      "power_index": 11.16,
+      "interval_80": [
+        9.87,
+        12.05
+      ],
+      "win_prob_vs_average": 0.764,
+      "iterative_rank": 23,
+      "iterative_points": 12.22
+    },
+    {
+      "rank": 26,
+      "team": "Houston",
+      "record": "8-3",
+      "power_index": 10.64,
+      "interval_80": [
+        9.54,
+        11.52
+      ],
+      "win_prob_vs_average": 0.754,
+      "iterative_rank": 37,
+      "iterative_points": 6.94
+    },
+    {
+      "rank": 27,
+      "team": "Louisville",
+      "record": "7-4",
+      "power_index": 10.55,
+      "interval_80": [
+        9.4,
+        11.49
+      ],
+      "win_prob_vs_average": 0.752,
+      "iterative_rank": 19,
+      "iterative_points": 12.88
+    },
+    {
+      "rank": 28,
+      "team": "Oklahoma",
+      "record": "8-4",
+      "power_index": 10.14,
+      "interval_80": [
+        9.2,
+        10.94
+      ],
+      "win_prob_vs_average": 0.743,
+      "iterative_rank": 44,
+      "iterative_points": 5.44
+    },
+    {
+      "rank": 29,
+      "team": "UCLA",
+      "record": "10-3",
+      "power_index": 9.98,
+      "interval_80": [
+        8.76,
+        11.13
+      ],
+      "win_prob_vs_average": 0.74,
+      "iterative_rank": 17,
+      "iterative_points": 13.96
+    },
+    {
+      "rank": 30,
+      "team": "Washington",
+      "record": "7-4",
+      "power_index": 9.69,
+      "interval_80": [
+        8.56,
+        10.37
+      ],
+      "win_prob_vs_average": 0.734,
+      "iterative_rank": 49,
+      "iterative_points": 3.89
+    },
+    {
+      "rank": 31,
+      "team": "Northwestern",
+      "record": "6-5",
+      "power_index": 8.65,
+      "interval_80": [
+        7.78,
+        9.31
+      ],
+      "win_prob_vs_average": 0.711,
+      "iterative_rank": 30,
+      "iterative_points": 9.18
+    },
+    {
+      "rank": 32,
+      "team": "Nebraska",
+      "record": "6-5",
+      "power_index": 8.56,
+      "interval_80": [
+        7.84,
+        9.1
+      ],
+      "win_prob_vs_average": 0.71,
+      "iterative_rank": 32,
+      "iterative_points": 8.85
+    },
+    {
+      "rank": 33,
+      "team": "Baylor",
+      "record": "5-6",
+      "power_index": 8.3,
+      "interval_80": [
+        7.3,
+        9.01
+      ],
+      "win_prob_vs_average": 0.704,
+      "iterative_rank": 36,
+      "iterative_points": 7.09
+    },
+    {
+      "rank": 34,
+      "team": "North Texas",
+      "record": "8-5",
+      "power_index": 7.72,
+      "interval_80": [
+        6.69,
+        8.43
+      ],
+      "win_prob_vs_average": 0.691,
+      "iterative_rank": 38,
+      "iterative_points": 6.65
+    },
+    {
+      "rank": 35,
+      "team": "Auburn",
+      "record": "7-4",
+      "power_index": 7.72,
+      "interval_80": [
+        6.76,
+        8.5
+      ],
+      "win_prob_vs_average": 0.691,
+      "iterative_rank": 50,
+      "iterative_points": 3.88
+    },
+    {
+      "rank": 36,
+      "team": "Florida",
+      "record": "7-4",
+      "power_index": 7.19,
+      "interval_80": [
+        6.33,
+        7.89
+      ],
+      "win_prob_vs_average": 0.679,
+      "iterative_rank": 35,
+      "iterative_points": 7.24
+    },
+    {
+      "rank": 37,
+      "team": "Oregon State",
+      "record": "6-5",
+      "power_index": 7.12,
+      "interval_80": [
+        6.26,
+        7.63
+      ],
+      "win_prob_vs_average": 0.677,
+      "iterative_rank": 51,
+      "iterative_points": 3.88
+    },
+    {
+      "rank": 38,
+      "team": "Texas State",
+      "record": "6-5",
+      "power_index": 7.04,
+      "interval_80": [
+        5.98,
+        8.07
+      ],
+      "win_prob_vs_average": 0.675,
+      "iterative_rank": 46,
+      "iterative_points": 4.82
+    },
+    {
+      "rank": 39,
+      "team": "Air Force",
+      "record": "8-3",
+      "power_index": 6.94,
+      "interval_80": [
+        6.06,
+        7.87
+      ],
+      "win_prob_vs_average": 0.673,
+      "iterative_rank": 55,
+      "iterative_points": 2.42
+    },
+    {
+      "rank": 40,
+      "team": "Memphis",
+      "record": "7-4",
+      "power_index": 6.73,
+      "interval_80": [
+        5.65,
+        7.46
+      ],
+      "win_prob_vs_average": 0.668,
+      "iterative_rank": 33,
+      "iterative_points": 7.86
+    },
+    {
+      "rank": 41,
+      "team": "Oklahoma State",
+      "record": "7-4",
+      "power_index": 6.71,
+      "interval_80": [
+        5.81,
+        7.62
+      ],
+      "win_prob_vs_average": 0.668,
+      "iterative_rank": 34,
+      "iterative_points": 7.74
+    },
+    {
+      "rank": 42,
+      "team": "Duke",
+      "record": "6-5",
+      "power_index": 6.65,
+      "interval_80": [
+        5.72,
+        7.25
+      ],
+      "win_prob_vs_average": 0.666,
+      "iterative_rank": 28,
+      "iterative_points": 9.84
+    },
+    {
+      "rank": 43,
+      "team": "Penn State",
+      "record": "7-5",
+      "power_index": 6.45,
+      "interval_80": [
+        5.52,
+        7.04
+      ],
+      "win_prob_vs_average": 0.661,
+      "iterative_rank": 25,
+      "iterative_points": 11.26
+    },
+    {
+      "rank": 44,
+      "team": "UConn",
+      "record": "7-5",
+      "power_index": 6.07,
+      "interval_80": [
+        5.23,
+        6.6
+      ],
+      "win_prob_vs_average": 0.652,
+      "iterative_rank": 43,
+      "iterative_points": 5.52
+    },
+    {
+      "rank": 45,
+      "team": "North Carolina",
+      "record": "5-6",
+      "power_index": 5.79,
+      "interval_80": [
+        5.03,
+        6.38
+      ],
+      "win_prob_vs_average": 0.646,
+      "iterative_rank": 47,
+      "iterative_points": 3.96
+    },
+    {
+      "rank": 46,
+      "team": "Toledo",
+      "record": "10-2",
+      "power_index": 5.73,
+      "interval_80": [
+        4.75,
+        6.44
+      ],
+      "win_prob_vs_average": 0.644,
+      "iterative_rank": 40,
+      "iterative_points": 6.2
+    },
+    {
+      "rank": 47,
+      "team": "Jacksonville State",
+      "record": "9-3",
+      "power_index": 5.58,
+      "interval_80": [
+        4.56,
+        6.42
+      ],
+      "win_prob_vs_average": 0.64,
+      "iterative_rank": 52,
+      "iterative_points": 3.5
+    },
+    {
+      "rank": 48,
+      "team": "Tulsa",
+      "record": "7-5",
+      "power_index": 5.12,
+      "interval_80": [
+        4.29,
+        5.94
+      ],
+      "win_prob_vs_average": 0.63,
+      "iterative_rank": 39,
+      "iterative_points": 6.5
+    },
+    {
+      "rank": 49,
+      "team": "Buffalo",
+      "record": "7-5",
+      "power_index": 4.91,
+      "interval_80": [
+        4.08,
+        5.83
+      ],
+      "win_prob_vs_average": 0.624,
+      "iterative_rank": 64,
+      "iterative_points": 0.66
+    },
+    {
+      "rank": 50,
+      "team": "UNLV",
+      "record": "8-4",
+      "power_index": 4.78,
+      "interval_80": [
+        3.88,
+        5.65
+      ],
+      "win_prob_vs_average": 0.621,
+      "iterative_rank": 62,
+      "iterative_points": 0.88
+    },
+    {
+      "rank": 51,
+      "team": "UTSA",
+      "record": "10-2",
+      "power_index": 4.31,
+      "interval_80": [
+        3.33,
+        5.14
+      ],
+      "win_prob_vs_average": 0.61,
+      "iterative_rank": 48,
+      "iterative_points": 3.91
+    },
+    {
+      "rank": 52,
+      "team": "Missouri",
+      "record": "6-5",
+      "power_index": 3.59,
+      "interval_80": [
+        2.87,
+        4.25
+      ],
+      "win_prob_vs_average": 0.591,
+      "iterative_rank": 29,
+      "iterative_points": 9.62
+    },
+    {
+      "rank": 53,
+      "team": "Wyoming",
+      "record": "6-5",
+      "power_index": 3.36,
+      "interval_80": [
+        2.57,
+        4.07
+      ],
+      "win_prob_vs_average": 0.586,
+      "iterative_rank": 94,
+      "iterative_points": -5.04
+    },
+    {
+      "rank": 54,
+      "team": "Army",
+      "record": "6-5",
+      "power_index": 3.22,
+      "interval_80": [
+        2.31,
+        3.74
+      ],
+      "win_prob_vs_average": 0.582,
+      "iterative_rank": 54,
+      "iterative_points": 2.56
+    },
+    {
+      "rank": 55,
+      "team": "Louisiana",
+      "record": "8-3",
+      "power_index": 3.07,
+      "interval_80": [
+        2.22,
+        3.96
+      ],
+      "win_prob_vs_average": 0.579,
+      "iterative_rank": 45,
+      "iterative_points": 4.82
+    },
+    {
+      "rank": 56,
+      "team": "Kentucky",
+      "record": "7-4",
+      "power_index": 2.9,
+      "interval_80": [
+        2.11,
+        3.55
+      ],
+      "win_prob_vs_average": 0.574,
+      "iterative_rank": 57,
+      "iterative_points": 2.22
+    },
+    {
+      "rank": 57,
+      "team": "South Carolina",
+      "record": "5-6",
+      "power_index": 2.87,
+      "interval_80": [
+        2.22,
+        3.36
+      ],
+      "win_prob_vs_average": 0.574,
+      "iterative_rank": 60,
+      "iterative_points": 1.68
+    },
+    {
+      "rank": 58,
+      "team": "Fresno State",
+      "record": "7-6",
+      "power_index": 2.53,
+      "interval_80": [
+        1.69,
+        3.4
+      ],
+      "win_prob_vs_average": 0.565,
+      "iterative_rank": 58,
+      "iterative_points": 1.97
+    },
+    {
+      "rank": 59,
+      "team": "Miami (OH)",
+      "record": "7-4",
+      "power_index": 2.11,
+      "interval_80": [
+        0.99,
+        2.98
+      ],
+      "win_prob_vs_average": 0.554,
+      "iterative_rank": 76,
+      "iterative_points": -2.49
+    },
+    {
+      "rank": 60,
+      "team": "Florida Atlantic",
+      "record": "7-5",
+      "power_index": 1.94,
+      "interval_80": [
+        1.28,
+        2.59
+      ],
+      "win_prob_vs_average": 0.55,
+      "iterative_rank": 69,
+      "iterative_points": -1.05
+    },
+    {
+      "rank": 61,
+      "team": "Western Michigan",
+      "record": "7-4",
+      "power_index": 1.93,
+      "interval_80": [
+        1.02,
+        2.91
+      ],
+      "win_prob_vs_average": 0.549,
+      "iterative_rank": 59,
+      "iterative_points": 1.79
+    },
+    {
+      "rank": 62,
+      "team": "Virginia",
+      "record": "6-5",
+      "power_index": 1.62,
+      "interval_80": [
+        0.68,
+        2.42
+      ],
+      "win_prob_vs_average": 0.542,
+      "iterative_rank": 42,
+      "iterative_points": 5.55
+    },
+    {
+      "rank": 63,
+      "team": "Navy",
+      "record": "4-7",
+      "power_index": 1.48,
+      "interval_80": [
+        0.7,
+        2.28
+      ],
+      "win_prob_vs_average": 0.538,
+      "iterative_rank": 70,
+      "iterative_points": -1.1
+    },
+    {
+      "rank": 64,
+      "team": "Kansas",
+      "record": "3-8",
+      "power_index": 1.35,
+      "interval_80": [
+        0.65,
+        2.03
+      ],
+      "win_prob_vs_average": 0.535,
+      "iterative_rank": 61,
+      "iterative_points": 1.64
+    },
+    {
+      "rank": 65,
+      "team": "TCU",
+      "record": "4-7",
+      "power_index": 0.71,
+      "interval_80": [
+        -0.19,
+        1.55
+      ],
+      "win_prob_vs_average": 0.518,
+      "iterative_rank": 65,
+      "iterative_points": 0.3
+    },
+    {
+      "rank": 66,
+      "team": "South Florida",
+      "record": "6-5",
+      "power_index": 0.5,
+      "interval_80": [
+        -0.49,
+        1.42
+      ],
+      "win_prob_vs_average": 0.513,
+      "iterative_rank": 63,
+      "iterative_points": 0.73
+    },
+    {
+      "rank": 67,
+      "team": "Louisiana Tech",
+      "record": "8-4",
+      "power_index": 0.37,
+      "interval_80": [
+        -0.29,
+        0.98
+      ],
+      "win_prob_vs_average": 0.51,
+      "iterative_rank": 53,
+      "iterative_points": 3.27
+    },
+    {
+      "rank": 68,
+      "team": "Clemson",
+      "record": "7-4",
+      "power_index": 0.03,
+      "interval_80": [
+        -0.94,
+        0.86
+      ],
+      "win_prob_vs_average": 0.501,
+      "iterative_rank": 56,
+      "iterative_points": 2.25
+    },
+    {
+      "rank": 69,
+      "team": "Iowa State",
+      "record": "5-6",
+      "power_index": -0.56,
+      "interval_80": [
+        -1.35,
+        0.2
+      ],
+      "win_prob_vs_average": 0.485,
+      "iterative_rank": 74,
+      "iterative_points": -2.02
+    },
+    {
+      "rank": 70,
+      "team": "Illinois",
+      "record": "5-6",
+      "power_index": -0.84,
+      "interval_80": [
+        -1.94,
+        0.03
+      ],
+      "win_prob_vs_average": 0.478,
+      "iterative_rank": 66,
+      "iterative_points": 0.28
+    },
+    {
+      "rank": 71,
+      "team": "Michigan",
+      "record": "6-6",
+      "power_index": -1.02,
+      "interval_80": [
+        -1.91,
+        -0.13
+      ],
+      "win_prob_vs_average": 0.474,
+      "iterative_rank": 89,
+      "iterative_points": -4.59
+    },
+    {
+      "rank": 72,
+      "team": "Ohio",
+      "record": "7-4",
+      "power_index": -1.17,
+      "interval_80": [
+        -1.96,
+        -0.36
+      ],
+      "win_prob_vs_average": 0.47,
+      "iterative_rank": 72,
+      "iterative_points": -1.68
+    },
+    {
+      "rank": 73,
+      "team": "UCF",
+      "record": "5-6",
+      "power_index": -1.48,
+      "interval_80": [
+        -2.38,
+        -0.5
+      ],
+      "win_prob_vs_average": 0.462,
+      "iterative_rank": 79,
+      "iterative_points": -3.07
+    },
+    {
+      "rank": 74,
+      "team": "SMU",
+      "record": "6-5",
+      "power_index": -1.53,
+      "interval_80": [
+        -2.3,
+        -0.82
+      ],
+      "win_prob_vs_average": 0.461,
+      "iterative_rank": 41,
+      "iterative_points": 5.83
+    },
+    {
+      "rank": 75,
+      "team": "Utah State",
+      "record": "5-6",
+      "power_index": -1.93,
+      "interval_80": [
+        -2.58,
+        -1.08
+      ],
+      "win_prob_vs_average": 0.451,
+      "iterative_rank": 83,
+      "iterative_points": -3.8
+    },
+    {
+      "rank": 76,
+      "team": "Georgia State",
+      "record": "4-7",
+      "power_index": -2.46,
+      "interval_80": [
+        -3.32,
+        -1.42
+      ],
+      "win_prob_vs_average": 0.437,
+      "iterative_rank": 75,
+      "iterative_points": -2.14
+    },
+    {
+      "rank": 77,
+      "team": "Florida State",
+      "record": "4-7",
+      "power_index": -2.57,
+      "interval_80": [
+        -3.5,
+        -1.75
+      ],
+      "win_prob_vs_average": 0.434,
+      "iterative_rank": 71,
+      "iterative_points": -1.65
+    },
+    {
+      "rank": 78,
+      "team": "Kennesaw State",
+      "record": "5-7",
+      "power_index": -3.39,
+      "interval_80": [
+        -4.06,
+        -2.59
+      ],
+      "win_prob_vs_average": 0.413,
+      "iterative_rank": 77,
+      "iterative_points": -2.67
+    },
+    {
+      "rank": 79,
+      "team": "Texas A&M",
+      "record": "3-8",
+      "power_index": -3.4,
+      "interval_80": [
+        -3.99,
+        -2.57
+      ],
+      "win_prob_vs_average": 0.413,
+      "iterative_rank": 68,
+      "iterative_points": -0.8
+    },
+    {
+      "rank": 80,
+      "team": "UAB",
+      "record": "5-6",
+      "power_index": -3.54,
+      "interval_80": [
+        -4.38,
+        -2.68
+      ],
+      "win_prob_vs_average": 0.41,
+      "iterative_rank": 86,
+      "iterative_points": -4.36
+    },
+    {
+      "rank": 81,
+      "team": "Cincinnati",
+      "record": "5-7",
+      "power_index": -3.57,
+      "interval_80": [
+        -4.22,
+        -2.91
+      ],
+      "win_prob_vs_average": 0.409,
+      "iterative_rank": 95,
+      "iterative_points": -5.34
+    },
+    {
+      "rank": 82,
+      "team": "Nevada",
+      "record": "5-6",
+      "power_index": -3.78,
+      "interval_80": [
+        -4.36,
+        -3.06
+      ],
+      "win_prob_vs_average": 0.404,
+      "iterative_rank": 82,
+      "iterative_points": -3.56
+    },
+    {
+      "rank": 83,
+      "team": "South Alabama",
+      "record": "6-6",
+      "power_index": -4.07,
+      "interval_80": [
+        -5.09,
+        -2.99
+      ],
+      "win_prob_vs_average": 0.396,
+      "iterative_rank": 97,
+      "iterative_points": -5.57
+    },
+    {
+      "rank": 84,
+      "team": "Syracuse",
+      "record": "4-7",
+      "power_index": -4.14,
+      "interval_80": [
+        -4.86,
+        -3.24
+      ],
+      "win_prob_vs_average": 0.395,
+      "iterative_rank": 85,
+      "iterative_points": -4.18
+    },
+    {
+      "rank": 85,
+      "team": "Minnesota",
+      "record": "5-6",
+      "power_index": -4.39,
+      "interval_80": [
+        -5.22,
+        -3.56
+      ],
+      "win_prob_vs_average": 0.388,
+      "iterative_rank": 114,
+      "iterative_points": -9.54
+    },
+    {
+      "rank": 86,
+      "team": "Arizona State",
+      "record": "5-6",
+      "power_index": -4.44,
+      "interval_80": [
+        -5.0,
+        -3.68
+      ],
+      "win_prob_vs_average": 0.387,
+      "iterative_rank": 96,
+      "iterative_points": -5.52
+    },
+    {
+      "rank": 87,
+      "team": "West Virginia",
+      "record": "4-7",
+      "power_index": -4.57,
+      "interval_80": [
+        -5.35,
+        -3.76
+      ],
+      "win_prob_vs_average": 0.384,
+      "iterative_rank": 93,
+      "iterative_points": -4.89
+    },
+    {
+      "rank": 88,
+      "team": "Florida International",
+      "record": "4-7",
+      "power_index": -4.6,
+      "interval_80": [
+        -5.42,
+        -3.69
+      ],
+      "win_prob_vs_average": 0.383,
+      "iterative_rank": 81,
+      "iterative_points": -3.55
+    },
+    {
+      "rank": 89,
+      "team": "Colorado",
+      "record": "4-7",
+      "power_index": -4.88,
+      "interval_80": [
+        -5.41,
+        -4.04
+      ],
+      "win_prob_vs_average": 0.376,
+      "iterative_rank": 105,
+      "iterative_points": -7.03
+    },
+    {
+      "rank": 90,
+      "team": "Delaware",
+      "record": "5-6",
+      "power_index": -4.92,
+      "interval_80": [
+        -5.6,
+        -4.25
+      ],
+      "win_prob_vs_average": 0.375,
+      "iterative_rank": 80,
+      "iterative_points": -3.33
+    },
+    {
+      "rank": 91,
+      "team": "San Jos\u00e9 State",
+      "record": "4-8",
+      "power_index": -5.43,
+      "interval_80": [
+        -6.2,
+        -4.37
+      ],
+      "win_prob_vs_average": 0.363,
+      "iterative_rank": 107,
+      "iterative_points": -7.13
+    },
+    {
+      "rank": 92,
+      "team": "Pittsburgh",
+      "record": "5-6",
+      "power_index": -5.57,
+      "interval_80": [
+        -6.27,
+        -4.79
+      ],
+      "win_prob_vs_average": 0.36,
+      "iterative_rank": 67,
+      "iterative_points": -0.56
+    },
+    {
+      "rank": 93,
+      "team": "Central Michigan",
+      "record": "5-6",
+      "power_index": -5.64,
+      "interval_80": [
+        -6.52,
+        -4.51
+      ],
+      "win_prob_vs_average": 0.358,
+      "iterative_rank": 87,
+      "iterative_points": -4.42
+    },
+    {
+      "rank": 94,
+      "team": "Michigan State",
+      "record": "4-8",
+      "power_index": -6.08,
+      "interval_80": [
+        -6.61,
+        -5.31
+      ],
+      "win_prob_vs_average": 0.348,
+      "iterative_rank": 91,
+      "iterative_points": -4.82
+    },
+    {
+      "rank": 95,
+      "team": "San Diego State",
+      "record": "5-7",
+      "power_index": -6.32,
+      "interval_80": [
+        -6.77,
+        -5.61
+      ],
+      "win_prob_vs_average": 0.342,
+      "iterative_rank": 116,
+      "iterative_points": -10.31
+    },
+    {
+      "rank": 96,
+      "team": "Middle Tennessee",
+      "record": "6-5",
+      "power_index": -6.57,
+      "interval_80": [
+        -7.17,
+        -5.92
+      ],
+      "win_prob_vs_average": 0.336,
+      "iterative_rank": 100,
+      "iterative_points": -6.57
+    },
+    {
+      "rank": 97,
+      "team": "East Carolina",
+      "record": "6-5",
+      "power_index": -6.74,
+      "interval_80": [
+        -7.62,
+        -5.82
+      ],
+      "win_prob_vs_average": 0.332,
+      "iterative_rank": 90,
+      "iterative_points": -4.61
+    },
+    {
+      "rank": 98,
+      "team": "Tulane",
+      "record": "6-6",
+      "power_index": -6.9,
+      "interval_80": [
+        -7.53,
+        -6.14
+      ],
+      "win_prob_vs_average": 0.328,
+      "iterative_rank": 109,
+      "iterative_points": -7.68
+    },
+    {
+      "rank": 99,
+      "team": "Virginia Tech",
+      "record": "5-6",
+      "power_index": -7.32,
+      "interval_80": [
+        -7.9,
+        -6.43
+      ],
+      "win_prob_vs_average": 0.318,
+      "iterative_rank": 84,
+      "iterative_points": -3.96
+    },
+    {
+      "rank": 100,
+      "team": "Maryland",
+      "record": "3-8",
+      "power_index": -7.34,
+      "interval_80": [
+        -8.0,
+        -6.56
+      ],
+      "win_prob_vs_average": 0.318,
+      "iterative_rank": 103,
+      "iterative_points": -7.02
+    },
+    {
+      "rank": 101,
+      "team": "App State",
+      "record": "6-5",
+      "power_index": -7.41,
+      "interval_80": [
+        -7.91,
+        -6.8
+      ],
+      "win_prob_vs_average": 0.316,
+      "iterative_rank": 88,
+      "iterative_points": -4.51
+    },
+    {
+      "rank": 102,
+      "team": "Kansas State",
+      "record": "3-8",
+      "power_index": -7.93,
+      "interval_80": [
+        -8.52,
+        -7.17
+      ],
+      "win_prob_vs_average": 0.305,
+      "iterative_rank": 108,
+      "iterative_points": -7.67
+    },
+    {
+      "rank": 103,
+      "team": "Arkansas",
+      "record": "3-8",
+      "power_index": -8.7,
+      "interval_80": [
+        -9.07,
+        -7.93
+      ],
+      "win_prob_vs_average": 0.287,
+      "iterative_rank": 73,
+      "iterative_points": -1.95
+    },
+    {
+      "rank": 104,
+      "team": "Arkansas State",
+      "record": "4-7",
+      "power_index": -8.71,
+      "interval_80": [
+        -9.39,
+        -7.82
+      ],
+      "win_prob_vs_average": 0.287,
+      "iterative_rank": 112,
+      "iterative_points": -9.28
+    },
+    {
+      "rank": 105,
+      "team": "Mississippi State",
+      "record": "4-7",
+      "power_index": -8.73,
+      "interval_80": [
+        -9.34,
+        -7.9
+      ],
+      "win_prob_vs_average": 0.287,
+      "iterative_rank": 92,
+      "iterative_points": -4.88
+    },
+    {
+      "rank": 106,
+      "team": "NC State",
+      "record": "4-7",
+      "power_index": -8.74,
+      "interval_80": [
+        -9.17,
+        -7.6
+      ],
+      "win_prob_vs_average": 0.286,
+      "iterative_rank": 98,
+      "iterative_points": -5.84
+    },
+    {
+      "rank": 107,
+      "team": "Temple",
+      "record": "2-9",
+      "power_index": -9.21,
+      "interval_80": [
+        -9.61,
+        -8.53
+      ],
+      "win_prob_vs_average": 0.276,
+      "iterative_rank": 111,
+      "iterative_points": -9.24
+    },
+    {
+      "rank": 108,
+      "team": "Hawai'i",
+      "record": "4-8",
+      "power_index": -9.33,
+      "interval_80": [
+        -9.76,
+        -8.68
+      ],
+      "win_prob_vs_average": 0.274,
+      "iterative_rank": 110,
+      "iterative_points": -8.72
+    },
+    {
+      "rank": 109,
+      "team": "Marshall",
+      "record": "6-5",
+      "power_index": -9.78,
+      "interval_80": [
+        -10.3,
+        -9.07
+      ],
+      "win_prob_vs_average": 0.264,
+      "iterative_rank": 104,
+      "iterative_points": -7.03
+    },
+    {
+      "rank": 110,
+      "team": "Purdue",
+      "record": "2-9",
+      "power_index": -9.81,
+      "interval_80": [
+        -10.48,
+        -8.84
+      ],
+      "win_prob_vs_average": 0.263,
+      "iterative_rank": 102,
+      "iterative_points": -6.77
+    },
+    {
+      "rank": 111,
+      "team": "Massachusetts",
+      "record": "4-6",
+      "power_index": -9.88,
+      "interval_80": [
+        -10.7,
+        -8.79
+      ],
+      "win_prob_vs_average": 0.262,
+      "iterative_rank": 106,
+      "iterative_points": -7.09
+    },
+    {
+      "rank": 112,
+      "team": "Coastal Carolina",
+      "record": "3-8",
+      "power_index": -10.05,
+      "interval_80": [
+        -10.56,
+        -9.32
+      ],
+      "win_prob_vs_average": 0.258,
+      "iterative_rank": 113,
+      "iterative_points": -9.32
+    },
+    {
+      "rank": 113,
+      "team": "Vanderbilt",
+      "record": "3-8",
+      "power_index": -10.72,
+      "interval_80": [
+        -11.58,
+        -9.63
+      ],
+      "win_prob_vs_average": 0.245,
+      "iterative_rank": 101,
+      "iterative_points": -6.63
+    },
+    {
+      "rank": 114,
+      "team": "Boston College",
+      "record": "4-7",
+      "power_index": -10.95,
+      "interval_80": [
+        -11.66,
+        -9.9
+      ],
+      "win_prob_vs_average": 0.24,
+      "iterative_rank": 99,
+      "iterative_points": -6.45
+    },
+    {
+      "rank": 115,
+      "team": "Washington State",
+      "record": "2-9",
+      "power_index": -11.27,
+      "interval_80": [
+        -11.88,
+        -10.23
+      ],
+      "win_prob_vs_average": 0.234,
+      "iterative_rank": 123,
+      "iterative_points": -13.75
+    },
+    {
+      "rank": 116,
+      "team": "Eastern Michigan",
+      "record": "4-7",
+      "power_index": -12.19,
+      "interval_80": [
+        -12.98,
+        -10.9
+      ],
+      "win_prob_vs_average": 0.216,
+      "iterative_rank": 118,
+      "iterative_points": -12.37
+    },
+    {
+      "rank": 117,
+      "team": "Stanford",
+      "record": "6-5",
+      "power_index": -12.29,
+      "interval_80": [
+        -12.85,
+        -11.45
+      ],
+      "win_prob_vs_average": 0.214,
+      "iterative_rank": 78,
+      "iterative_points": -3.02
+    },
+    {
+      "rank": 118,
+      "team": "Missouri State",
+      "record": "3-8",
+      "power_index": -12.67,
+      "interval_80": [
+        -13.11,
+        -11.81
+      ],
+      "win_prob_vs_average": 0.207,
+      "iterative_rank": 125,
+      "iterative_points": -14.76
+    },
+    {
+      "rank": 119,
+      "team": "Troy",
+      "record": "3-8",
+      "power_index": -12.99,
+      "interval_80": [
+        -13.65,
+        -11.94
+      ],
+      "win_prob_vs_average": 0.201,
+      "iterative_rank": 122,
+      "iterative_points": -13.59
+    },
+    {
+      "rank": 120,
+      "team": "Bowling Green",
+      "record": "3-8",
+      "power_index": -13.12,
+      "interval_80": [
+        -13.66,
+        -12.12
+      ],
+      "win_prob_vs_average": 0.199,
+      "iterative_rank": 126,
+      "iterative_points": -14.95
+    },
+    {
+      "rank": 121,
+      "team": "Rutgers",
+      "record": "2-9",
+      "power_index": -13.23,
+      "interval_80": [
+        -13.87,
+        -12.16
+      ],
+      "win_prob_vs_average": 0.197,
+      "iterative_rank": 120,
+      "iterative_points": -12.94
+    },
+    {
+      "rank": 122,
+      "team": "Southern Miss",
+      "record": "3-8",
+      "power_index": -13.79,
+      "interval_80": [
+        -14.41,
+        -12.59
+      ],
+      "win_prob_vs_average": 0.187,
+      "iterative_rank": 128,
+      "iterative_points": -16.3
+    },
+    {
+      "rank": 123,
+      "team": "New Mexico State",
+      "record": "2-9",
+      "power_index": -13.94,
+      "interval_80": [
+        -14.7,
+        -12.83
+      ],
+      "win_prob_vs_average": 0.184,
+      "iterative_rank": 124,
+      "iterative_points": -14.06
+    },
+    {
+      "rank": 124,
+      "team": "Old Dominion",
+      "record": "2-9",
+      "power_index": -14.14,
+      "interval_80": [
+        -14.62,
+        -13.12
+      ],
+      "win_prob_vs_average": 0.181,
+      "iterative_rank": 129,
+      "iterative_points": -16.56
+    },
+    {
+      "rank": 125,
+      "team": "Western Kentucky",
+      "record": "3-8",
+      "power_index": -14.43,
+      "interval_80": [
+        -14.96,
+        -13.51
+      ],
+      "win_prob_vs_average": 0.176,
+      "iterative_rank": 119,
+      "iterative_points": -12.53
+    },
+    {
+      "rank": 126,
+      "team": "Rice",
+      "record": "1-10",
+      "power_index": -14.75,
+      "interval_80": [
+        -15.59,
+        -13.5
+      ],
+      "win_prob_vs_average": 0.171,
+      "iterative_rank": 117,
+      "iterative_points": -12.17
+    },
+    {
+      "rank": 127,
+      "team": "California",
+      "record": "3-8",
+      "power_index": -15.04,
+      "interval_80": [
+        -15.65,
+        -13.94
+      ],
+      "win_prob_vs_average": 0.166,
+      "iterative_rank": 121,
+      "iterative_points": -13.07
+    },
+    {
+      "rank": 128,
+      "team": "UL Monroe",
+      "record": "2-9",
+      "power_index": -15.74,
+      "interval_80": [
+        -16.43,
+        -14.81
+      ],
+      "win_prob_vs_average": 0.155,
+      "iterative_rank": 132,
+      "iterative_points": -21.2
+    },
+    {
+      "rank": 129,
+      "team": "Ball State",
+      "record": "2-9",
+      "power_index": -16.89,
+      "interval_80": [
+        -17.34,
+        -16.03
+      ],
+      "win_prob_vs_average": 0.138,
+      "iterative_rank": 127,
+      "iterative_points": -16.2
+    },
+    {
+      "rank": 130,
+      "team": "Georgia Tech",
+      "record": "2-9",
+      "power_index": -17.22,
+      "interval_80": [
+        -17.81,
+        -16.12
+      ],
+      "win_prob_vs_average": 0.133,
+      "iterative_rank": 115,
+      "iterative_points": -9.55
+    },
+    {
+      "rank": 131,
+      "team": "Charlotte",
+      "record": "1-10",
+      "power_index": -19.61,
+      "interval_80": [
+        -20.36,
+        -18.3
+      ],
+      "win_prob_vs_average": 0.103,
+      "iterative_rank": 130,
+      "iterative_points": -19.33
+    },
+    {
+      "rank": 132,
+      "team": "Akron",
+      "record": "1-10",
+      "power_index": -20.34,
+      "interval_80": [
+        -20.88,
+        -19.41
+      ],
+      "win_prob_vs_average": 0.095,
+      "iterative_rank": 134,
+      "iterative_points": -22.93
+    },
+    {
+      "rank": 133,
+      "team": "Sam Houston",
+      "record": "0-11",
+      "power_index": -20.83,
+      "interval_80": [
+        -21.6,
+        -19.49
+      ],
+      "win_prob_vs_average": 0.089,
+      "iterative_rank": 131,
+      "iterative_points": -19.82
+    },
+    {
+      "rank": 134,
+      "team": "Kent State",
+      "record": "2-9",
+      "power_index": -21.47,
+      "interval_80": [
+        -22.07,
+        -19.89
+      ],
+      "win_prob_vs_average": 0.083,
+      "iterative_rank": 135,
+      "iterative_points": -24.14
+    },
+    {
+      "rank": 135,
+      "team": "Sacramento State",
+      "record": "1-10",
+      "power_index": -22.27,
+      "interval_80": [
+        -22.95,
+        -20.6
+      ],
+      "win_prob_vs_average": 0.075,
+      "iterative_rank": 137,
+      "iterative_points": -28.79
+    },
+    {
+      "rank": 136,
+      "team": "Northern Illinois",
+      "record": "1-10",
+      "power_index": -22.33,
+      "interval_80": [
+        -23.39,
+        -20.86
+      ],
+      "win_prob_vs_average": 0.075,
+      "iterative_rank": 133,
+      "iterative_points": -22.75
+    },
+    {
+      "rank": 137,
+      "team": "Colorado State",
+      "record": "2-9",
+      "power_index": -23.7,
+      "interval_80": [
+        -24.33,
+        -22.18
+      ],
+      "win_prob_vs_average": 0.063,
+      "iterative_rank": 136,
+      "iterative_points": -25.39
+    },
+    {
+      "rank": 138,
+      "team": "UTEP",
+      "record": "0-11",
+      "power_index": -31.21,
+      "interval_80": [
+        -32.34,
+        -28.19
+      ],
+      "win_prob_vs_average": 0.022,
+      "iterative_rank": 138,
+      "iterative_points": -32.15
+    }
+  ]
+}
