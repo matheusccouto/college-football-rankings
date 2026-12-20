@@ -9,14 +9,16 @@ from college_football_rankings.rankings import Game, win_probability
 from research.decision_model.evaluate import load_committee, load_playoff_fields
 from research.decision_model.model import (
     DecisionClient,
-    Observation,
-    bootstrap_intervals,
-    fit,
     instructions,
-    order_inconsistency,
     random_matching,
     swiss_matching,
     team_states,
+)
+from research.probit import (
+    Observation,
+    bootstrap_intervals,
+    fit,
+    order_inconsistency,
 )
 
 if TYPE_CHECKING:

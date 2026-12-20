@@ -1,0 +1,1045 @@
+{
+  "note": "The committee ranks resume; this ranks predictive strength. Playoff ordering uses the final ranking and finished seasons only, and its sample is tiny enough to read qualitatively.",
+  "cuts": [
+    {
+      "season": 2024,
+      "games_through_week": 12,
+      "teams": 134,
+      "games_seen": 613,
+      "pairs": 1608,
+      "gamma": 0.18627879062808506,
+      "order_inconsistency": 0.025373431807036387,
+      "residual_mae": 0.014977495069920327,
+      "budget": {
+        "training_rows": 5348,
+        "columns": 18,
+        "queries": 3216,
+        "cells": 154152
+      },
+      "top25_overlap": 21,
+      "rank_correlation_ranked": 0.7938461538461539,
+      "mean_displacement": 6.96,
+      "disagreements": [
+        {
+          "team": "Illinois",
+          "committee": 25,
+          "ours": 67
+        },
+        {
+          "team": "Missouri",
+          "committee": 23,
+          "ours": 48
+        },
+        {
+          "team": "BYU",
+          "committee": 14,
+          "ours": 26
+        },
+        {
+          "team": "Tulane",
+          "committee": 20,
+          "ours": 8
+        },
+        {
+          "team": "Arizona State",
+          "committee": 21,
+          "ours": 32
+        },
+        {
+          "team": "Tennessee",
+          "committee": 11,
+          "ours": 20
+        }
+      ],
+      "future_both_ranked": {
+        "tabpfn": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "logistic": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "iterative_prior_scale": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "iterative_margin": {
+          "n": 25.0,
+          "accuracy": 0.68,
+          "hits": 17.0
+        },
+        "committee": {
+          "n": 25.0,
+          "accuracy": 0.64,
+          "hits": 16.0
+        }
+      },
+      "future_either_ranked": {
+        "tabpfn": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "logistic": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "iterative_prior_scale": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "iterative_margin": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        },
+        "committee": {
+          "n": 69.0,
+          "accuracy": 0.7101449275362319,
+          "hits": 49.0
+        }
+      },
+      "our_top12": [
+        "Ohio State",
+        "Notre Dame",
+        "Alabama",
+        "Texas",
+        "Ole Miss",
+        "Indiana",
+        "Oregon",
+        "Tulane",
+        "Penn State",
+        "Miami",
+        "Boise State",
+        "Army"
+      ]
+    },
+    {
+      "season": 2024,
+      "games_through_week": 15,
+      "teams": 134,
+      "games_seen": 751,
+      "pairs": 1608,
+      "gamma": 0.4736743610594667,
+      "order_inconsistency": 0.027182467074471698,
+      "residual_mae": 0.01301035887789162,
+      "budget": {
+        "training_rows": 5348,
+        "columns": 18,
+        "queries": 3216,
+        "cells": 154152
+      },
+      "top25_overlap": 19,
+      "rank_correlation_ranked": 0.7861538461538461,
+      "mean_displacement": 7.52,
+      "disagreements": [
+        {
+          "team": "Illinois",
+          "committee": 20,
+          "ours": 47
+        },
+        {
+          "team": "Missouri",
+          "committee": 19,
+          "ours": 44
+        },
+        {
+          "team": "Syracuse",
+          "committee": 21,
+          "ours": 41
+        },
+        {
+          "team": "BYU",
+          "committee": 17,
+          "ours": 29
+        },
+        {
+          "team": "Iowa State",
+          "committee": 18,
+          "ours": 30
+        },
+        {
+          "team": "Georgia",
+          "committee": 2,
+          "ours": 12
+        }
+      ],
+      "future_both_ranked": {
+        "tabpfn": {
+          "n": 14.0,
+          "accuracy": 0.6428571428571429,
+          "hits": 9.0
+        },
+        "logistic": {
+          "n": 14.0,
+          "accuracy": 0.7142857142857143,
+          "hits": 10.0
+        },
+        "iterative_prior_scale": {
+          "n": 14.0,
+          "accuracy": 0.5714285714285714,
+          "hits": 8.0
+        },
+        "iterative_margin": {
+          "n": 14.0,
+          "accuracy": 0.5714285714285714,
+          "hits": 8.0
+        },
+        "committee": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        }
+      },
+      "future_either_ranked": {
+        "tabpfn": {
+          "n": 22.0,
+          "accuracy": 0.6363636363636364,
+          "hits": 14.0
+        },
+        "logistic": {
+          "n": 22.0,
+          "accuracy": 0.6818181818181818,
+          "hits": 15.0
+        },
+        "iterative_prior_scale": {
+          "n": 22.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 12.0
+        },
+        "iterative_margin": {
+          "n": 22.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 12.0
+        },
+        "committee": {
+          "n": 22.0,
+          "accuracy": 0.5909090909090909,
+          "hits": 13.0
+        }
+      },
+      "our_top12": [
+        "Notre Dame",
+        "Ohio State",
+        "Oregon",
+        "Texas",
+        "Indiana",
+        "Alabama",
+        "Ole Miss",
+        "Miami",
+        "SMU",
+        "Penn State",
+        "Boise State",
+        "Georgia"
+      ],
+      "playoff_field": [
+        "Arizona State",
+        "Boise State",
+        "Clemson",
+        "Georgia",
+        "Indiana",
+        "Notre Dame",
+        "Ohio State",
+        "Oregon",
+        "Penn State",
+        "SMU",
+        "Tennessee",
+        "Texas"
+      ],
+      "playoff_in_our_top12": 9
+    },
+    {
+      "season": 2025,
+      "games_through_week": 12,
+      "teams": 136,
+      "games_seen": 625,
+      "pairs": 1632,
+      "gamma": 0.27635856796216307,
+      "order_inconsistency": 0.019454967260803552,
+      "residual_mae": 0.01172397331076991,
+      "budget": {
+        "training_rows": 5926,
+        "columns": 18,
+        "queries": 3264,
+        "cells": 165420
+      },
+      "top25_overlap": 17,
+      "rank_correlation_ranked": 0.8423076923076923,
+      "mean_displacement": 8.68,
+      "disagreements": [
+        {
+          "team": "Georgia Tech",
+          "committee": 16,
+          "ours": 44
+        },
+        {
+          "team": "Houston",
+          "committee": 23,
+          "ours": 51
+        },
+        {
+          "team": "Tulane",
+          "committee": 24,
+          "ours": 47
+        },
+        {
+          "team": "Arizona State",
+          "committee": 25,
+          "ours": 45
+        },
+        {
+          "team": "Texas",
+          "committee": 17,
+          "ours": 30
+        },
+        {
+          "team": "Ole Miss",
+          "committee": 6,
+          "ours": 18
+        }
+      ],
+      "future_both_ranked": {
+        "tabpfn": {
+          "n": 23.0,
+          "accuracy": 0.7391304347826086,
+          "hits": 17.0
+        },
+        "logistic": {
+          "n": 23.0,
+          "accuracy": 0.7391304347826086,
+          "hits": 17.0
+        },
+        "iterative_prior_scale": {
+          "n": 23.0,
+          "accuracy": 0.782608695652174,
+          "hits": 18.0
+        },
+        "iterative_margin": {
+          "n": 23.0,
+          "accuracy": 0.782608695652174,
+          "hits": 18.0
+        },
+        "committee": {
+          "n": 23.0,
+          "accuracy": 0.6086956521739131,
+          "hits": 14.0
+        }
+      },
+      "future_either_ranked": {
+        "tabpfn": {
+          "n": 63.0,
+          "accuracy": 0.8095238095238095,
+          "hits": 51.0
+        },
+        "logistic": {
+          "n": 63.0,
+          "accuracy": 0.8095238095238095,
+          "hits": 51.0
+        },
+        "iterative_prior_scale": {
+          "n": 63.0,
+          "accuracy": 0.8095238095238095,
+          "hits": 51.0
+        },
+        "iterative_margin": {
+          "n": 63.0,
+          "accuracy": 0.8095238095238095,
+          "hits": 51.0
+        },
+        "committee": {
+          "n": 63.0,
+          "accuracy": 0.7301587301587301,
+          "hits": 46.0
+        }
+      },
+      "our_top12": [
+        "Indiana",
+        "Texas Tech",
+        "Ohio State",
+        "Utah",
+        "Notre Dame",
+        "Oregon",
+        "Miami",
+        "Georgia",
+        "USC",
+        "James Madison",
+        "North Texas",
+        "Alabama"
+      ]
+    },
+    {
+      "season": 2025,
+      "games_through_week": 15,
+      "teams": 136,
+      "games_seen": 761,
+      "pairs": 1632,
+      "gamma": 0.4297129313145524,
+      "order_inconsistency": 0.0203427377889645,
+      "residual_mae": 0.011095722798182312,
+      "budget": {
+        "training_rows": 5926,
+        "columns": 18,
+        "queries": 3264,
+        "cells": 165420
+      },
+      "top25_overlap": 20,
+      "rank_correlation_ranked": 0.5746153846153847,
+      "mean_displacement": 9.2,
+      "disagreements": [
+        {
+          "team": "Georgia Tech",
+          "committee": 22,
+          "ours": 58
+        },
+        {
+          "team": "Houston",
+          "committee": 21,
+          "ours": 55
+        },
+        {
+          "team": "James Madison",
+          "committee": 24,
+          "ours": 9
+        },
+        {
+          "team": "Texas",
+          "committee": 13,
+          "ours": 27
+        },
+        {
+          "team": "North Texas",
+          "committee": 25,
+          "ours": 11
+        },
+        {
+          "team": "Tulane",
+          "committee": 20,
+          "ours": 32
+        }
+      ],
+      "future_both_ranked": {
+        "tabpfn": {
+          "n": 14.0,
+          "accuracy": 0.5714285714285714,
+          "hits": 8.0
+        },
+        "logistic": {
+          "n": 14.0,
+          "accuracy": 0.6428571428571429,
+          "hits": 9.0
+        },
+        "iterative_prior_scale": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        },
+        "iterative_margin": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        },
+        "committee": {
+          "n": 14.0,
+          "accuracy": 0.5,
+          "hits": 7.0
+        }
+      },
+      "future_either_ranked": {
+        "tabpfn": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        },
+        "logistic": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        },
+        "iterative_prior_scale": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        },
+        "iterative_margin": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        },
+        "committee": {
+          "n": 20.0,
+          "accuracy": 0.55,
+          "hits": 11.0
+        }
+      },
+      "our_top12": [
+        "Indiana",
+        "Texas Tech",
+        "Notre Dame",
+        "Ohio State",
+        "Oregon",
+        "Miami",
+        "Utah",
+        "Georgia",
+        "James Madison",
+        "South Florida",
+        "North Texas",
+        "Vanderbilt"
+      ],
+      "playoff_field": [
+        "Alabama",
+        "Georgia",
+        "Indiana",
+        "James Madison",
+        "Miami",
+        "Ohio State",
+        "Oklahoma",
+        "Ole Miss",
+        "Oregon",
+        "Texas A&M",
+        "Texas Tech",
+        "Tulane"
+      ],
+      "playoff_in_our_top12": 7
+    },
+    {
+      "season": 2026,
+      "games_through_week": 14,
+      "teams": 138,
+      "games_seen": 774,
+      "pairs": 1656,
+      "gamma": 0.9138559577862952,
+      "order_inconsistency": 0.037728889529246856,
+      "residual_mae": 0.01077004454679315,
+      "budget": {
+        "training_rows": 6513,
+        "columns": 18,
+        "queries": 3312,
+        "cells": 176850
+      },
+      "top25_overlap": 18,
+      "rank_correlation_ranked": 0.7899999999999999,
+      "mean_displacement": 8.2,
+      "disagreements": [
+        {
+          "team": "Kentucky",
+          "committee": 24,
+          "ours": 60
+        },
+        {
+          "team": "Florida",
+          "committee": 19,
+          "ours": 40
+        },
+        {
+          "team": "Oklahoma",
+          "committee": 14,
+          "ours": 31
+        },
+        {
+          "team": "Washington",
+          "committee": 22,
+          "ours": 39
+        },
+        {
+          "team": "Ohio State",
+          "committee": 20,
+          "ours": 5
+        },
+        {
+          "team": "UCLA",
+          "committee": 15,
+          "ours": 29
+        }
+      ],
+      "future_both_ranked": {
+        "tabpfn": {
+          "n": 2.0,
+          "accuracy": 0.5,
+          "hits": 1.0
+        },
+        "logistic": {
+          "n": 2.0,
+          "accuracy": 0.5,
+          "hits": 1.0
+        },
+        "iterative_prior_scale": {
+          "n": 2.0,
+          "accuracy": 0.0,
+          "hits": 0.0
+        },
+        "iterative_margin": {
+          "n": 2.0,
+          "accuracy": 0.0,
+          "hits": 0.0
+        },
+        "committee": {
+          "n": 2.0,
+          "accuracy": 0.5,
+          "hits": 1.0
+        }
+      },
+      "future_either_ranked": {
+        "tabpfn": {
+          "n": 4.0,
+          "accuracy": 0.75,
+          "hits": 3.0
+        },
+        "logistic": {
+          "n": 4.0,
+          "accuracy": 0.75,
+          "hits": 3.0
+        },
+        "iterative_prior_scale": {
+          "n": 4.0,
+          "accuracy": 0.5,
+          "hits": 2.0
+        },
+        "iterative_margin": {
+          "n": 4.0,
+          "accuracy": 0.5,
+          "hits": 2.0
+        },
+        "committee": {
+          "n": 4.0,
+          "accuracy": 0.75,
+          "hits": 3.0
+        }
+      },
+      "our_top12": [
+        "Georgia",
+        "Notre Dame",
+        "Wake Forest",
+        "Miami",
+        "Ohio State",
+        "Utah",
+        "Texas",
+        "Alabama",
+        "Iowa",
+        "Liberty",
+        "Indiana",
+        "New Mexico"
+      ],
+      "playoff_field": [
+        "BYU",
+        "Boise State",
+        "Georgia",
+        "Indiana",
+        "Iowa",
+        "Miami",
+        "Notre Dame",
+        "Tennessee",
+        "Texas",
+        "Texas Tech",
+        "Utah",
+        "Wake Forest"
+      ],
+      "playoff_in_our_top12": 8
+    }
+  ],
+  "pooled_future_both_ranked": {
+    "tabpfn": {
+      "n": 76.0,
+      "hits": 51.0,
+      "accuracy": 0.6710526315789473
+    },
+    "iterative_margin": {
+      "n": 76.0,
+      "hits": 50.0,
+      "accuracy": 0.6578947368421053
+    },
+    "committee": {
+      "n": 76.0,
+      "hits": 44.0,
+      "accuracy": 0.5789473684210527
+    }
+  },
+  "pooled_future_either_ranked": {
+    "tabpfn": {
+      "n": 174.0,
+      "hits": 125.0,
+      "accuracy": 0.7183908045977011
+    },
+    "iterative_margin": {
+      "n": 174.0,
+      "hits": 123.0,
+      "accuracy": 0.7068965517241379
+    },
+    "committee": {
+      "n": 174.0,
+      "hits": 119.0,
+      "accuracy": 0.6839080459770115
+    }
+  },
+  "playoffs": [
+    {
+      "season": 2024,
+      "games": [
+        {
+          "home": "Notre Dame",
+          "away": "Indiana",
+          "margin": 10,
+          "tabpfn": [
+            1,
+            5
+          ],
+          "committee": [
+            5,
+            8
+          ]
+        },
+        {
+          "home": "Penn State",
+          "away": "SMU",
+          "margin": 28,
+          "tabpfn": [
+            10,
+            9
+          ],
+          "committee": [
+            4,
+            10
+          ]
+        },
+        {
+          "home": "Texas",
+          "away": "Clemson",
+          "margin": 14,
+          "tabpfn": [
+            4,
+            21
+          ],
+          "committee": [
+            3,
+            16
+          ]
+        },
+        {
+          "home": "Ohio State",
+          "away": "Tennessee",
+          "margin": 25,
+          "tabpfn": [
+            2,
+            13
+          ],
+          "committee": [
+            6,
+            7
+          ]
+        },
+        {
+          "home": "Boise State",
+          "away": "Penn State",
+          "margin": -17,
+          "tabpfn": [
+            11,
+            10
+          ],
+          "committee": [
+            9,
+            4
+          ]
+        },
+        {
+          "home": "Arizona State",
+          "away": "Texas",
+          "margin": -8,
+          "tabpfn": [
+            19,
+            4
+          ],
+          "committee": [
+            12,
+            3
+          ]
+        },
+        {
+          "home": "Oregon",
+          "away": "Ohio State",
+          "margin": -20,
+          "tabpfn": [
+            3,
+            2
+          ],
+          "committee": [
+            1,
+            6
+          ]
+        },
+        {
+          "home": "Georgia",
+          "away": "Notre Dame",
+          "margin": -13,
+          "tabpfn": [
+            12,
+            1
+          ],
+          "committee": [
+            2,
+            5
+          ]
+        },
+        {
+          "home": "Penn State",
+          "away": "Notre Dame",
+          "margin": -3,
+          "tabpfn": [
+            10,
+            1
+          ],
+          "committee": [
+            4,
+            5
+          ]
+        },
+        {
+          "home": "Texas",
+          "away": "Ohio State",
+          "margin": -14,
+          "tabpfn": [
+            4,
+            2
+          ],
+          "committee": [
+            3,
+            6
+          ]
+        },
+        {
+          "home": "Notre Dame",
+          "away": "Ohio State",
+          "margin": -11,
+          "tabpfn": [
+            1,
+            2
+          ],
+          "committee": [
+            5,
+            6
+          ]
+        }
+      ],
+      "ordering": {
+        "tabpfn": {
+          "n": 11.0,
+          "accuracy": 0.8181818181818182,
+          "hits": 9.0
+        },
+        "logistic": {
+          "n": 11.0,
+          "accuracy": 0.9090909090909091,
+          "hits": 10.0
+        },
+        "iterative_prior_scale": {
+          "n": 11.0,
+          "accuracy": 0.7272727272727273,
+          "hits": 8.0
+        },
+        "iterative_margin": {
+          "n": 11.0,
+          "accuracy": 0.7272727272727273,
+          "hits": 8.0
+        },
+        "committee": {
+          "n": 11.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 6.0
+        }
+      }
+    },
+    {
+      "season": 2025,
+      "games": [
+        {
+          "home": "Oklahoma",
+          "away": "Alabama",
+          "margin": -10,
+          "tabpfn": [
+            15,
+            20
+          ],
+          "committee": [
+            8,
+            9
+          ]
+        },
+        {
+          "home": "Texas A&M",
+          "away": "Miami",
+          "margin": -7,
+          "tabpfn": [
+            18,
+            6
+          ],
+          "committee": [
+            7,
+            10
+          ]
+        },
+        {
+          "home": "Ole Miss",
+          "away": "Tulane",
+          "margin": 31,
+          "tabpfn": [
+            14,
+            32
+          ],
+          "committee": [
+            6,
+            20
+          ]
+        },
+        {
+          "home": "Oregon",
+          "away": "James Madison",
+          "margin": 17,
+          "tabpfn": [
+            5,
+            9
+          ],
+          "committee": [
+            5,
+            24
+          ]
+        },
+        {
+          "home": "Ohio State",
+          "away": "Miami",
+          "margin": -10,
+          "tabpfn": [
+            4,
+            6
+          ],
+          "committee": [
+            2,
+            10
+          ]
+        },
+        {
+          "home": "Texas Tech",
+          "away": "Oregon",
+          "margin": -23,
+          "tabpfn": [
+            2,
+            5
+          ],
+          "committee": [
+            4,
+            5
+          ]
+        },
+        {
+          "home": "Indiana",
+          "away": "Alabama",
+          "margin": 35,
+          "tabpfn": [
+            1,
+            20
+          ],
+          "committee": [
+            1,
+            9
+          ]
+        },
+        {
+          "home": "Georgia",
+          "away": "Ole Miss",
+          "margin": -5,
+          "tabpfn": [
+            8,
+            14
+          ],
+          "committee": [
+            3,
+            6
+          ]
+        },
+        {
+          "home": "Ole Miss",
+          "away": "Miami",
+          "margin": -4,
+          "tabpfn": [
+            14,
+            6
+          ],
+          "committee": [
+            6,
+            10
+          ]
+        },
+        {
+          "home": "Indiana",
+          "away": "Oregon",
+          "margin": 34,
+          "tabpfn": [
+            1,
+            5
+          ],
+          "committee": [
+            1,
+            5
+          ]
+        },
+        {
+          "home": "Indiana",
+          "away": "Miami",
+          "margin": 6,
+          "tabpfn": [
+            1,
+            6
+          ],
+          "committee": [
+            1,
+            10
+          ]
+        }
+      ],
+      "ordering": {
+        "tabpfn": {
+          "n": 11.0,
+          "accuracy": 0.6363636363636364,
+          "hits": 7.0
+        },
+        "logistic": {
+          "n": 11.0,
+          "accuracy": 0.6363636363636364,
+          "hits": 7.0
+        },
+        "iterative_prior_scale": {
+          "n": 11.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 6.0
+        },
+        "iterative_margin": {
+          "n": 11.0,
+          "accuracy": 0.5454545454545454,
+          "hits": 6.0
+        },
+        "committee": {
+          "n": 11.0,
+          "accuracy": 0.45454545454545453,
+          "hits": 5.0
+        }
+      }
+    }
+  ],
+  "playoff_pooled": {
+    "tabpfn": {
+      "n": 22.0,
+      "hits": 16.0
+    },
+    "iterative_margin": {
+      "n": 22.0,
+      "hits": 14.0
+    },
+    "committee": {
+      "n": 22.0,
+      "hits": 11.0
+    }
+  }
+}

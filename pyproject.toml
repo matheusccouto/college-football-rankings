@@ -15,7 +15,10 @@ dependencies = [
 ]
 
 [dependency-groups]
-research = ["numpy>=2.0"]
+research = [
+    "numpy>=2.0",
+    "tabpfn-client>=0.11.5",
+]
 dev = [
     { include-group = "research" },
     "pytest>=9.2.0",
