@@ -7,13 +7,14 @@ import numpy as np
 import pytest
 
 from college_football_rankings import iterative
+from college_football_rankings.committee import load_committee, load_playoff_fields
 from college_football_rankings.data import Game, load_csv, split_at_week, teams_in
 from college_football_rankings.decisions import (
     DecisionClient,
     instructions,
     team_states,
 )
-from college_football_rankings.evaluation import metrics, predict, scaled_ratings
+from college_football_rankings.evaluation import metrics, nested_scaled_ratings, predict
 from college_football_rankings.probit import (
     SIGMA,
     Observation,
@@ -171,14 +172,18 @@ def test_matchings_never_repeat_a_pair() -> None:
 
 
 def test_evaluation_treats_every_method_the_same() -> None:
-    """Home field applies unless the site is neutral; scales fit in sample."""
+    """Home field applies unless neutral; the nested scale keeps the order."""
     ratings = {"Strong": 10.0, "Weak": -10.0, "Middle": 0.0}
     neutral = game("Strong", "Weak", 20, 1, neutral_site=True)
     assert predict([neutral], ratings)[0].spread == 20.0
     assert predict([game("Strong", "Weak", 20)], ratings)[0].spread == 22.5
     scores = metrics(predict(LEAGUE, ratings))
     assert scores["accuracy"] == 1.0
-    scaled = scaled_ratings(SEASON, iterative.power(SEASON, random_state=0))
+    scaled = nested_scaled_ratings(
+        SEASON,
+        5,
+        iterative.average_margin,
+    )
     assert scaled["A"] > scaled["C"] > scaled["F"]
 
 
@@ -214,3 +219,11 @@ def test_csv_loader_filters_to_completed_fbs(tmp_path: Path) -> None:
     games = load_csv(path)
     assert teams_in(games) == ["A", "B"]
     assert json.loads(json.dumps(games[0].home_margin)) == 20
+
+
+def test_committee_artifacts_load_from_the_repo() -> None:
+    """A clean clone carries the committee CSVs the comparison needs."""
+    committee = load_committee()
+    assert committee[2024, 16]["Oregon"] == 1
+    assert len(committee[2026, 15]) == 25
+    assert load_playoff_fields()[2024]["Oregon"] == 1

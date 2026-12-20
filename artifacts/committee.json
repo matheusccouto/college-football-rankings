@@ -8,7 +8,7 @@
       "games_seen": 613,
       "games_after": 185,
       "top25_overlap": 21,
-      "rank_correlation_ranked": 0.7247293433870797,
+      "rank_correlation_ranked": 0.7746153846153846,
       "mean_displacement": 8.2,
       "disagreements": [
         {
@@ -122,7 +122,7 @@
       "games_seen": 751,
       "games_after": 47,
       "top25_overlap": 19,
-      "rank_correlation_ranked": 0.7774289530551919,
+      "rank_correlation_ranked": 0.8730769230769231,
       "mean_displacement": 6.32,
       "disagreements": [
         {
@@ -273,7 +273,7 @@
       "games_seen": 625,
       "games_after": 183,
       "top25_overlap": 17,
-      "rank_correlation_ranked": 0.8018493698649837,
+      "rank_correlation_ranked": 0.8161538461538461,
       "mean_displacement": 9.52,
       "disagreements": [
         {
@@ -403,7 +403,7 @@
       "games_seen": 761,
       "games_after": 47,
       "top25_overlap": 21,
-      "rank_correlation_ranked": 0.6361321911011407,
+      "rank_correlation_ranked": 0.7223076923076923,
       "mean_displacement": 7.32,
       "disagreements": [
         {
@@ -546,7 +546,7 @@
       "games_seen": 774,
       "games_after": 9,
       "top25_overlap": 18,
-      "rank_correlation_ranked": 0.7919412060820609,
+      "rank_correlation_ranked": 0.8361538461538461,
       "mean_displacement": 6.68,
       "disagreements": [
         {

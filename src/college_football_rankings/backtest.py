@@ -5,8 +5,8 @@
         --seasons 2025 --weeks 12 --named
     uv run python -m college_football_rankings.backtest --combine .cache/backtest-*.json
 
-The named run is an ablation: same graph, same seed, team names shown. It
-says how much of the signal reputation would have carried.
+The named run is an ablation with team names shown. The seed matches, so
+the random rounds match, but Swiss rounds follow each fit and diverge.
 """
 
 import argparse
@@ -22,25 +22,27 @@ from college_football_rankings.evaluation import (
     Prediction,
     log_loss_difference,
     metrics,
+    nested_scaled_ratings,
     predict,
-    scaled_ratings,
 )
 from college_football_rankings.ranking import GraphConfig, rank
 
 BASELINES = ("iterative_margin", "iterative_no_margin", "average_margin")
 
 
-def _baselines(seen: list[Game]) -> dict[str, dict[str, float]]:
+def _baselines(seen: list[Game], week: int) -> dict[str, dict[str, float]]:
     return {
-        "iterative_margin": scaled_ratings(
+        "iterative_margin": nested_scaled_ratings(
             seen,
-            iterative.power(seen, consider_margin=True, random_state=0),
+            week,
+            lambda games: iterative.power(games, consider_margin=True, random_state=0),
         ),
-        "iterative_no_margin": scaled_ratings(
+        "iterative_no_margin": nested_scaled_ratings(
             seen,
-            iterative.power(seen, consider_margin=False, random_state=0),
+            week,
+            lambda games: iterative.power(games, consider_margin=False, random_state=0),
         ),
-        "average_margin": scaled_ratings(seen, iterative.average_margin(seen)),
+        "average_margin": nested_scaled_ratings(seen, week, iterative.average_margin),
     }
 
 
@@ -56,7 +58,7 @@ def run_cut(
     seen, later = split_at_week(games, week)
     cutoff = f"{season}-w{week}" + ("-named" if named else "")
     result = rank(seen, model, cutoff, GraphConfig(named=named))
-    ratings = {"decision": result.fit.ratings, **_baselines(seen)}
+    ratings = {"decision": result.fit.ratings, **_baselines(seen, week)}
     predictions = {name: predict(later, values) for name, values in ratings.items()}
     return {
         "season": season,

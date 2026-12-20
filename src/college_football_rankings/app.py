@@ -34,7 +34,7 @@ def _ranking_table(model: dict[str, object]) -> list[dict[str, object]]:
         {
             "#": row["rank"],
             "Team": row["team"],
-            "Record": row["record"],
+            "Record (FBS)": row["record"],
             "Power Index": row["power_index"],
             "80% interval": " to ".join(
                 f"{value:+.1f}" for value in cast("list[float]", row["interval_80"])
@@ -119,9 +119,7 @@ def _committee() -> None:
                 "Season": cut["season"],
                 "Games through week": cut["games_through_week"],
                 "Top 25 overlap": f"{cut['top25_overlap']}/25",
-                "Rank correlation": round(
-                    cast("float", cut["rank_correlation_ranked"]), 2
-                ),
+                "Spearman": round(cast("float", cut["rank_correlation_ranked"]), 2),
                 "Mean displacement": round(cast("float", cut["mean_displacement"]), 1),
                 "Future, both ranked (us / committee / iterative)": " / ".join(
                     f"{both[name]['accuracy']:.2f}"

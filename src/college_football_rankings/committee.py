@@ -36,7 +36,7 @@ from college_football_rankings import iterative
 from college_football_rankings.data import Game, load_csv, split_at_week
 from college_football_rankings.ranking import rank
 
-ARTIFACTS = Path("artifacts")
+ARTIFACTS = Path(__file__).resolve().parents[2] / "artifacts"
 # (season, regular-season week the ranking may see). The committee release
 # is the following week. Mid-November and final for 2024 and 2025, final
 # only for 2026, whose postseason is still being played.
@@ -98,6 +98,18 @@ def _ordering_accuracy(
     }
 
 
+def _spearman(first: np.ndarray, second: np.ndarray) -> float:
+    """Spearman correlation: Pearson over positions re-ranked within the set."""
+
+    def rerank(values: np.ndarray) -> np.ndarray:
+        order = np.argsort(values)
+        ranks = np.empty(len(values), dtype=float)
+        ranks[order] = np.arange(len(values))
+        return ranks
+
+    return float(np.corrcoef(rerank(first), rerank(second))[0, 1])
+
+
 def compare_cut(
     games: list[Game],
     season: int,
@@ -109,6 +121,8 @@ def compare_cut(
     seen, later = split_at_week(games, week)
     result = rank(seen, "google/gemini-decision-2", f"{season}-w{week}")
     ours = _positions(result.fit.ratings)
+    # Raw iterative values on purpose: ordering accuracy never touches a
+    # scale, so the nested baseline scale has nothing to do here.
     iterative_values = iterative.power(seen, consider_margin=True, random_state=0)
 
     ranked = [team for team in committee if team in ours]
@@ -153,7 +167,7 @@ def compare_cut(
         "games_seen": len(seen),
         "games_after": len(later),
         "top25_overlap": len(our_top25 & set(committee)),
-        "rank_correlation_ranked": float(np.corrcoef(committee_order, our_order)[0, 1]),
+        "rank_correlation_ranked": _spearman(committee_order, our_order),
         "mean_displacement": float(np.mean(np.abs(our_order - committee_order))),
         "disagreements": disagreements[:6],
         "ours_top25_unranked_by_committee": sorted(
