@@ -295,36 +295,6 @@ def _probability(answer: object) -> float | None:
     return float(a) / total if total > 0 else None
 
 
-def cached_usage(cache_dir: Path = DEFAULT_CACHE_DIR) -> dict[str, dict[str, float]]:
-    """Real tokens and cost per model, counting each request once."""
-    totals: dict[str, dict[str, float]] = {}
-    seen: set[str] = set()
-    if not cache_dir.exists():
-        return totals
-    lines = [
-        line
-        for path in sorted(cache_dir.glob("*.jsonl"))
-        for line in path.read_text().splitlines()
-    ]
-    for line in lines:
-        record = json.loads(line)
-        request_id = str(record.get("request_id"))
-        if request_id in seen:
-            continue
-        seen.add(request_id)
-        usage = record.get("usage") or {}
-        entry = totals.setdefault(
-            str(record["model"]),
-            {"requests": 0.0, "prompt_tokens": 0.0, "cost": 0.0},
-        )
-        entry["requests"] += 1
-        entry["prompt_tokens"] += float(
-            usage.get("prompt_tokens") or usage.get("input_tokens") or 0,
-        )
-        entry["cost"] += float(usage.get("cost") or 0)
-    return totals
-
-
 def cached_usage_for(
     model: str,
     cutoff: str,

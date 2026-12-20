@@ -2,8 +2,12 @@
 
 Every method gets the same treatment: a predicted spread in points, home
 field worth 2.5 of them, and the same probit link into a win probability.
-Baselines that do not naturally live in points get one scale parameter,
-fitted by log loss on the games up to the cutoff and nowhere else.
+Baselines that do not naturally live in points get one scale parameter.
+Fitting that scale on the same games that produced the ratings would send
+every baseline into the future overconfident, so the scale is nested:
+ratings from four weeks before the cutoff, scale fitted on the weeks in
+between, then applied to the cutoff ratings. Nothing after the cutoff
+touches it either.
 """
 
 import math
@@ -12,10 +16,15 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from college_football_rankings.data import split_at_week
 from college_football_rankings.probit import HOME_FIELD, win_probability
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from college_football_rankings.data import Game
+
+NESTING_WEEKS = 4
 
 _EPS = 1e-9
 
@@ -107,12 +116,32 @@ def fit_scale(games: list[Game], values: dict[str, float]) -> float:
     return (low + high) / 2
 
 
-def scaled_ratings(games: list[Game], values: dict[str, float]) -> dict[str, float]:
-    """Baseline values in points, recentered so zero is average."""
-    scale = fit_scale(games, values)
+def _in_points(values: dict[str, float], scale: float) -> dict[str, float]:
     ratings = {team: scale * value for team, value in values.items()}
     mean = sum(ratings.values()) / len(ratings)
     return {team: value - mean for team, value in ratings.items()}
+
+
+def nested_scaled_ratings(
+    games: list[Game],
+    week: int,
+    build: Callable[[list[Game]], dict[str, float]],
+) -> dict[str, float]:
+    """Baseline ratings in points, with an honestly nested scale.
+
+    ``build`` rates whatever games it gets. The scale comes from rating the
+    field four weeks before ``week`` and fitting log loss on the regular
+    season weeks between that point and the cutoff, games those earlier
+    ratings never saw. Only then does it touch the cutoff ratings.
+    """
+    earlier, _later = split_at_week(games, week - NESTING_WEEKS)
+    calibration = [
+        game
+        for game in games
+        if game.season_type == "regular" and week - NESTING_WEEKS < game.week <= week
+    ]
+    scale = fit_scale(calibration, build(earlier))
+    return _in_points(build(games), scale)
 
 
 def log_loss_difference(

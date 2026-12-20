@@ -19,7 +19,7 @@ import numpy as np
 from college_football_rankings import iterative
 from college_football_rankings.data import Game, fetch_cfbd, games_by_team, load_csv
 from college_football_rankings.decisions import MODEL, cached_usage_for
-from college_football_rankings.evaluation import scaled_ratings
+from college_football_rankings.evaluation import nested_scaled_ratings
 from college_football_rankings.probit import (
     HOME_FIELD,
     SIGMA,
@@ -81,9 +81,11 @@ def _model_artifact(
     result = rank(games, model, cutoff, config)
     usage = cached_usage_for(model, cutoff, config.cache_dir)
     intervals = bootstrap_intervals(result.teams, result.observations)
-    iterative_points = scaled_ratings(
+    last_regular = max(game.week for game in games if game.season_type == "regular")
+    iterative_points = nested_scaled_ratings(
         games,
-        iterative.power(games, consider_margin=True, random_state=0),
+        last_regular,
+        lambda subset: iterative.power(subset, consider_margin=True, random_state=0),
     )
     iterative_order = sorted(
         iterative_points,

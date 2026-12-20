@@ -1,7 +1,7 @@
 {
   "season": 2026,
   "cutoff": "2026-through-2026-12-19",
-  "generated_at": "2026-12-20T06:11:41+00:00",
+  "generated_at": "2026-12-20T06:17:16+00:00",
   "games": 783,
   "last_game_date": "2026-12-19",
   "sigma": 15.5,
@@ -53,7 +53,7 @@
       ],
       "win_prob_vs_average": 0.973,
       "iterative_rank": 1,
-      "iterative_points": 36.21
+      "iterative_points": 24.29
     },
     {
       "rank": 2,
@@ -66,7 +66,7 @@
       ],
       "win_prob_vs_average": 0.971,
       "iterative_rank": 2,
-      "iterative_points": 32.38
+      "iterative_points": 21.73
     },
     {
       "rank": 3,
@@ -79,7 +79,7 @@
       ],
       "win_prob_vs_average": 0.95,
       "iterative_rank": 3,
-      "iterative_points": 28.11
+      "iterative_points": 18.86
     },
     {
       "rank": 4,
@@ -92,7 +92,7 @@
       ],
       "win_prob_vs_average": 0.945,
       "iterative_rank": 5,
-      "iterative_points": 24.77
+      "iterative_points": 16.62
     },
     {
       "rank": 5,
@@ -105,7 +105,7 @@
       ],
       "win_prob_vs_average": 0.92,
       "iterative_rank": 4,
-      "iterative_points": 25.49
+      "iterative_points": 17.1
     },
     {
       "rank": 6,
@@ -118,7 +118,7 @@
       ],
       "win_prob_vs_average": 0.92,
       "iterative_rank": 7,
-      "iterative_points": 20.44
+      "iterative_points": 13.71
     },
     {
       "rank": 7,
@@ -131,7 +131,7 @@
       ],
       "win_prob_vs_average": 0.918,
       "iterative_rank": 11,
-      "iterative_points": 17.06
+      "iterative_points": 11.44
     },
     {
       "rank": 8,
@@ -144,7 +144,7 @@
       ],
       "win_prob_vs_average": 0.887,
       "iterative_rank": 10,
-      "iterative_points": 17.56
+      "iterative_points": 11.78
     },
     {
       "rank": 9,
@@ -157,7 +157,7 @@
       ],
       "win_prob_vs_average": 0.878,
       "iterative_rank": 15,
-      "iterative_points": 15.19
+      "iterative_points": 10.19
     },
     {
       "rank": 10,
@@ -170,7 +170,7 @@
       ],
       "win_prob_vs_average": 0.871,
       "iterative_rank": 8,
-      "iterative_points": 18.52
+      "iterative_points": 12.43
     },
     {
       "rank": 11,
@@ -183,7 +183,7 @@
       ],
       "win_prob_vs_average": 0.859,
       "iterative_rank": 20,
-      "iterative_points": 12.8
+      "iterative_points": 8.59
     },
     {
       "rank": 12,
@@ -196,7 +196,7 @@
       ],
       "win_prob_vs_average": 0.857,
       "iterative_rank": 22,
-      "iterative_points": 12.47
+      "iterative_points": 8.37
     },
     {
       "rank": 13,
@@ -209,7 +209,7 @@
       ],
       "win_prob_vs_average": 0.856,
       "iterative_rank": 14,
-      "iterative_points": 16.51
+      "iterative_points": 11.07
     },
     {
       "rank": 14,
@@ -222,7 +222,7 @@
       ],
       "win_prob_vs_average": 0.851,
       "iterative_rank": 13,
-      "iterative_points": 16.78
+      "iterative_points": 11.26
     },
     {
       "rank": 15,
@@ -235,7 +235,7 @@
       ],
       "win_prob_vs_average": 0.843,
       "iterative_rank": 27,
-      "iterative_points": 10.8
+      "iterative_points": 7.25
     },
     {
       "rank": 16,
@@ -248,7 +248,7 @@
       ],
       "win_prob_vs_average": 0.841,
       "iterative_rank": 16,
-      "iterative_points": 14.23
+      "iterative_points": 9.55
     },
     {
       "rank": 17,
@@ -261,7 +261,7 @@
       ],
       "win_prob_vs_average": 0.84,
       "iterative_rank": 9,
-      "iterative_points": 17.63
+      "iterative_points": 11.83
     },
     {
       "rank": 18,
@@ -274,7 +274,7 @@
       ],
       "win_prob_vs_average": 0.814,
       "iterative_rank": 12,
-      "iterative_points": 16.94
+      "iterative_points": 11.36
     },
     {
       "rank": 19,
@@ -287,7 +287,7 @@
       ],
       "win_prob_vs_average": 0.814,
       "iterative_rank": 6,
-      "iterative_points": 20.47
+      "iterative_points": 13.73
     },
     {
       "rank": 20,
@@ -300,7 +300,7 @@
       ],
       "win_prob_vs_average": 0.8,
       "iterative_rank": 24,
-      "iterative_points": 11.51
+      "iterative_points": 7.72
     },
     {
       "rank": 21,
@@ -313,7 +313,7 @@
       ],
       "win_prob_vs_average": 0.797,
       "iterative_rank": 21,
-      "iterative_points": 12.63
+      "iterative_points": 8.48
     },
     {
       "rank": 22,
@@ -326,7 +326,7 @@
       ],
       "win_prob_vs_average": 0.797,
       "iterative_rank": 26,
-      "iterative_points": 10.95
+      "iterative_points": 7.35
     },
     {
       "rank": 23,
@@ -339,7 +339,7 @@
       ],
       "win_prob_vs_average": 0.795,
       "iterative_rank": 31,
-      "iterative_points": 8.99
+      "iterative_points": 6.03
     },
     {
       "rank": 24,
@@ -352,7 +352,7 @@
       ],
       "win_prob_vs_average": 0.783,
       "iterative_rank": 18,
-      "iterative_points": 13.65
+      "iterative_points": 9.16
     },
     {
       "rank": 25,
@@ -365,7 +365,7 @@
       ],
       "win_prob_vs_average": 0.764,
       "iterative_rank": 23,
-      "iterative_points": 12.22
+      "iterative_points": 8.2
     },
     {
       "rank": 26,
@@ -378,7 +378,7 @@
       ],
       "win_prob_vs_average": 0.754,
       "iterative_rank": 37,
-      "iterative_points": 6.94
+      "iterative_points": 4.66
     },
     {
       "rank": 27,
@@ -391,7 +391,7 @@
       ],
       "win_prob_vs_average": 0.752,
       "iterative_rank": 19,
-      "iterative_points": 12.88
+      "iterative_points": 8.64
     },
     {
       "rank": 28,
@@ -404,7 +404,7 @@
       ],
       "win_prob_vs_average": 0.743,
       "iterative_rank": 44,
-      "iterative_points": 5.44
+      "iterative_points": 3.65
     },
     {
       "rank": 29,
@@ -417,7 +417,7 @@
       ],
       "win_prob_vs_average": 0.74,
       "iterative_rank": 17,
-      "iterative_points": 13.96
+      "iterative_points": 9.37
     },
     {
       "rank": 30,
@@ -430,7 +430,7 @@
       ],
       "win_prob_vs_average": 0.734,
       "iterative_rank": 49,
-      "iterative_points": 3.89
+      "iterative_points": 2.61
     },
     {
       "rank": 31,
@@ -443,7 +443,7 @@
       ],
       "win_prob_vs_average": 0.711,
       "iterative_rank": 30,
-      "iterative_points": 9.18
+      "iterative_points": 6.16
     },
     {
       "rank": 32,
@@ -456,7 +456,7 @@
       ],
       "win_prob_vs_average": 0.71,
       "iterative_rank": 32,
-      "iterative_points": 8.85
+      "iterative_points": 5.94
     },
     {
       "rank": 33,
@@ -469,7 +469,7 @@
       ],
       "win_prob_vs_average": 0.704,
       "iterative_rank": 36,
-      "iterative_points": 7.09
+      "iterative_points": 4.76
     },
     {
       "rank": 34,
@@ -482,7 +482,7 @@
       ],
       "win_prob_vs_average": 0.691,
       "iterative_rank": 38,
-      "iterative_points": 6.65
+      "iterative_points": 4.46
     },
     {
       "rank": 35,
@@ -495,7 +495,7 @@
       ],
       "win_prob_vs_average": 0.691,
       "iterative_rank": 50,
-      "iterative_points": 3.88
+      "iterative_points": 2.61
     },
     {
       "rank": 36,
@@ -508,7 +508,7 @@
       ],
       "win_prob_vs_average": 0.679,
       "iterative_rank": 35,
-      "iterative_points": 7.24
+      "iterative_points": 4.86
     },
     {
       "rank": 37,
@@ -521,7 +521,7 @@
       ],
       "win_prob_vs_average": 0.677,
       "iterative_rank": 51,
-      "iterative_points": 3.88
+      "iterative_points": 2.6
     },
     {
       "rank": 38,
@@ -534,7 +534,7 @@
       ],
       "win_prob_vs_average": 0.675,
       "iterative_rank": 46,
-      "iterative_points": 4.82
+      "iterative_points": 3.23
     },
     {
       "rank": 39,
@@ -547,7 +547,7 @@
       ],
       "win_prob_vs_average": 0.673,
       "iterative_rank": 55,
-      "iterative_points": 2.42
+      "iterative_points": 1.62
     },
     {
       "rank": 40,
@@ -560,7 +560,7 @@
       ],
       "win_prob_vs_average": 0.668,
       "iterative_rank": 33,
-      "iterative_points": 7.86
+      "iterative_points": 5.28
     },
     {
       "rank": 41,
@@ -573,7 +573,7 @@
       ],
       "win_prob_vs_average": 0.668,
       "iterative_rank": 34,
-      "iterative_points": 7.74
+      "iterative_points": 5.19
     },
     {
       "rank": 42,
@@ -586,7 +586,7 @@
       ],
       "win_prob_vs_average": 0.666,
       "iterative_rank": 28,
-      "iterative_points": 9.84
+      "iterative_points": 6.6
     },
     {
       "rank": 43,
@@ -599,7 +599,7 @@
       ],
       "win_prob_vs_average": 0.661,
       "iterative_rank": 25,
-      "iterative_points": 11.26
+      "iterative_points": 7.56
     },
     {
       "rank": 44,
@@ -612,7 +612,7 @@
       ],
       "win_prob_vs_average": 0.652,
       "iterative_rank": 43,
-      "iterative_points": 5.52
+      "iterative_points": 3.7
     },
     {
       "rank": 45,
@@ -625,7 +625,7 @@
       ],
       "win_prob_vs_average": 0.646,
       "iterative_rank": 47,
-      "iterative_points": 3.96
+      "iterative_points": 2.66
     },
     {
       "rank": 46,
@@ -638,7 +638,7 @@
       ],
       "win_prob_vs_average": 0.644,
       "iterative_rank": 40,
-      "iterative_points": 6.2
+      "iterative_points": 4.16
     },
     {
       "rank": 47,
@@ -651,7 +651,7 @@
       ],
       "win_prob_vs_average": 0.64,
       "iterative_rank": 52,
-      "iterative_points": 3.5
+      "iterative_points": 2.35
     },
     {
       "rank": 48,
@@ -664,7 +664,7 @@
       ],
       "win_prob_vs_average": 0.63,
       "iterative_rank": 39,
-      "iterative_points": 6.5
+      "iterative_points": 4.36
     },
     {
       "rank": 49,
@@ -677,7 +677,7 @@
       ],
       "win_prob_vs_average": 0.624,
       "iterative_rank": 64,
-      "iterative_points": 0.66
+      "iterative_points": 0.44
     },
     {
       "rank": 50,
@@ -690,7 +690,7 @@
       ],
       "win_prob_vs_average": 0.621,
       "iterative_rank": 62,
-      "iterative_points": 0.88
+      "iterative_points": 0.59
     },
     {
       "rank": 51,
@@ -703,7 +703,7 @@
       ],
       "win_prob_vs_average": 0.61,
       "iterative_rank": 48,
-      "iterative_points": 3.91
+      "iterative_points": 2.62
     },
     {
       "rank": 52,
@@ -716,7 +716,7 @@
       ],
       "win_prob_vs_average": 0.591,
       "iterative_rank": 29,
-      "iterative_points": 9.62
+      "iterative_points": 6.45
     },
     {
       "rank": 53,
@@ -729,7 +729,7 @@
       ],
       "win_prob_vs_average": 0.586,
       "iterative_rank": 94,
-      "iterative_points": -5.04
+      "iterative_points": -3.38
     },
     {
       "rank": 54,
@@ -742,7 +742,7 @@
       ],
       "win_prob_vs_average": 0.582,
       "iterative_rank": 54,
-      "iterative_points": 2.56
+      "iterative_points": 1.72
     },
     {
       "rank": 55,
@@ -755,7 +755,7 @@
       ],
       "win_prob_vs_average": 0.579,
       "iterative_rank": 45,
-      "iterative_points": 4.82
+      "iterative_points": 3.23
     },
     {
       "rank": 56,
@@ -768,7 +768,7 @@
       ],
       "win_prob_vs_average": 0.574,
       "iterative_rank": 57,
-      "iterative_points": 2.22
+      "iterative_points": 1.49
     },
     {
       "rank": 57,
@@ -781,7 +781,7 @@
       ],
       "win_prob_vs_average": 0.574,
       "iterative_rank": 60,
-      "iterative_points": 1.68
+      "iterative_points": 1.13
     },
     {
       "rank": 58,
@@ -794,7 +794,7 @@
       ],
       "win_prob_vs_average": 0.565,
       "iterative_rank": 58,
-      "iterative_points": 1.97
+      "iterative_points": 1.32
     },
     {
       "rank": 59,
@@ -807,7 +807,7 @@
       ],
       "win_prob_vs_average": 0.554,
       "iterative_rank": 76,
-      "iterative_points": -2.49
+      "iterative_points": -1.67
     },
     {
       "rank": 60,
@@ -820,7 +820,7 @@
       ],
       "win_prob_vs_average": 0.55,
       "iterative_rank": 69,
-      "iterative_points": -1.05
+      "iterative_points": -0.7
     },
     {
       "rank": 61,
@@ -833,7 +833,7 @@
       ],
       "win_prob_vs_average": 0.549,
       "iterative_rank": 59,
-      "iterative_points": 1.79
+      "iterative_points": 1.2
     },
     {
       "rank": 62,
@@ -846,7 +846,7 @@
       ],
       "win_prob_vs_average": 0.542,
       "iterative_rank": 42,
-      "iterative_points": 5.55
+      "iterative_points": 3.72
     },
     {
       "rank": 63,
@@ -859,7 +859,7 @@
       ],
       "win_prob_vs_average": 0.538,
       "iterative_rank": 70,
-      "iterative_points": -1.1
+      "iterative_points": -0.74
     },
     {
       "rank": 64,
@@ -872,7 +872,7 @@
       ],
       "win_prob_vs_average": 0.535,
       "iterative_rank": 61,
-      "iterative_points": 1.64
+      "iterative_points": 1.1
     },
     {
       "rank": 65,
@@ -885,7 +885,7 @@
       ],
       "win_prob_vs_average": 0.518,
       "iterative_rank": 65,
-      "iterative_points": 0.3
+      "iterative_points": 0.2
     },
     {
       "rank": 66,
@@ -898,7 +898,7 @@
       ],
       "win_prob_vs_average": 0.513,
       "iterative_rank": 63,
-      "iterative_points": 0.73
+      "iterative_points": 0.49
     },
     {
       "rank": 67,
@@ -911,7 +911,7 @@
       ],
       "win_prob_vs_average": 0.51,
       "iterative_rank": 53,
-      "iterative_points": 3.27
+      "iterative_points": 2.19
     },
     {
       "rank": 68,
@@ -924,7 +924,7 @@
       ],
       "win_prob_vs_average": 0.501,
       "iterative_rank": 56,
-      "iterative_points": 2.25
+      "iterative_points": 1.51
     },
     {
       "rank": 69,
@@ -937,7 +937,7 @@
       ],
       "win_prob_vs_average": 0.485,
       "iterative_rank": 74,
-      "iterative_points": -2.02
+      "iterative_points": -1.36
     },
     {
       "rank": 70,
@@ -950,7 +950,7 @@
       ],
       "win_prob_vs_average": 0.478,
       "iterative_rank": 66,
-      "iterative_points": 0.28
+      "iterative_points": 0.19
     },
     {
       "rank": 71,
@@ -963,7 +963,7 @@
       ],
       "win_prob_vs_average": 0.474,
       "iterative_rank": 89,
-      "iterative_points": -4.59
+      "iterative_points": -3.08
     },
     {
       "rank": 72,
@@ -976,7 +976,7 @@
       ],
       "win_prob_vs_average": 0.47,
       "iterative_rank": 72,
-      "iterative_points": -1.68
+      "iterative_points": -1.12
     },
     {
       "rank": 73,
@@ -989,7 +989,7 @@
       ],
       "win_prob_vs_average": 0.462,
       "iterative_rank": 79,
-      "iterative_points": -3.07
+      "iterative_points": -2.06
     },
     {
       "rank": 74,
@@ -1002,7 +1002,7 @@
       ],
       "win_prob_vs_average": 0.461,
       "iterative_rank": 41,
-      "iterative_points": 5.83
+      "iterative_points": 3.91
     },
     {
       "rank": 75,
@@ -1015,7 +1015,7 @@
       ],
       "win_prob_vs_average": 0.451,
       "iterative_rank": 83,
-      "iterative_points": -3.8
+      "iterative_points": -2.55
     },
     {
       "rank": 76,
@@ -1028,7 +1028,7 @@
       ],
       "win_prob_vs_average": 0.437,
       "iterative_rank": 75,
-      "iterative_points": -2.14
+      "iterative_points": -1.43
     },
     {
       "rank": 77,
@@ -1041,7 +1041,7 @@
       ],
       "win_prob_vs_average": 0.434,
       "iterative_rank": 71,
-      "iterative_points": -1.65
+      "iterative_points": -1.11
     },
     {
       "rank": 78,
@@ -1054,7 +1054,7 @@
       ],
       "win_prob_vs_average": 0.413,
       "iterative_rank": 77,
-      "iterative_points": -2.67
+      "iterative_points": -1.79
     },
     {
       "rank": 79,
@@ -1067,7 +1067,7 @@
       ],
       "win_prob_vs_average": 0.413,
       "iterative_rank": 68,
-      "iterative_points": -0.8
+      "iterative_points": -0.53
     },
     {
       "rank": 80,
@@ -1080,7 +1080,7 @@
       ],
       "win_prob_vs_average": 0.41,
       "iterative_rank": 86,
-      "iterative_points": -4.36
+      "iterative_points": -2.93
     },
     {
       "rank": 81,
@@ -1093,7 +1093,7 @@
       ],
       "win_prob_vs_average": 0.409,
       "iterative_rank": 95,
-      "iterative_points": -5.34
+      "iterative_points": -3.58
     },
     {
       "rank": 82,
@@ -1106,7 +1106,7 @@
       ],
       "win_prob_vs_average": 0.404,
       "iterative_rank": 82,
-      "iterative_points": -3.56
+      "iterative_points": -2.39
     },
     {
       "rank": 83,
@@ -1119,7 +1119,7 @@
       ],
       "win_prob_vs_average": 0.396,
       "iterative_rank": 97,
-      "iterative_points": -5.57
+      "iterative_points": -3.74
     },
     {
       "rank": 84,
@@ -1132,7 +1132,7 @@
       ],
       "win_prob_vs_average": 0.395,
       "iterative_rank": 85,
-      "iterative_points": -4.18
+      "iterative_points": -2.81
     },
     {
       "rank": 85,
@@ -1145,7 +1145,7 @@
       ],
       "win_prob_vs_average": 0.388,
       "iterative_rank": 114,
-      "iterative_points": -9.54
+      "iterative_points": -6.4
     },
     {
       "rank": 86,
@@ -1158,7 +1158,7 @@
       ],
       "win_prob_vs_average": 0.387,
       "iterative_rank": 96,
-      "iterative_points": -5.52
+      "iterative_points": -3.71
     },
     {
       "rank": 87,
@@ -1171,7 +1171,7 @@
       ],
       "win_prob_vs_average": 0.384,
       "iterative_rank": 93,
-      "iterative_points": -4.89
+      "iterative_points": -3.28
     },
     {
       "rank": 88,
@@ -1184,7 +1184,7 @@
       ],
       "win_prob_vs_average": 0.383,
       "iterative_rank": 81,
-      "iterative_points": -3.55
+      "iterative_points": -2.38
     },
     {
       "rank": 89,
@@ -1197,7 +1197,7 @@
       ],
       "win_prob_vs_average": 0.376,
       "iterative_rank": 105,
-      "iterative_points": -7.03
+      "iterative_points": -4.72
     },
     {
       "rank": 90,
@@ -1210,7 +1210,7 @@
       ],
       "win_prob_vs_average": 0.375,
       "iterative_rank": 80,
-      "iterative_points": -3.33
+      "iterative_points": -2.23
     },
     {
       "rank": 91,
@@ -1223,7 +1223,7 @@
       ],
       "win_prob_vs_average": 0.363,
       "iterative_rank": 107,
-      "iterative_points": -7.13
+      "iterative_points": -4.78
     },
     {
       "rank": 92,
@@ -1236,7 +1236,7 @@
       ],
       "win_prob_vs_average": 0.36,
       "iterative_rank": 67,
-      "iterative_points": -0.56
+      "iterative_points": -0.37
     },
     {
       "rank": 93,
@@ -1249,7 +1249,7 @@
       ],
       "win_prob_vs_average": 0.358,
       "iterative_rank": 87,
-      "iterative_points": -4.42
+      "iterative_points": -2.96
     },
     {
       "rank": 94,
@@ -1262,7 +1262,7 @@
       ],
       "win_prob_vs_average": 0.348,
       "iterative_rank": 91,
-      "iterative_points": -4.82
+      "iterative_points": -3.23
     },
     {
       "rank": 95,
@@ -1275,7 +1275,7 @@
       ],
       "win_prob_vs_average": 0.342,
       "iterative_rank": 116,
-      "iterative_points": -10.31
+      "iterative_points": -6.92
     },
     {
       "rank": 96,
@@ -1288,7 +1288,7 @@
       ],
       "win_prob_vs_average": 0.336,
       "iterative_rank": 100,
-      "iterative_points": -6.57
+      "iterative_points": -4.41
     },
     {
       "rank": 97,
@@ -1301,7 +1301,7 @@
       ],
       "win_prob_vs_average": 0.332,
       "iterative_rank": 90,
-      "iterative_points": -4.61
+      "iterative_points": -3.09
     },
     {
       "rank": 98,
@@ -1314,7 +1314,7 @@
       ],
       "win_prob_vs_average": 0.328,
       "iterative_rank": 109,
-      "iterative_points": -7.68
+      "iterative_points": -5.15
     },
     {
       "rank": 99,
@@ -1327,7 +1327,7 @@
       ],
       "win_prob_vs_average": 0.318,
       "iterative_rank": 84,
-      "iterative_points": -3.96
+      "iterative_points": -2.65
     },
     {
       "rank": 100,
@@ -1340,7 +1340,7 @@
       ],
       "win_prob_vs_average": 0.318,
       "iterative_rank": 103,
-      "iterative_points": -7.02
+      "iterative_points": -4.71
     },
     {
       "rank": 101,
@@ -1353,7 +1353,7 @@
       ],
       "win_prob_vs_average": 0.316,
       "iterative_rank": 88,
-      "iterative_points": -4.51
+      "iterative_points": -3.03
     },
     {
       "rank": 102,
@@ -1366,7 +1366,7 @@
       ],
       "win_prob_vs_average": 0.305,
       "iterative_rank": 108,
-      "iterative_points": -7.67
+      "iterative_points": -5.15
     },
     {
       "rank": 103,
@@ -1379,7 +1379,7 @@
       ],
       "win_prob_vs_average": 0.287,
       "iterative_rank": 73,
-      "iterative_points": -1.95
+      "iterative_points": -1.31
     },
     {
       "rank": 104,
@@ -1392,7 +1392,7 @@
       ],
       "win_prob_vs_average": 0.287,
       "iterative_rank": 112,
-      "iterative_points": -9.28
+      "iterative_points": -6.22
     },
     {
       "rank": 105,
@@ -1405,7 +1405,7 @@
       ],
       "win_prob_vs_average": 0.287,
       "iterative_rank": 92,
-      "iterative_points": -4.88
+      "iterative_points": -3.27
     },
     {
       "rank": 106,
@@ -1418,7 +1418,7 @@
       ],
       "win_prob_vs_average": 0.286,
       "iterative_rank": 98,
-      "iterative_points": -5.84
+      "iterative_points": -3.92
     },
     {
       "rank": 107,
@@ -1431,7 +1431,7 @@
       ],
       "win_prob_vs_average": 0.276,
       "iterative_rank": 111,
-      "iterative_points": -9.24
+      "iterative_points": -6.2
     },
     {
       "rank": 108,
@@ -1444,7 +1444,7 @@
       ],
       "win_prob_vs_average": 0.274,
       "iterative_rank": 110,
-      "iterative_points": -8.72
+      "iterative_points": -5.85
     },
     {
       "rank": 109,
@@ -1457,7 +1457,7 @@
       ],
       "win_prob_vs_average": 0.264,
       "iterative_rank": 104,
-      "iterative_points": -7.03
+      "iterative_points": -4.71
     },
     {
       "rank": 110,
@@ -1470,7 +1470,7 @@
       ],
       "win_prob_vs_average": 0.263,
       "iterative_rank": 102,
-      "iterative_points": -6.77
+      "iterative_points": -4.54
     },
     {
       "rank": 111,
@@ -1483,7 +1483,7 @@
       ],
       "win_prob_vs_average": 0.262,
       "iterative_rank": 106,
-      "iterative_points": -7.09
+      "iterative_points": -4.75
     },
     {
       "rank": 112,
@@ -1496,7 +1496,7 @@
       ],
       "win_prob_vs_average": 0.258,
       "iterative_rank": 113,
-      "iterative_points": -9.32
+      "iterative_points": -6.25
     },
     {
       "rank": 113,
@@ -1509,7 +1509,7 @@
       ],
       "win_prob_vs_average": 0.245,
       "iterative_rank": 101,
-      "iterative_points": -6.63
+      "iterative_points": -4.45
     },
     {
       "rank": 114,
@@ -1522,7 +1522,7 @@
       ],
       "win_prob_vs_average": 0.24,
       "iterative_rank": 99,
-      "iterative_points": -6.45
+      "iterative_points": -4.33
     },
     {
       "rank": 115,
@@ -1535,7 +1535,7 @@
       ],
       "win_prob_vs_average": 0.234,
       "iterative_rank": 123,
-      "iterative_points": -13.75
+      "iterative_points": -9.23
     },
     {
       "rank": 116,
@@ -1548,7 +1548,7 @@
       ],
       "win_prob_vs_average": 0.216,
       "iterative_rank": 118,
-      "iterative_points": -12.37
+      "iterative_points": -8.3
     },
     {
       "rank": 117,
@@ -1561,7 +1561,7 @@
       ],
       "win_prob_vs_average": 0.214,
       "iterative_rank": 78,
-      "iterative_points": -3.02
+      "iterative_points": -2.03
     },
     {
       "rank": 118,
@@ -1574,7 +1574,7 @@
       ],
       "win_prob_vs_average": 0.207,
       "iterative_rank": 125,
-      "iterative_points": -14.76
+      "iterative_points": -9.91
     },
     {
       "rank": 119,
@@ -1587,7 +1587,7 @@
       ],
       "win_prob_vs_average": 0.201,
       "iterative_rank": 122,
-      "iterative_points": -13.59
+      "iterative_points": -9.12
     },
     {
       "rank": 120,
@@ -1600,7 +1600,7 @@
       ],
       "win_prob_vs_average": 0.199,
       "iterative_rank": 126,
-      "iterative_points": -14.95
+      "iterative_points": -10.03
     },
     {
       "rank": 121,
@@ -1613,7 +1613,7 @@
       ],
       "win_prob_vs_average": 0.197,
       "iterative_rank": 120,
-      "iterative_points": -12.94
+      "iterative_points": -8.68
     },
     {
       "rank": 122,
@@ -1626,7 +1626,7 @@
       ],
       "win_prob_vs_average": 0.187,
       "iterative_rank": 128,
-      "iterative_points": -16.3
+      "iterative_points": -10.93
     },
     {
       "rank": 123,
@@ -1639,7 +1639,7 @@
       ],
       "win_prob_vs_average": 0.184,
       "iterative_rank": 124,
-      "iterative_points": -14.06
+      "iterative_points": -9.43
     },
     {
       "rank": 124,
@@ -1652,7 +1652,7 @@
       ],
       "win_prob_vs_average": 0.181,
       "iterative_rank": 129,
-      "iterative_points": -16.56
+      "iterative_points": -11.11
     },
     {
       "rank": 125,
@@ -1665,7 +1665,7 @@
       ],
       "win_prob_vs_average": 0.176,
       "iterative_rank": 119,
-      "iterative_points": -12.53
+      "iterative_points": -8.41
     },
     {
       "rank": 126,
@@ -1678,7 +1678,7 @@
       ],
       "win_prob_vs_average": 0.171,
       "iterative_rank": 117,
-      "iterative_points": -12.17
+      "iterative_points": -8.17
     },
     {
       "rank": 127,
@@ -1691,7 +1691,7 @@
       ],
       "win_prob_vs_average": 0.166,
       "iterative_rank": 121,
-      "iterative_points": -13.07
+      "iterative_points": -8.77
     },
     {
       "rank": 128,
@@ -1704,7 +1704,7 @@
       ],
       "win_prob_vs_average": 0.155,
       "iterative_rank": 132,
-      "iterative_points": -21.2
+      "iterative_points": -14.22
     },
     {
       "rank": 129,
@@ -1717,7 +1717,7 @@
       ],
       "win_prob_vs_average": 0.138,
       "iterative_rank": 127,
-      "iterative_points": -16.2
+      "iterative_points": -10.87
     },
     {
       "rank": 130,
@@ -1730,7 +1730,7 @@
       ],
       "win_prob_vs_average": 0.133,
       "iterative_rank": 115,
-      "iterative_points": -9.55
+      "iterative_points": -6.41
     },
     {
       "rank": 131,
@@ -1743,7 +1743,7 @@
       ],
       "win_prob_vs_average": 0.103,
       "iterative_rank": 130,
-      "iterative_points": -19.33
+      "iterative_points": -12.97
     },
     {
       "rank": 132,
@@ -1756,7 +1756,7 @@
       ],
       "win_prob_vs_average": 0.095,
       "iterative_rank": 134,
-      "iterative_points": -22.93
+      "iterative_points": -15.38
     },
     {
       "rank": 133,
@@ -1769,7 +1769,7 @@
       ],
       "win_prob_vs_average": 0.089,
       "iterative_rank": 131,
-      "iterative_points": -19.82
+      "iterative_points": -13.3
     },
     {
       "rank": 134,
@@ -1782,7 +1782,7 @@
       ],
       "win_prob_vs_average": 0.083,
       "iterative_rank": 135,
-      "iterative_points": -24.14
+      "iterative_points": -16.19
     },
     {
       "rank": 135,
@@ -1795,7 +1795,7 @@
       ],
       "win_prob_vs_average": 0.075,
       "iterative_rank": 137,
-      "iterative_points": -28.79
+      "iterative_points": -19.32
     },
     {
       "rank": 136,
@@ -1808,7 +1808,7 @@
       ],
       "win_prob_vs_average": 0.075,
       "iterative_rank": 133,
-      "iterative_points": -22.75
+      "iterative_points": -15.26
     },
     {
       "rank": 137,
@@ -1821,7 +1821,7 @@
       ],
       "win_prob_vs_average": 0.063,
       "iterative_rank": 136,
-      "iterative_points": -25.39
+      "iterative_points": -17.03
     },
     {
       "rank": 138,
@@ -1834,7 +1834,7 @@
       ],
       "win_prob_vs_average": 0.022,
       "iterative_rank": 138,
-      "iterative_points": -32.15
+      "iterative_points": -21.57
     }
   ]
 }

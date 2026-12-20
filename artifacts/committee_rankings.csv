@@ -1,0 +1,451 @@
+season,release_week,rank,team
+2024,11,1,Oregon
+2024,11,2,Ohio State
+2024,11,3,Georgia
+2024,11,4,Miami
+2024,11,5,Texas
+2024,11,6,Penn State
+2024,11,7,Tennessee
+2024,11,8,Indiana
+2024,11,9,BYU
+2024,11,10,Notre Dame
+2024,11,11,Alabama
+2024,11,12,Boise State
+2024,11,13,SMU
+2024,11,14,Texas A&M
+2024,11,15,LSU
+2024,11,16,Ole Miss
+2024,11,17,Iowa State
+2024,11,18,Pittsburgh
+2024,11,19,Kansas State
+2024,11,20,Colorado
+2024,11,21,Washington State
+2024,11,22,Louisville
+2024,11,23,Clemson
+2024,11,24,Missouri
+2024,11,25,Army
+2024,12,1,Oregon
+2024,12,2,Ohio State
+2024,12,3,Texas
+2024,12,4,Penn State
+2024,12,5,Indiana
+2024,12,6,BYU
+2024,12,7,Tennessee
+2024,12,8,Notre Dame
+2024,12,9,Miami
+2024,12,10,Alabama
+2024,12,11,Ole Miss
+2024,12,12,Georgia
+2024,12,13,Boise State
+2024,12,14,SMU
+2024,12,15,Texas A&M
+2024,12,16,Kansas State
+2024,12,17,Colorado
+2024,12,18,Washington State
+2024,12,19,Louisville
+2024,12,20,Clemson
+2024,12,21,South Carolina
+2024,12,22,LSU
+2024,12,23,Missouri
+2024,12,24,Army
+2024,12,25,Tulane
+2024,13,1,Oregon
+2024,13,2,Ohio State
+2024,13,3,Texas
+2024,13,4,Penn State
+2024,13,5,Indiana
+2024,13,6,Notre Dame
+2024,13,7,Alabama
+2024,13,8,Miami
+2024,13,9,Ole Miss
+2024,13,10,Georgia
+2024,13,11,Tennessee
+2024,13,12,Boise State
+2024,13,13,SMU
+2024,13,14,BYU
+2024,13,15,Texas A&M
+2024,13,16,Colorado
+2024,13,17,Clemson
+2024,13,18,South Carolina
+2024,13,19,Army
+2024,13,20,Tulane
+2024,13,21,Arizona State
+2024,13,22,Iowa State
+2024,13,23,Missouri
+2024,13,24,UNLV
+2024,13,25,Illinois
+2024,14,1,Oregon
+2024,14,2,Ohio State
+2024,14,3,Texas
+2024,14,4,Penn State
+2024,14,5,Notre Dame
+2024,14,6,Miami
+2024,14,7,Georgia
+2024,14,8,Tennessee
+2024,14,9,SMU
+2024,14,10,Indiana
+2024,14,11,Boise State
+2024,14,12,Clemson
+2024,14,13,Alabama
+2024,14,14,Ole Miss
+2024,14,15,South Carolina
+2024,14,16,Arizona State
+2024,14,17,Tulane
+2024,14,18,Iowa State
+2024,14,19,BYU
+2024,14,20,Texas A&M
+2024,14,21,Missouri
+2024,14,22,UNLV
+2024,14,23,Illinois
+2024,14,24,Kansas State
+2024,14,25,Colorado
+2024,15,1,Oregon
+2024,15,2,Texas
+2024,15,3,Penn State
+2024,15,4,Notre Dame
+2024,15,5,Georgia
+2024,15,6,Ohio State
+2024,15,7,Tennessee
+2024,15,8,SMU
+2024,15,9,Indiana
+2024,15,10,Boise State
+2024,15,11,Alabama
+2024,15,12,Miami
+2024,15,13,Ole Miss
+2024,15,14,South Carolina
+2024,15,15,Arizona State
+2024,15,16,Iowa State
+2024,15,17,Clemson
+2024,15,18,BYU
+2024,15,19,Missouri
+2024,15,20,UNLV
+2024,15,21,Illinois
+2024,15,22,Syracuse
+2024,15,23,Colorado
+2024,15,24,Army
+2024,15,25,Memphis
+2024,16,1,Oregon
+2024,16,2,Georgia
+2024,16,3,Texas
+2024,16,4,Penn State
+2024,16,5,Notre Dame
+2024,16,6,Ohio State
+2024,16,7,Tennessee
+2024,16,8,Indiana
+2024,16,9,Boise State
+2024,16,10,SMU
+2024,16,11,Alabama
+2024,16,12,Arizona State
+2024,16,13,Miami
+2024,16,14,Ole Miss
+2024,16,15,South Carolina
+2024,16,16,Clemson
+2024,16,17,BYU
+2024,16,18,Iowa State
+2024,16,19,Missouri
+2024,16,20,Illinois
+2024,16,21,Syracuse
+2024,16,22,Army
+2024,16,23,Colorado
+2024,16,24,UNLV
+2024,16,25,Memphis
+2025,11,1,Ohio State
+2025,11,2,Indiana
+2025,11,3,Texas A&M
+2025,11,4,Alabama
+2025,11,5,Georgia
+2025,11,6,Ole Miss
+2025,11,7,BYU
+2025,11,8,Texas Tech
+2025,11,9,Oregon
+2025,11,10,Notre Dame
+2025,11,11,Texas
+2025,11,12,Oklahoma
+2025,11,13,Utah
+2025,11,14,Virginia
+2025,11,15,Louisville
+2025,11,16,Vanderbilt
+2025,11,17,Georgia Tech
+2025,11,18,Miami
+2025,11,19,USC
+2025,11,20,Iowa
+2025,11,21,Michigan
+2025,11,22,Missouri
+2025,11,23,Washington
+2025,11,24,Pittsburgh
+2025,11,25,Tennessee
+2025,12,1,Ohio State
+2025,12,2,Indiana
+2025,12,3,Texas A&M
+2025,12,4,Alabama
+2025,12,5,Georgia
+2025,12,6,Texas Tech
+2025,12,7,Ole Miss
+2025,12,8,Oregon
+2025,12,9,Notre Dame
+2025,12,10,Texas
+2025,12,11,Oklahoma
+2025,12,12,BYU
+2025,12,13,Utah
+2025,12,14,Vanderbilt
+2025,12,15,Miami
+2025,12,16,Georgia Tech
+2025,12,17,USC
+2025,12,18,Michigan
+2025,12,19,Virginia
+2025,12,20,Louisville
+2025,12,21,Iowa
+2025,12,22,Pittsburgh
+2025,12,23,Tennessee
+2025,12,24,South Florida
+2025,12,25,Cincinnati
+2025,13,1,Ohio State
+2025,13,2,Indiana
+2025,13,3,Texas A&M
+2025,13,4,Georgia
+2025,13,5,Texas Tech
+2025,13,6,Ole Miss
+2025,13,7,Oregon
+2025,13,8,Oklahoma
+2025,13,9,Notre Dame
+2025,13,10,Alabama
+2025,13,11,BYU
+2025,13,12,Utah
+2025,13,13,Miami
+2025,13,14,Vanderbilt
+2025,13,15,USC
+2025,13,16,Georgia Tech
+2025,13,17,Texas
+2025,13,18,Michigan
+2025,13,19,Virginia
+2025,13,20,Tennessee
+2025,13,21,Illinois
+2025,13,22,Missouri
+2025,13,23,Houston
+2025,13,24,Tulane
+2025,13,25,Arizona State
+2025,14,1,Ohio State
+2025,14,2,Indiana
+2025,14,3,Texas A&M
+2025,14,4,Georgia
+2025,14,5,Texas Tech
+2025,14,6,Oregon
+2025,14,7,Ole Miss
+2025,14,8,Oklahoma
+2025,14,9,Notre Dame
+2025,14,10,Alabama
+2025,14,11,BYU
+2025,14,12,Miami
+2025,14,13,Utah
+2025,14,14,Vanderbilt
+2025,14,15,Michigan
+2025,14,16,Texas
+2025,14,17,USC
+2025,14,18,Virginia
+2025,14,19,Tennessee
+2025,14,20,Arizona State
+2025,14,21,SMU
+2025,14,22,Pittsburgh
+2025,14,23,Georgia Tech
+2025,14,24,Tulane
+2025,14,25,Arizona
+2025,15,1,Ohio State
+2025,15,2,Indiana
+2025,15,3,Georgia
+2025,15,4,Texas Tech
+2025,15,5,Oregon
+2025,15,6,Ole Miss
+2025,15,7,Texas A&M
+2025,15,8,Oklahoma
+2025,15,9,Alabama
+2025,15,10,Notre Dame
+2025,15,11,BYU
+2025,15,12,Miami
+2025,15,13,Texas
+2025,15,14,Vanderbilt
+2025,15,15,Utah
+2025,15,16,USC
+2025,15,17,Virginia
+2025,15,18,Arizona
+2025,15,19,Michigan
+2025,15,20,Tulane
+2025,15,21,Houston
+2025,15,22,Georgia Tech
+2025,15,23,Iowa
+2025,15,24,North Texas
+2025,15,25,James Madison
+2025,16,1,Indiana
+2025,16,2,Ohio State
+2025,16,3,Georgia
+2025,16,4,Texas Tech
+2025,16,5,Oregon
+2025,16,6,Ole Miss
+2025,16,7,Texas A&M
+2025,16,8,Oklahoma
+2025,16,9,Alabama
+2025,16,10,Miami
+2025,16,11,Notre Dame
+2025,16,12,BYU
+2025,16,13,Texas
+2025,16,14,Vanderbilt
+2025,16,15,Utah
+2025,16,16,USC
+2025,16,17,Arizona
+2025,16,18,Michigan
+2025,16,19,Virginia
+2025,16,20,Tulane
+2025,16,21,Houston
+2025,16,22,Georgia Tech
+2025,16,23,Iowa
+2025,16,24,James Madison
+2025,16,25,North Texas
+2026,10,1,Miami
+2026,10,2,Georgia
+2026,10,3,Utah
+2026,10,4,Indiana
+2026,10,5,Alabama
+2026,10,6,Kentucky
+2026,10,7,Texas
+2026,10,8,UCLA
+2026,10,9,BYU
+2026,10,10,Ole Miss
+2026,10,11,Notre Dame
+2026,10,12,Ohio State
+2026,10,13,Tennessee
+2026,10,14,LSU
+2026,10,15,Texas Tech
+2026,10,16,Wake Forest
+2026,10,17,Houston
+2026,10,18,Missouri
+2026,10,19,Iowa
+2026,10,20,USC
+2026,10,21,South Carolina
+2026,10,22,Arizona
+2026,10,23,Oregon
+2026,10,24,Florida
+2026,10,25,Boise State
+2026,11,1,Georgia
+2026,11,2,Utah
+2026,11,3,Alabama
+2026,11,4,UCLA
+2026,11,5,Notre Dame
+2026,11,6,Texas
+2026,11,7,Miami
+2026,11,8,Tennessee
+2026,11,9,Indiana
+2026,11,10,BYU
+2026,11,11,Kentucky
+2026,11,12,Texas Tech
+2026,11,13,Wake Forest
+2026,11,14,Houston
+2026,11,15,Iowa
+2026,11,16,Oregon
+2026,11,17,South Carolina
+2026,11,18,USC
+2026,11,19,Ole Miss
+2026,11,20,Ohio State
+2026,11,21,LSU
+2026,11,22,Missouri
+2026,11,23,Arizona
+2026,11,24,Boise State
+2026,11,25,Oklahoma State
+2026,12,1,Georgia
+2026,12,2,Utah
+2026,12,3,Alabama
+2026,12,4,UCLA
+2026,12,5,Texas
+2026,12,6,Notre Dame
+2026,12,7,Miami
+2026,12,8,Indiana
+2026,12,9,Tennessee
+2026,12,10,BYU
+2026,12,11,Wake Forest
+2026,12,12,Texas Tech
+2026,12,13,Oregon
+2026,12,14,Ohio State
+2026,12,15,Iowa
+2026,12,16,Kentucky
+2026,12,17,Boise State
+2026,12,18,USC
+2026,12,19,Arizona
+2026,12,20,Houston
+2026,12,21,South Carolina
+2026,12,22,Oklahoma
+2026,12,23,Louisville
+2026,12,24,Florida
+2026,12,25,Ole Miss
+2026,13,1,Georgia
+2026,13,2,Utah
+2026,13,3,Texas
+2026,13,4,Notre Dame
+2026,13,5,Tennessee
+2026,13,6,Alabama
+2026,13,7,Miami
+2026,13,8,Wake Forest
+2026,13,9,UCLA
+2026,13,10,BYU
+2026,13,11,Texas Tech
+2026,13,12,Oregon
+2026,13,13,Iowa
+2026,13,14,Indiana
+2026,13,15,USC
+2026,13,16,Arizona
+2026,13,17,Oklahoma
+2026,13,18,Houston
+2026,13,19,Louisville
+2026,13,20,Florida
+2026,13,21,Ohio State
+2026,13,22,Ole Miss
+2026,13,23,Missouri
+2026,13,24,Washington
+2026,13,25,Nebraska
+2026,14,1,Georgia
+2026,14,2,Utah
+2026,14,3,Texas
+2026,14,4,Notre Dame
+2026,14,5,Tennessee
+2026,14,6,Miami
+2026,14,7,Wake Forest
+2026,14,8,BYU
+2026,14,9,Texas Tech
+2026,14,10,Iowa
+2026,14,11,Indiana
+2026,14,12,USC
+2026,14,13,Alabama
+2026,14,14,UCLA
+2026,14,15,Oklahoma
+2026,14,16,Arizona
+2026,14,17,Oregon
+2026,14,18,Houston
+2026,14,19,Florida
+2026,14,20,Ohio State
+2026,14,21,Ole Miss
+2026,14,22,Washington
+2026,14,23,Auburn
+2026,14,24,Kentucky
+2026,14,25,Wisconsin
+2026,15,1,Georgia
+2026,15,2,Utah
+2026,15,3,Notre Dame
+2026,15,4,Wake Forest
+2026,15,5,Texas
+2026,15,6,Tennessee
+2026,15,7,Miami
+2026,15,8,BYU
+2026,15,9,Indiana
+2026,15,10,Texas Tech
+2026,15,11,Iowa
+2026,15,12,USC
+2026,15,13,Alabama
+2026,15,14,Oklahoma
+2026,15,15,UCLA
+2026,15,16,Arizona
+2026,15,17,Oregon
+2026,15,18,Houston
+2026,15,19,Florida
+2026,15,20,Ohio State
+2026,15,21,Ole Miss
+2026,15,22,Washington
+2026,15,23,Auburn
+2026,15,24,Kentucky
+2026,15,25,Wisconsin

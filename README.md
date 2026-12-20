@@ -18,16 +18,18 @@ Zero is an average FBS team. A team at +14 should beat an average team by about 
 
 ## Does it predict anything?
 
-Rankings frozen after weeks 8 and 12 of 2024 and 2025, scored on every FBS game played after each cutoff. Every method gets the same home field and the same probit link. Baselines that don't live in points get one scale parameter, fitted only on games up to the cutoff.
+Rankings frozen after weeks 8 and 12 of 2024 and 2025, scored on every FBS game played after each cutoff. Every method gets the same home field and the same probit link. Baselines that don't live in points get one scale parameter, and that scale is nested: ratings from four weeks before the cutoff, scale fitted on the weeks in between, then applied to the cutoff ratings. Fitting it on the same games that produced the ratings would send every baseline into the future overconfident, which an earlier version of this backtest did. The table below is the honest one.
 
 | Method | Games | Log loss | Brier | Accuracy | Margin MAE |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Decision model | 1157 | **0.584** | **0.201** | 0.680 | **13.13** |
-| Iterative (margin) | 1157 | 0.611 | 0.207 | **0.683** | 14.10 |
-| Average margin | 1157 | 0.606 | 0.207 | 0.679 | 13.69 |
-| Iterative (win/loss) | 1157 | 0.791 | 0.236 | 0.665 | 17.99 |
+| Decision model | 1157 | 0.584 | 0.201 | 0.680 | 13.13 |
+| Iterative (margin) | 1157 | 0.584 | 0.201 | 0.679 | **13.07** |
+| Average margin | 1157 | 0.600 | 0.207 | 0.681 | 13.37 |
+| Iterative (win/loss) | 1157 | 0.614 | 0.213 | 0.668 | 13.68 |
 
-The model wins three of the four cutoffs and loses 2025 week 8 narrowly. The pooled log loss gap is 0.027 against the iterative algorithm and 0.022 against average margin, with bootstrap intervals over games that don't cover zero. Read that with one caveat: pooled counts cover a game once per cutoff that precedes it, so the games aren't all independent and the intervals run a little tight. Accuracy is a tie. What the model really buys is calibration and margin, not more correct picks.
+That's a tie with the iterative algorithm, not a win. The pooled log loss difference is 0.0006, with a bootstrap interval from -0.013 to +0.011, and the model takes two of the four cutoffs. It does beat average margin by 0.016, an interval that stays clear of zero, though pooled counts cover a game once per cutoff that precedes it, so the games aren't all independent and every interval here runs a little tight.
+
+A tie is still the interesting result. The iterative algorithm adjusts for schedule strength by construction; the model never sees a name, a conference or an adjusted number, and it lands in the same place by reading raw game logs. If you wanted the best forecast you'd run the 2020 algorithm, since it's free and instant. What the model shows is how much schedule judgment is already in the judge.
 
 ## What about the selection committee?
 
@@ -35,13 +37,13 @@ The committee is not ground truth. It ranks resume and deservingness, this index
 
 **Where do we disagree?** Each ranking below uses only games played before a specific committee release. The committee publishes a top 25 and nothing else, so everyone below it is censored rather than tied for 26th.
 
-| Season | Games through | Top 25 overlap | Rank correlation | Mean displacement | Playoff field in our top 12 |
+| Season | Games through | Top 25 overlap | Spearman | Mean displacement | Playoff field in our top 12 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 2024 | week 12 | 21/25 | 0.73 | 8.2 | |
-| 2024 | week 15 (final) | 19/25 | 0.78 | 6.3 | 9/12 |
-| 2025 | week 12 | 17/25 | 0.80 | 9.5 | |
-| 2025 | week 15 (final) | 21/25 | 0.64 | 7.3 | 8/12 |
-| 2026 | week 14 (final) | 18/25 | 0.79 | 6.7 | 9/12 |
+| 2024 | week 12 | 21/25 | 0.78 | 8.2 | |
+| 2024 | week 15 (final) | 19/25 | 0.87 | 6.3 | 9/12 |
+| 2025 | week 12 | 17/25 | 0.82 | 9.5 | |
+| 2025 | week 15 (final) | 21/25 | 0.72 | 7.3 | 8/12 |
+| 2026 | week 14 (final) | 18/25 | 0.84 | 6.7 | 9/12 |
 
 The disagreements have a shape. The index is consistently colder than the committee on power-conference teams with good records and thin margins, like Houston (committee 21st, index 61st in the 2025 final), Missouri and Illinois in 2024, and Kentucky in 2026. It's warmer on teams that ran up margins outside the committee's view, like South Florida and James Madison in 2025 and New Mexico in 2026. Some of that is the point of ranking strength instead of resume. Some of it is probably the model overcrediting margins against soft schedules, since opponent context stays raw on purpose.
 
@@ -58,14 +60,16 @@ The index is ahead in both cuts, and the committee does worst exactly where you'
 
 Refitting random subsets of the final graph: degree 12 already correlates 0.998 with the full degree 20, with a rating error around 1.1 points. Degree 6 still correlates 0.980, at about 2.9 points of error. The backtest uses degree 12 and the published ranking degree 20, which is comfortable rather than necessary.
 
-Showing team names didn't help either. The same graph and seed at the 2025 week 12 cutoff scored 0.521 log loss with names against 0.517 without them, on 183 later games. That's one cutoff, so it proves little on its own, but reputation clearly isn't the missing signal by November.
+Showing team names didn't help either. At the 2025 week 12 cutoff, with the same seed and the same random rounds (Swiss rounds follow each fit, so only 507 of 816 pairs end up shared), names scored 0.521 log loss against 0.517 without them, on 183 later games. That's one cutoff, so it proves little on its own, but reputation clearly isn't the missing signal by November.
 
 ## Limits
 
 - Anonymous means no talent or reputation prior. That costs the most early in a season, when game logs are thin.
 - Strength is one number, so matchup effects vanish. Intransitivity in the raw answers gets reported rather than hidden; it ran about 0.06 in probability.
 - Sigma and home field are fixed for everyone. A team that plays unusually tight games gets no credit for it.
-- FBS against FBS only, in the state, the baselines and the evaluation.
+- FBS against FBS only, in the state, the baselines and the evaluation. The record column counts those games alone, so it won't match an official record that includes FCS opponents.
+- Training contamination, and it only helps the model. The backtest runs 2024 and 2025 seasons through a 2026 model, and an exact log of weeks, venues and margins is a fingerprint even without names. The model may recognize seasons it's supposed to be forecasting. The baselines and the committee get no such help, so read a tie here as an upper bound on the model, not a clean measurement. Only future seasons settle this.
+- A weak prior pulls ratings toward zero, so the extremes of the Power Index are compressed. Georgia at +29.8 is what the graph supports, not necessarily what the model implied pair by pair.
 
 ## Regenerating
 
@@ -77,7 +81,7 @@ uv run python -m college_football_rankings.generate --season 2026
 uv run streamlit run src/college_football_rankings/app.py
 ```
 
-Without a CFBD key, point `--csv` at a local schedules CSV instead. Answers cache in `.cache/` by model, pair, direction, cutoff and prompt hash, so a rerun resumes instead of repaying. A full ranking is about 2,800 questions and 1.4M tokens, which costs nothing on the free tier and takes a while anyway, since 50k tokens per minute is the binding limit. The client paces against a rolling minute and aborts if a response ever comes back outside the BYOK tier.
+Without a CFBD key, point `--csv` at a local schedules CSV instead. Those come from the SportsDataverse releases on GitHub: `gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2026.csv.gz'`, and `cfb_poll_analytics` the same way for committee ranks. Answers cache in `.cache/` by model, pair, direction, cutoff and prompt hash, so a rerun resumes instead of repaying. A full ranking is about 2,800 questions and 1.4M tokens, which costs nothing on the free tier and takes a while anyway, since 50k tokens per minute is the binding limit. The client paces against a rolling minute and aborts if a response ever comes back outside the BYOK tier.
 
 ```bash
 uv run python -m college_football_rankings.backtest --data-dir data
