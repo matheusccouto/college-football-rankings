@@ -5,18 +5,19 @@ build-backend = "uv_build"
 [project]
 name = "college-football-rankings"
 version = "0.2.0"
-description = "Unbiased college football rankings from anonymous pairwise decision-model judgments."
+description = "Unbiased college football rankings from game results alone."
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "httpx>=0.28",
-    "numpy>=2.0",
     "streamlit>=1.68.0",
 ]
 
 [dependency-groups]
+research = ["numpy>=2.0"]
 dev = [
+    { include-group = "research" },
     "pytest>=9.2.0",
     "ruff>=0.17.8",
     "ty>=1.5.0",
@@ -24,7 +25,8 @@ dev = [
 
 [tool.pytest]
 minversion = "9.0"
-testpaths = ["tests"]
+testpaths = ["tests", "research"]
+pythonpath = ["."]
 
 [tool.ruff]
 target-version = "py314"
@@ -39,7 +41,7 @@ ignore = [
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "PLR2004"]
+"{tests,research}/**/test_*.py" = ["S101", "PLR2004"]
 
 [tool.ty.rules]
 all = "error"
