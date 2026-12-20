@@ -81,6 +81,22 @@ That leaves a narrower honest claim than the round went looking for.
 The graph's residuals do seem to carry a little learnable structure, at least on development, but a heavily penalized linear model extracts it at least as well as a foundation model, for free and in milliseconds.
 Even the ridge interval covers zero, so the correction itself is a suggestion, not a result, until untouched cuts say otherwise.
 
+## Kumo Tabular does not stand in for TabPFN here
+
+When the monthly limit ran out, NVIDIA's Kumo Tabular looked like the obvious reserve: level with TabPFN-4 on TabArena, open weights, no quota.
+[`kumo.py`](kumo.py) gives it the frozen pure design unchanged, the same six development cuts, the same three categorical columns and library defaults throughout, and it fails badly.
+The large model scores **0.6200** against the graph's 0.5352 and TabPFN's 0.5365, and the small one 0.6527 ([`kumo.json`](kumo.json)).
+
+Nothing in the pipeline explains that away.
+SDM keeps the high-cardinality ID columns and only adds log counts beside them, the tables are small (about 8,000 context rows, 1,560 queries, 760-770 anonymous IDs), and the predictions are plausible spreads rather than garbage.
+What gives it away is the spread of the ratings: 3.2-6.9 points for Kumo-L against 9.5-11.4 for the graph, where TabPFN came out slightly wider than the graph.
+Kumo seems to treat an ID seen a dozen times as weak evidence and shrink toward the average team, while TabPFN infers a strength per ID and propagates it through the schedule.
+TabArena cannot see that difference, because ordinary tables rarely ask a model to solve a graph whose only signal is who played whom.
+
+It ran locally on CPU, which was the good news: about a minute a cut for small and four to five for large, on 1.5 vCPU, with weights from `nvidia/Kumo-Tabular`.
+So Kumo stays a sensible default for ordinary tabular research, where features carry the signal, and it is not a substitute in this design.
+A representation that hands it raw aggregates might work much better, but that is a different design and a new protocol, not something to sneak into this check.
+
 ## What remains, in January
 
 The Prior Labs limit resets on 2027-01-01, and both designs above are frozen as coded, controls included.
