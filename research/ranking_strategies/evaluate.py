@@ -1,0 +1,280 @@
+"""Select on 2018-2023 cutoffs, then touch 2024/25 once with the frozen design.
+
+The protocol was locked before any exploration. Selection cuts are weeks
+8 and 12 of 2018, 2019, 2021, 2022 and 2023; 2020 is never a cutoff,
+though its games stay in training and calibration, exactly as the TabPFN
+experiment's honest baseline treated it. Every method, baseline included,
+gets one scalar fitted only on same-week cutoffs of strictly earlier
+seasons, and predictions come from frozen cutoff ratings plus the shared
+home field and nothing else.
+"""
+
+import argparse
+import json
+import math
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+import numpy as np
+
+from college_football_rankings.rankings import (
+    Game,
+    games_by_team,
+    metrics,
+    power,
+    predict,
+    split_at_week,
+)
+from research.evaluation import (
+    load_committee,
+    load_playoff_fields,
+    log_loss_difference,
+    ordering_accuracy,
+    positions,
+)
+from research.ranking_strategies.model import (
+    Season,
+    bradley_terry,
+    colley,
+    elo,
+    full_graph,
+    kalman,
+    load_season,
+    offense_defense,
+    ridge_fbs,
+    supervised_margin,
+)
+
+HERE = Path(__file__).parent
+FIRST_SEASON = 2014
+VALIDATION = tuple((s, w) for s in (2018, 2019, 2021, 2022, 2023) for w in (8, 12))
+FINAL = tuple((s, w) for s in (2024, 2025) for w in (8, 12))
+FINAL_WEEKS = {2024: 15, 2025: 15}
+PLAYOFF_SIZE = 12
+Ratings = dict[str, float] | None
+Builder = Callable[[int, int], Ratings]
+
+
+class Method:
+    """Raw ratings per cutoff, plus a scale fitted only on earlier seasons."""
+
+    def __init__(self, seasons: dict[int, Season], build: Builder) -> None:
+        """Remember the data and how this method rates one cutoff."""
+        self.seasons = seasons
+        self.build = build
+        self.cache: dict[tuple[int, int], Ratings] = {}
+        self.scales: dict[tuple[int, int], float] = {}
+
+    def raw(self, season: int, week: int) -> Ratings:
+        """Unscaled ratings, computed once per cutoff."""
+        if (season, week) not in self.cache:
+            self.cache[season, week] = self.build(season, week)
+        return self.cache[season, week]
+
+    def scale(self, season: int, week: int) -> float:
+        """One scalar minimizing log loss on earlier same-week cutoffs."""
+        if (season, week) in self.scales:
+            return self.scales[season, week]
+        history = []
+        for past in range(FIRST_SEASON, season):
+            values = self.raw(past, week)
+            if values is not None:
+                history.append((scored_games(self.seasons, past, week), values))
+        if not history:
+            return 1.0
+
+        def loss(scale: float) -> float:
+            items = [
+                item
+                for games, values in history
+                for item in predict(games, {t: scale * v for t, v in values.items()})
+            ]
+            return sum(item.log_loss for item in items) / len(items)
+
+        low, high = 0.0, 200.0
+        for _ in range(80):  # golden section
+            ratio = (math.sqrt(5) - 1) / 2
+            a, b = high - ratio * (high - low), low + ratio * (high - low)
+            low, high = (low, b) if loss(a) < loss(b) else (a, high)
+        self.scales[season, week] = (low + high) / 2
+        return self.scales[season, week]
+
+    def ratings(self, season: int, week: int) -> dict[str, float]:
+        """Calibrated ratings in points, centered on an average team."""
+        values = self.raw(season, week)
+        if values is None:
+            msg = f"method cannot rate {season} week {week}"
+            raise ValueError(msg)
+        scale, mean = self.scale(season, week), float(np.mean(list(values.values())))
+        return {t: scale * (v - mean) for t, v in values.items()}
+
+
+def scored_games(seasons: dict[int, Season], season: int, week: int) -> list[Game]:
+    """Later FBS games whose teams the baseline could rate at the cut."""
+    seen, later = split_at_week(seasons[season].fbs, week)
+    known = set(games_by_team(seen))
+    return [g for g in later if {g.home_team, g.away_team} <= known]
+
+
+def methods(seasons: dict[int, Season]) -> dict[str, Method]:
+    """Every representative family, sharing one data load and caches."""
+
+    def make(fn: Callable[[dict[int, Season], int, int], Ratings]) -> Method:
+        return Method(seasons, lambda s, w: fn(seasons, s, w))
+
+    result = {
+        "iterative_honest": Method(
+            seasons,
+            lambda s, w: power(
+                split_at_week(seasons[s].fbs, w)[0], consider_margin=True
+            ),
+        ),
+        "massey": make(lambda d, s, w: ridge_fbs(d, s, w, lam=0.001)),
+        "colley": make(colley),
+        "bradley_terry": make(bradley_terry),
+        "elo_margin": make(elo),
+        "kalman": make(kalman),
+        "offense_defense": make(offense_defense),
+        "ridge_fbs": make(ridge_fbs),
+        "supervised_margin": make(supervised_margin),
+        "full_graph": make(full_graph),
+        "program_prior": make(lambda d, s, w: full_graph(d, s, w, program=True)),
+    }
+
+    def ensemble(season: int, week: int) -> Ratings:
+        graph, supervised = result["full_graph"], result["supervised_margin"]
+        if supervised.raw(season, week) is None:
+            return None
+        first, second = graph.ratings(season, week), supervised.ratings(season, week)
+        return {t: (first[t] + 0.3 * second.get(t, 0.0)) / 1.3 for t in first}
+
+    result["ensemble_graph_supervised"] = Method(seasons, ensemble)
+    return result
+
+
+def _summary(
+    seasons: dict[int, Season], method: Method, cuts: tuple[tuple[int, int], ...]
+) -> dict[str, object]:
+    per_cut, pooled = {}, []
+    for season, week in cuts:
+        items = predict(
+            scored_games(seasons, season, week), method.ratings(season, week)
+        )
+        per_cut[f"{season}-w{week}"] = metrics(items)
+        pooled.extend(items)
+    by_week = {}
+    for week in sorted({w for _, w in cuts}):
+        items = [
+            item
+            for season, at in cuts
+            if at == week
+            for item in predict(
+                scored_games(seasons, season, at), method.ratings(season, at)
+            )
+        ]
+        by_week[f"w{week}"] = metrics(items)
+    return {"pooled": metrics(pooled), "by_week": by_week, "cuts": per_cut}
+
+
+def _playoffs(
+    seasons: dict[int, Season], all_methods: dict[str, Method]
+) -> list[dict[str, object]]:
+    committee, fields = load_committee(), load_playoff_fields()
+    result: list[dict[str, object]] = []
+    for season, week in FINAL_WEEKS.items():
+        seen, later = split_at_week(seasons[season].fbs, week)
+        ranks = committee[season, week + 1]
+        field = set(fields.get(season, {}))
+        games = [
+            g
+            for g in later
+            if g.season_type != "regular" and {g.home_team, g.away_team} <= field
+        ]
+        values = {
+            "full_graph": all_methods["full_graph"].ratings(season, week),
+            "program_prior": all_methods["program_prior"].ratings(season, week),
+            "iterative": all_methods["iterative_honest"].ratings(season, week),
+            "committee": {t: -float(ranks.get(t, 999)) for t in games_by_team(seen)},
+        }
+        ours = positions(values["full_graph"])
+        result.append(
+            {
+                "season": season,
+                "games_through_week": week,
+                "playoff_games": len(games),
+                "ordering": {n: ordering_accuracy(games, v) for n, v in values.items()},
+                "log_loss": {
+                    n: metrics(predict(games, v))["log_loss"]
+                    for n, v in values.items()
+                    if n != "committee"
+                },
+                "our_top12": [
+                    t for t, _ in sorted(ours.items(), key=lambda i: i[1])[:12]
+                ],
+                "playoff_field_in_our_top12": len(
+                    field & {t for t, p in ours.items() if p <= PLAYOFF_SIZE}
+                ),
+                "games": [
+                    {
+                        "home": g.home_team,
+                        "away": g.away_team,
+                        "margin": g.home_margin,
+                        "full_graph": [ours.get(g.home_team), ours.get(g.away_team)],
+                        "committee": [ranks.get(g.home_team), ranks.get(g.away_team)],
+                    }
+                    for g in games
+                ],
+            }
+        )
+    return result
+
+
+def run(data_dir: Path) -> dict[str, object]:
+    """Run validation for every family, then the frozen final test and playoffs."""
+    seasons = {s: load_season(data_dir, s) for s in range(FIRST_SEASON, 2026)}
+    all_methods = methods(seasons)
+    validation = {}
+    for name, method in all_methods.items():
+        validation[name] = _summary(seasons, method, VALIDATION)
+        sys.stdout.write(f"validation {name}: {validation[name]['pooled']}\n")
+    final, pooled = {}, {}
+    for name in ("full_graph", "program_prior", "iterative_honest"):
+        method = all_methods[name]
+        final[name] = _summary(seasons, method, FINAL)
+        final[name]["ratings"] = {f"{s}-w{w}": method.ratings(s, w) for s, w in FINAL}
+        pooled[name] = [
+            item
+            for s, w in FINAL
+            for item in predict(scored_games(seasons, s, w), method.ratings(s, w))
+        ]
+        sys.stdout.write(f"final {name}: {final[name]['pooled']}\n")
+    return {
+        "note": (
+            "Selection on weeks 8 and 12 of 2018, 2019, 2021, 2022 and 2023 only. "
+            "The full graph and the labeled program-prior arm were frozen before "
+            "2024/25 were touched, and no other design ran on the final cuts. "
+            "Every scale comes from strictly earlier same-week cutoffs."
+        ),
+        "validation": validation,
+        "final": final,
+        "final_log_loss_vs_iterative": {
+            name: log_loss_difference(pooled[name], pooled["iterative_honest"])
+            for name in ("full_graph", "program_prior")
+        },
+        "playoffs": _playoffs(seasons, all_methods),
+    }
+
+
+def main(argv: list[str] | None = None) -> None:
+    """CLI entry point: write results.json beside this file."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data-dir", type=Path, default=Path("data"))
+    parser.add_argument("--out", type=Path, default=HERE / "results.json")
+    args = parser.parse_args(argv)
+    args.out.write_text(json.dumps(run(args.data_dir), indent=2) + "\n")
+    sys.stdout.write(f"wrote {args.out}\n")
+
+
+if __name__ == "__main__":
+    main()
