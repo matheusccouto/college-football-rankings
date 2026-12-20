@@ -10,10 +10,14 @@ seasons appears in exactly one labeled arm, ``program_prior``.
 
 import csv
 import gzip
+import hashlib
+import importlib
+import json
 import math
+import os
 from collections import Counter, defaultdict
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 import numpy as np
 
@@ -25,9 +29,6 @@ from college_football_rankings.rankings import (
     split_at_week,
 )
 from research.tabpfn.model import team_features
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 # Frozen winner. A mild cap, a small win bonus, margins deflated a little
 # in high-scoring games, and same-conference margins expanded a little,
@@ -390,16 +391,31 @@ def _features(current: Season, week: int) -> dict[str, list[float]]:
     return result
 
 
-def supervised_margin(
+@dataclass(frozen=True)
+class SupervisedData:
+    """The frozen supervised design for one cutoff, estimator not included."""
+
+    rows: np.ndarray
+    targets: np.ndarray
+    teams: list[str]
+    queries: np.ndarray
+
+
+def supervised_data(
     seasons: dict[int, Season], season: int, week: int
-) -> dict[str, float] | None:
-    """Ridge regression from raw team-state differences to future margins.
+) -> SupervisedData | None:
+    """Build the best supervised design found in the exploration.
 
     Training rows are later games of historical cutoffs near ``week`` in
     strictly earlier seasons, which is the frozen-ranking task itself
-    rather than next-game prediction. The model is linear in differences,
-    so rating a team against the mean team is its latent rating directly;
-    averaging over every opponent gives the same order.
+    rather than next-game prediction. Each row is the difference of two
+    raw team states, plus whether the game had a home team and the cutoff
+    week; the target is the margin, capped at 45. The query for a team
+    puts it against the mean team on a neutral field, so one predicted
+    margin per team is the ranking. Rows and queries arrive standardized
+    with the training center and spread, exactly as the ridge control
+    consumed them, because the estimator is the only thing that may vary
+    between the supervised arms.
     """
     if season < FIRST_SUPERVISED:  # too little history to train on
         return None
@@ -423,18 +439,89 @@ def supervised_margin(
                         + [0.0 if game.neutral_site else 1.0, float(at)]
                     )
                     targets.append(max(-45.0, min(45.0, float(game.home_margin))))
-    design_raw, y = np.array(rows), np.array(targets)
-    center, spread = design_raw.mean(0), design_raw.std(0) + 1e-9
-    design = np.column_stack([np.ones(len(rows)), (design_raw - center) / spread])
-    penalty = 10.0 * np.diag(np.r_[0.0, np.ones(design.shape[1] - 1)])
-    weights = np.linalg.solve(design.T @ design + penalty, design.T @ y)
+    raw = np.array(rows)
+    center, spread = raw.mean(0), raw.std(0) + 1e-9
     current = _features(seasons[season], week)
     teams = sorted(current)
     mean_team = np.mean([current[t] for t in teams], axis=0)
     queries = np.array(
         [[*(np.array(current[t]) - mean_team), 0.0, float(week)] for t in teams]
     )
-    values = (
-        np.column_stack([np.ones(len(teams)), (queries - center) / spread]) @ weights
+    return SupervisedData(
+        rows=(raw - center) / spread,
+        targets=np.array(targets),
+        teams=teams,
+        queries=(queries - center) / spread,
     )
-    return {t: float(v) for t, v in zip(teams, values, strict=True)}
+
+
+def _ridge(data: SupervisedData) -> np.ndarray:
+    """Ridge regression with an intercept, the original supervised control."""
+    design = np.column_stack([np.ones(len(data.rows)), data.rows])
+    penalty = 10.0 * np.diag(np.r_[0.0, np.ones(design.shape[1] - 1)])
+    weights = np.linalg.solve(design.T @ design + penalty, design.T @ data.targets)
+    return np.column_stack([np.ones(len(data.teams)), data.queries]) @ weights
+
+
+def _perpetual(data: SupervisedData) -> np.ndarray:
+    """PerpetualBooster as the spi-benchmark ran it: budget 1.0, no tuning.
+
+    The objective is the only adaptation the margin target forces, from
+    that project's log loss to squared loss here.
+    """
+    booster = importlib.import_module("perpetual").PerpetualBooster(
+        objective="SquaredLoss", budget=1.0
+    )
+    booster.fit(data.rows, data.targets)
+    return np.asarray(booster.predict(data.queries), dtype=float)
+
+
+def _tabpfn(data: SupervisedData, cutoff: str) -> np.ndarray:
+    """Hosted TabPFN-4 regression, defaults untouched, answers cached."""
+    digest = hashlib.sha256(
+        json.dumps(
+            [data.rows.tolist(), data.targets.tolist(), data.queries.tolist()]
+        ).encode()
+    ).hexdigest()[:16]
+    cache = Path(".cache/ranking_strategies") / f"tabpfn-{cutoff}-{digest}.json"
+    if cache.exists():
+        cached = json.loads(cache.read_text())
+        if len(cached) == len(data.teams):
+            return np.array(cached, dtype=float)
+    if not os.environ.get("TABPFN_TOKEN", ""):
+        msg = "TABPFN_TOKEN is not set and this cut is not in .cache/ranking_strategies"
+        raise RuntimeError(msg)
+    client = importlib.import_module("tabpfn_client")
+    client.init()
+    regressor = client.TabPFNRegressor()
+    regressor.fit(data.rows, data.targets)
+    values = np.asarray(regressor.predict(data.queries), dtype=float)
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    cache.write_text(json.dumps(values.tolist()) + "\n")
+    return values
+
+
+def supervised_margin(
+    seasons: dict[int, Season], season: int, week: int, estimator: str = "ridge"
+) -> dict[str, float] | None:
+    """Rate teams from the frozen supervised design, one estimator at a time.
+
+    ``ridge`` is the control that won the supervised family in the
+    exploration. ``tabpfn`` and ``perpetual`` see the identical rows,
+    targets and queries, minus the intercept column neither library
+    wants, so any difference between the three is the estimator and
+    nothing else.
+    """
+    data = supervised_data(seasons, season, week)
+    if data is None:
+        return None
+    if estimator == "ridge":
+        values = _ridge(data)
+    elif estimator == "perpetual":
+        values = _perpetual(data)
+    elif estimator == "tabpfn":
+        values = _tabpfn(data, f"{season}-w{week}")
+    else:
+        msg = f"unknown estimator {estimator!r}"
+        raise ValueError(msg)
+    return {t: float(v) for t, v in zip(data.teams, values, strict=True)}

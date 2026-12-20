@@ -15,6 +15,7 @@ import math
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from typing import cast
 
 import numpy as np
 
@@ -43,6 +44,7 @@ from research.ranking_strategies.model import (
     load_season,
     offense_defense,
     ridge_fbs,
+    supervised_data,
     supervised_margin,
 )
 
@@ -52,6 +54,12 @@ VALIDATION = tuple((s, w) for s in (2018, 2019, 2021, 2022, 2023) for w in (8, 1
 FINAL = tuple((s, w) for s in (2024, 2025) for w in (8, 12))
 FINAL_WEEKS = {2024: 15, 2025: 15}
 PLAYOFF_SIZE = 12
+ESTIMATOR_METHODS = (
+    "supervised_tabpfn",
+    "supervised_perpetual",
+    "ensemble_graph_tabpfn",
+    "ensemble_graph_perpetual",
+)
 Ratings = dict[str, float] | None
 Builder = Callable[[int, int], Ratings]
 
@@ -138,18 +146,34 @@ def methods(seasons: dict[int, Season]) -> dict[str, Method]:
         "offense_defense": make(offense_defense),
         "ridge_fbs": make(ridge_fbs),
         "supervised_margin": make(supervised_margin),
+        "supervised_tabpfn": make(
+            lambda d, s, w: supervised_margin(d, s, w, estimator="tabpfn")
+        ),
+        "supervised_perpetual": make(
+            lambda d, s, w: supervised_margin(d, s, w, estimator="perpetual")
+        ),
         "full_graph": make(full_graph),
         "program_prior": make(lambda d, s, w: full_graph(d, s, w, program=True)),
     }
 
-    def ensemble(season: int, week: int) -> Ratings:
-        graph, supervised = result["full_graph"], result["supervised_margin"]
-        if supervised.raw(season, week) is None:
-            return None
-        first, second = graph.ratings(season, week), supervised.ratings(season, week)
-        return {t: (first[t] + 0.3 * second.get(t, 0.0)) / 1.3 for t in first}
+    def ensemble(name: str) -> Builder:
+        """Blend the graph with one supervised arm, at the original weight."""
 
-    result["ensemble_graph_supervised"] = Method(seasons, ensemble)
+        def build(season: int, week: int) -> Ratings:
+            graph, supervised = result["full_graph"], result[name]
+            if supervised.raw(season, week) is None:
+                return None
+            first = graph.ratings(season, week)
+            second = supervised.ratings(season, week)
+            return {t: (first[t] + 0.3 * second.get(t, 0.0)) / 1.3 for t in first}
+
+        return build
+
+    result["ensemble_graph_supervised"] = Method(seasons, ensemble("supervised_margin"))
+    result["ensemble_graph_tabpfn"] = Method(seasons, ensemble("supervised_tabpfn"))
+    result["ensemble_graph_perpetual"] = Method(
+        seasons, ensemble("supervised_perpetual")
+    )
     return result
 
 
@@ -266,13 +290,71 @@ def run(data_dir: Path) -> dict[str, object]:
     }
 
 
+def add_estimator_check(data_dir: Path, out: Path) -> dict[str, object]:
+    """Swap only the supervised estimator, on the validation cuts alone.
+
+    The frozen test was touched once and stays that way, so this loads
+    no season past 2023 and merges the new validation arms into the
+    results already committed. TabPFN and Perpetual see the ridge
+    control's exact rows, targets and queries, and their ensembles reuse
+    the exploration's recipe without a new weight. The cutoffs that only
+    calibrate scales count in the cell budget too, since the API charges
+    for them all the same.
+    """
+    seasons = {s: load_season(data_dir, s) for s in range(FIRST_SEASON, 2024)}
+    budget = {}
+    for season in range(FIRST_SEASON, 2024):
+        for week in (8, 12):
+            data = supervised_data(seasons, season, week)
+            if data is not None:
+                budget[f"{season}-w{week}"] = {
+                    "training_rows": len(data.rows),
+                    "columns": int(data.rows.shape[1]),
+                    "queries": len(data.teams),
+                    "cells": (len(data.rows) + len(data.teams))
+                    * int(data.rows.shape[1]),
+                }
+    cells = sum(int(v["cells"]) for v in budget.values())
+    sys.stdout.write(f"tabpfn budget: {len(budget)} cutoffs, {cells} cells\n")
+    all_methods = methods(seasons)
+    results = cast("dict[str, object]", json.loads(out.read_text()))
+    validation = cast("dict[str, object]", results["validation"])
+    for name in ESTIMATOR_METHODS:
+        summary = _summary(seasons, all_methods[name], VALIDATION)
+        validation[name] = summary
+        sys.stdout.write(f"validation {name}: {summary['pooled']}\n")
+    results["estimator_check"] = {
+        "note": (
+            "TabPFN-4 regression (hosted defaults) and PerpetualBooster "
+            "(squared loss, budget 1.0, no tuning) on the ridge control's "
+            "exact standardized rows, capped margin targets and "
+            "mean-team queries, minus the intercept column. Validation "
+            "cuts only; seasons past 2023 were not loaded, and the "
+            "ensembles reuse the original 0.3 recipe."
+        ),
+        "tabpfn_cells": cells,
+        "tabpfn_cutoffs": budget,
+    }
+    return results
+
+
 def main(argv: list[str] | None = None) -> None:
     """CLI entry point: write results.json beside this file."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--out", type=Path, default=HERE / "results.json")
+    parser.add_argument(
+        "--estimator-check",
+        action="store_true",
+        help="add TabPFN and Perpetual validation arms to the committed results",
+    )
     args = parser.parse_args(argv)
-    args.out.write_text(json.dumps(run(args.data_dir), indent=2) + "\n")
+    results = (
+        add_estimator_check(args.data_dir, args.out)
+        if args.estimator_check
+        else run(args.data_dir)
+    )
+    args.out.write_text(json.dumps(results, indent=2) + "\n")
     sys.stdout.write(f"wrote {args.out}\n")
 
 

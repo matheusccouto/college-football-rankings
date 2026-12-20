@@ -17,6 +17,7 @@ dependencies = [
 [dependency-groups]
 research = [
     "numpy>=2.0",
+    "perpetual>=2.6.2",
     "tabpfn-client>=0.11.5",
 ]
 dev = [

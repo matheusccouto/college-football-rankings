@@ -196,6 +196,7 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "numpy" },
+    { name = "perpetual" },
     { name = "pytest" },
     { name = "ruff" },
     { name = "tabpfn-client" },
@@ -203,6 +204,7 @@ dev = [
 ]
 research = [
     { name = "numpy" },
+    { name = "perpetual" },
     { name = "tabpfn-client" },
 ]
 
@@ -215,6 +217,7 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "numpy", specifier = ">=2.0" },
+    { name = "perpetual", specifier = ">=2.6.2" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.8" },
     { name = "tabpfn-client", specifier = ">=0.11.5" },
@@ -222,6 +225,7 @@ dev = [
 ]
 research = [
     { name = "numpy", specifier = ">=2.0" },
+    { name = "perpetual", specifier = ">=2.6.2" },
     { name = "tabpfn-client", specifier = ">=0.11.5" },
 ]
 
@@ -611,6 +615,27 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/db/f1/6165ebcca27fca3f1d63f8c3a45805c2ed8568be4d09219a2aa45e792c14/password_strength-0.0.3.post2.tar.gz", hash = "sha256:bf4df10a58fcd3abfa182367307b4fd7b1cec518121dd83bf80c1c42ba796762", size = 12857, upload-time = "2019-01-04T13:41:29.711Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1c/d6/08fd888c980589e4e27c2a4177e972481e8881600138e63afb785fe52630/password_strength-0.0.3.post2-py2.py3-none-any.whl", hash = "sha256:6739357c2863d707b7c7f247ff7c6882a70904a18d12c9aaf98f8b95da176fb9", size = 12167, upload-time = "2019-01-04T13:41:27.497Z" },
+]
+
+[[package]]
+name = "perpetual"
+version = "2.6.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/0e/89/d74ec30ba01028409b66fa7119e2915e7f314d638fa1a9ed5f42a570a43f/perpetual-2.6.2.tar.gz", hash = "sha256:860b5072b7c0041cffceac95904af884631b2fb98996cba19020205b2dd81971", size = 952077, upload-time = "2026-12-14T13:14:59.462Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/f5/e0/16101a79ef867a18d931616fdc38ddaffb94b2717421fd9a6ee809586ef0/perpetual-2.6.2-cp314-cp314-macosx_10_12_x86_64.whl", hash = "sha256:f72a82892297dde118ebfcec2a59155987acaeacb7ea56e949f548065ac64cc7", size = 1031898, upload-time = "2026-12-14T13:14:46.271Z" },
+    { url = "https://files.pythonhosted.org/packages/70/8a/dda9aefbb9856afefdbd72dbe65eca83ead376d35e7c12126bb6ab6526d9/perpetual-2.6.2-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:8ef6a37ed1d157ebda76460a8db93d331fa5ff6f95b454f1d8858e0856768229", size = 923109, upload-time = "2026-12-14T13:14:47.691Z" },
+    { url = "https://files.pythonhosted.org/packages/e5/10/6528524fdbc5922b59fcf168b3c3b6dfe1e6a0319bbcd88746636715ebc5/perpetual-2.6.2-cp314-cp314-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:50942dc31d69fb151ef1707a8881d68e3a55db4e51ebb6b87b725c6f894e4d0c", size = 979528, upload-time = "2026-12-14T13:14:49.073Z" },
+    { url = "https://files.pythonhosted.org/packages/06/72/6fd361db690f0aa12a34a0e91c855b7ab29cb3736e5922feb2dabf3b2e76/perpetual-2.6.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:f78c879139c762c0269d9268edcc299eddceea4174dbce4c4f3099067a1959ce", size = 1078870, upload-time = "2026-12-14T13:14:50.688Z" },
+    { url = "https://files.pythonhosted.org/packages/fd/fd/af0a9ac82b56e69263a55e02ed685c2288d8a76d2816a7b23fc4ee81ac0e/perpetual-2.6.2-cp314-cp314-win_amd64.whl", hash = "sha256:ca8ca7e6dfa7a1400006addf2bf566e2d3e28d78496a6fd2e5fd71e27ec28cbe", size = 960295, upload-time = "2026-12-14T13:14:52.104Z" },
+    { url = "https://files.pythonhosted.org/packages/15/27/adc7f111c52f03c1ca2c7731faa3995ddf8b65d2705e1d6aa3b5164ff55a/perpetual-2.6.2-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:df128a48f2128b7726a91fd800d24406a0cc6b686bdf53bac678bd3748389756", size = 922787, upload-time = "2026-12-14T13:14:53.703Z" },
+    { url = "https://files.pythonhosted.org/packages/19/e6/191b1ce7337d48728c5784178b3b5ab03fc5ef74e50251ad3b720600eac7/perpetual-2.6.2-cp315-cp315-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:75e75b61e02b7edb1d97e9fb592f6846a54b7288d6f8783525f4e10917861726", size = 979201, upload-time = "2026-12-14T13:14:55.374Z" },
+    { url = "https://files.pythonhosted.org/packages/55/a6/c85e32fb9818646ab3e31cf24de0f6e3cb69a711bc19cd12dc9b1cd59d80/perpetual-2.6.2-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:e9b8b40fd0e5da65a5e15a0cc9ed4384c5bf06938add07bd63fef8d4fa992815", size = 1078642, upload-time = "2026-12-14T13:14:56.852Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/07/5c066fbf423b03e0fe7c297319acbf3a1d415c44dd50c373213fdc6f9f9a/perpetual-2.6.2-cp315-cp315-win_amd64.whl", hash = "sha256:0d21dab20deddc41ce63c000223a6bd300eb5bbab7b93b4b8041de046e09eb90", size = 960326, upload-time = "2026-12-14T13:14:58.163Z" },
 ]
 
 [[package]]
