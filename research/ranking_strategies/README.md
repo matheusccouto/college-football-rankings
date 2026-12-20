@@ -31,7 +31,8 @@ Pooled log loss over the ten selection cuts, 2,430 games, with the representativ
 | **Program prior (labeled)** | **0.5514** | 0.5506 | 0.5537 |
 | **Full FBS+FCS graph ridge** | **0.5536** | 0.5537 | 0.5535 |
 | Ensemble, graph + supervised | 0.5549 | 0.5539 | 0.5577 |
-| Supervised margin regression | 0.5595 | 0.5586 | 0.5622 |
+| Supervised margin regression (ridge) | 0.5595 | 0.5586 | 0.5622 |
+| Same design, TabPFN-4 | 0.5614 | 0.5612 | 0.5622 |
 | Kalman random walk | 0.5603 | 0.5610 | 0.5586 |
 | Ridge, raw FBS margins | 0.5604 | 0.5615 | 0.5574 |
 | Massey, unregularized | 0.5619 | 0.5617 | 0.5622 |
@@ -40,6 +41,7 @@ Pooled log loss over the ten selection cuts, 2,430 games, with the representativ
 | Elo with margin | 0.5824 | 0.5859 | 0.5725 |
 | Colley | 0.5906 | 0.5933 | 0.5832 |
 | Bradley-Terry | 0.5924 | 0.5945 | 0.5867 |
+| Same design, Perpetual | 0.6043 | 0.6088 | 0.5918 |
 
 Wins and losses alone are not enough, which Colley, Bradley-Terry and win-only Elo all show the same way.
 Sequential updates also lose to solving the whole graph at once, and the Kalman version only matches plain ridge, because team strength barely drifts within a season once margins carry this much noise.
@@ -51,7 +53,14 @@ Hard blowout caps hurt badly (cap 14 gave 0.573) and only a mild cap survived; t
 A hierarchical conference effect and a conference prior from last season both gave nothing, because non-conference games already identify conference strength by week 8.
 Directly regressing a team's future average margin was the worst supervised idea (0.577), nonlinear feature expansions overfit, and all-pairs probit-style aggregation changed nothing once the model was linear in differences.
 Extending the graph to Division II and III gave 0.5542 against 0.5540 without them, and selecting the ridge penalty per cut from past seasons tied the fixed penalty while picking wildly different values.
-TabPFN never got called: its family lost, ensembles did not help, and plain logistic regression had already tied it in the earlier experiment, so spending API budget there would have bought a more expensive version of a dead end.
+TabPFN didn't get called during the exploration, since its family lost and plain logistic regression had already tied it in the earlier experiment.
+Matheus asked for the number instead of the argument, so a later check swapped only the estimator inside the frozen supervised design: hosted TabPFN-4 regression at its defaults, and PerpetualBooster with squared loss at the budget the spi-benchmark used, no tuning for either.
+Both saw the ridge control's exact standardized rows, capped margin targets and mean-team queries, minus the intercept column, on the validation cuts alone, with no season past 2023 loaded.
+TabPFN landed just behind the ridge control, 0.5614 against 0.5595, and Perpetual fell apart at 0.6043, with individual cuts swinging from 0.537 to 0.653.
+Neither ensemble helped the graph either: the original 0.3 recipe gave 0.5555 with TabPFN and 0.5585 with Perpetual, against 0.5536 for the graph alone.
+One caveat belongs here.
+The frozen query asks about a team against the mean team, which a linear model handles exactly and a nonlinear one has to extrapolate, since no training row looks like that.
+This check answers whether a fancier estimator rescues the supervised design, and it doesn't; it isn't a claim about the best ranking either library could build under a design of its own.
 
 ## The winner, and where the gain lives
 
@@ -99,8 +108,11 @@ It also ranked Notre Dame third and fifth in seasons when the committee's field 
 
 ```bash
 uv run --group research python -m research.ranking_strategies.evaluate --data-dir data
+uv run --group research python -m research.ranking_strategies.evaluate --estimator-check --data-dir data
 ```
 
 Schedules come from SportsDataverse (CC-BY), 2014 onward: `gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2014.csv.gz'`.
 Unlike the earlier experiments, this one needs the FCS rows in those files, which the shared loader drops, so `model.py` parses them itself.
 Raw data stays out of git; the committed artifact is derived numbers and ratings.
+The second command is the estimator check above: validation only, no season past 2023 loaded, and it merges its arms into the committed results without touching the frozen test.
+TabPFN answers cache in `.cache/ranking_strategies/`; a cold run costs about 1.5M cells across the sixteen cutoffs that validation and its scales need, and needs `TABPFN_TOKEN`.
