@@ -31,3 +31,4 @@ data/
 *.csv.gz
 # Committee ranks are small public facts with a citation, not raw data.
 !artifacts/*.csv
+!research/**/*.csv

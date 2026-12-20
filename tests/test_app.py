@@ -20,4 +20,4 @@ def test_app_renders_the_committed_ranking() -> None:
     table = at.dataframe[0].value
     assert len(table) > 100
     assert list(table.columns)[:3] == ["#", "Team", "Record (FBS)"]
-    assert table["Power Index"].is_monotonic_decreasing
+    assert table["Points"].is_monotonic_decreasing
