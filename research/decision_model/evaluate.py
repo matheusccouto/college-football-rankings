@@ -5,7 +5,6 @@ cuts needs no API key and makes no request.
 """
 
 import argparse
-import csv
 import json
 import sys
 from datetime import UTC, datetime
@@ -34,11 +33,17 @@ from research.decision_model.model import (
     MODEL,
     SEED,
     Ranking,
-    bootstrap_intervals,
-    fit,
-    pair_bundles,
     rank,
 )
+from research.evaluation import (
+    load_committee,
+    load_playoff_fields,
+    log_loss_difference,
+    ordering_accuracy,
+    positions,
+    spearman,
+)
+from research.probit import bootstrap_intervals, fit, pair_bundles
 
 HERE = Path(__file__).parent
 BACKTEST_CUTS = ((2024, 8), (2024, 12), (2025, 8), (2025, 12))
@@ -56,35 +61,6 @@ UNFINISHED_SEASON = 2026
 
 def _seasons(data_dir: Path, wanted: set[int]) -> dict[int, list[Game]]:
     return {s: load_csv(data_dir / f"cfb_schedules_{s}.csv.gz") for s in sorted(wanted)}
-
-
-def _positions(values: dict[str, float]) -> dict[str, int]:
-    order = sorted(values, key=lambda team: values[team], reverse=True)
-    return {team: position + 1 for position, team in enumerate(order)}
-
-
-def log_loss_difference(
-    first: list[Prediction], second: list[Prediction]
-) -> dict[str, float]:
-    """Mean log loss difference with a bootstrap interval over games.
-
-    Both lists must cover the same games in the same order. An interval
-    covering zero means the gap is inside the noise.
-    """
-    if [item.game_id for item in first] != [item.game_id for item in second]:
-        msg = "prediction lists do not cover the same games"
-        raise ValueError(msg)
-    gaps = np.array(
-        [a.log_loss - b.log_loss for a, b in zip(first, second, strict=True)]
-    )
-    rnd = np.random.default_rng(11)
-    means = gaps[rnd.integers(0, len(gaps), size=(2000, len(gaps)))].mean(axis=1)
-    return {
-        "difference": float(gaps.mean()),
-        "low": float(np.quantile(means, 0.025)),
-        "high": float(np.quantile(means, 0.975)),
-        "n": float(len(gaps)),
-    }
 
 
 def _backtest_cut(
@@ -153,61 +129,6 @@ def run_backtest(data_dir: Path) -> dict[str, object]:
     }
 
 
-def load_committee() -> dict[tuple[int, int], dict[str, int]]:
-    """Committee ranks by (season, release week), from the committed CSV."""
-    rankings: dict[tuple[int, int], dict[str, int]] = {}
-    with (HERE / "committee_rankings.csv").open(newline="") as handle:
-        for row in csv.DictReader(handle):
-            key = (int(row["season"]), int(row["release_week"]))
-            rankings.setdefault(key, {})[row["team"]] = int(row["rank"])
-    return rankings
-
-
-def load_playoff_fields() -> dict[int, dict[str, int]]:
-    """Playoff seeds by season, as far as the schedule has them."""
-    fields: dict[int, dict[str, int]] = {}
-    with (HERE / "playoff_fields.csv").open(newline="") as handle:
-        for row in csv.DictReader(handle):
-            fields.setdefault(int(row["season"]), {})[row["team"]] = int(row["seed"])
-    return fields
-
-
-def _ordering_accuracy(
-    games: list[Game], better: dict[str, float]
-) -> dict[str, float] | None:
-    """How often the team with the higher value won, ties in value skipped."""
-    scored = [
-        g
-        for g in games
-        if g.home_margin != 0
-        and better.get(g.home_team, 0.0) != better.get(g.away_team, 0.0)
-    ]
-    if not scored:
-        return None
-    hits = sum(
-        1
-        for g in scored
-        if (better.get(g.home_team, 0.0) > better.get(g.away_team, 0.0))
-        == (g.home_margin > 0)
-    )
-    return {
-        "n": float(len(scored)),
-        "accuracy": hits / len(scored),
-        "hits": float(hits),
-    }
-
-
-def _spearman(first: np.ndarray, second: np.ndarray) -> float:
-    """Spearman correlation: Pearson over positions re-ranked within the set."""
-
-    def rerank(values: np.ndarray) -> np.ndarray:
-        ranks = np.empty(len(values), dtype=float)
-        ranks[np.argsort(values)] = np.arange(len(values))
-        return ranks
-
-    return float(np.corrcoef(rerank(first), rerank(second))[0, 1])
-
-
 def _committee_cut(
     games: list[Game],
     season: int,
@@ -224,7 +145,7 @@ def _committee_cut(
     """
     seen, later = split_at_week(games, week)
     result = rank(seen, f"{season}-w{week}")
-    ours = _positions(result.fit.ratings)
+    ours = positions(result.fit.ratings)
     ranked = [team for team in committee if team in ours]
     committee_order = np.array([committee[t] for t in ranked], dtype=float)
     our_order = np.array([ours[t] for t in ranked], dtype=float)
@@ -259,7 +180,7 @@ def _committee_cut(
         "games_seen": len(seen),
         "games_after": len(later),
         "top25_overlap": len(our_top25 & set(committee)),
-        "rank_correlation_ranked": _spearman(committee_order, our_order),
+        "rank_correlation_ranked": spearman(committee_order, our_order),
         "mean_displacement": float(np.mean(np.abs(our_order - committee_order))),
         "disagreements": disagreements[:6],
         "ours_top25_unranked_by_committee": sorted(
@@ -267,10 +188,10 @@ def _committee_cut(
             key=lambda row: int(row["ours"]),
         ),
         "future_both_ranked": {
-            n: _ordering_accuracy(both, v) for n, v in methods.items()
+            n: ordering_accuracy(both, v) for n, v in methods.items()
         },
         "future_either_ranked": {
-            n: _ordering_accuracy(either, v) for n, v in methods.items()
+            n: ordering_accuracy(either, v) for n, v in methods.items()
         },
         "our_top12": [
             t for t, _ in sorted(ours.items(), key=lambda i: i[1])[:PLAYOFF_SIZE]
@@ -355,7 +276,7 @@ def ranking_artifact(games: list[Game], cutoff: str) -> dict[str, object]:
     iterative_points = nested_scaled_ratings(
         games, last_regular, lambda g: power(g, consider_margin=True)
     )
-    iterative_positions = _positions(iterative_points)
+    iterative_positions = positions(iterative_points)
     team_records = records(games)
     order = sorted(result.teams, key=lambda t: result.fit.ratings[t], reverse=True)
     return {
