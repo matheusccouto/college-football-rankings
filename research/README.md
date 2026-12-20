@@ -10,6 +10,8 @@ Attempts to beat the product, kept runnable with their evidence.
 
 | [ranking_strategies](ranking_strategies/README.md) | A ridge over one FBS and FCS graph, selected on 2018-2023 and frozen before the test, beat the iterative algorithm in its most honest form on 2024/25 (0.564 against 0.581, interval clear of zero). Whether the product should change is Matheus's call. |
 
+| [tabpfn_graph](tabpfn_graph/README.md) | TabPFN given only games with anonymous IDs resolved the schedule graph in context and tied the hand-tuned ridge on development (0.5365 against 0.5352, interval covering zero), while a TabPFN correction to the graph lost to plain ridge on the same rows. The monthly API limit stopped the round, so confirmation and the test wait for January with both designs frozen. |
+
 Each subfolder is self-contained and runs from the repo root with `uv run --group research python -m research.<experiment>.<module>`; its README gives the exact commands.
 To add an experiment, copy the shape of the ones that exist: code, tests and artifacts in the subfolder, a README saying what was tested and what it gave, and anything shared with the product imported from `college_football_rankings.rankings` rather than duplicated.
 Code a second experiment also wants moves up a level when that experiment exists, not before; `probit.py` and `evaluation.py` got there that way.

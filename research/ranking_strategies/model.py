@@ -337,7 +337,7 @@ def _mean(values: list[float], fallback: float = 0.0) -> float:
     return sum(values) / len(values) if values else fallback
 
 
-def _features(current: Season, week: int) -> dict[str, list[float]]:
+def supervised_features(current: Season, week: int) -> dict[str, list[float]]:
     """Raw aggregates: the TabPFN set plus two-hop context, form and FCS."""
     seen, _ = split_at_week(current.fbs, week)
     base, by_team = team_features(seen), games_by_team(seen)
@@ -422,7 +422,7 @@ def supervised_data(
     rows, targets = [], []
     for past in range(2014, season):
         for at in (week - 2, week, week + 2):
-            features = _features(seasons[past], at)
+            features = supervised_features(seasons[past], at)
             seen, later = split_at_week(seasons[past].fbs, at)
             known = set(games_by_team(seen))
             for game in later:
@@ -441,7 +441,7 @@ def supervised_data(
                     targets.append(max(-45.0, min(45.0, float(game.home_margin))))
     raw = np.array(rows)
     center, spread = raw.mean(0), raw.std(0) + 1e-9
-    current = _features(seasons[season], week)
+    current = supervised_features(seasons[season], week)
     teams = sorted(current)
     mean_team = np.mean([current[t] for t in teams], axis=0)
     queries = np.array(
