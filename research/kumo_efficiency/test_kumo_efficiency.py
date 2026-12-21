@@ -54,6 +54,10 @@ def data_of(extra: list[Game] | None = None) -> Data:
     data.seasons = {
         s: season_of(s, extra if s == 2016 else None) for s in range(2014, 2017)
     }
+    # No box or play-by-play behind synthetic seasons, said out loud now
+    # that a missing file is an error rather than an empty season.
+    data.box_cache = {season: {} for season in data.seasons}
+    data.pbp_cache = {season: {} for season in data.seasons}
     return data
 
 

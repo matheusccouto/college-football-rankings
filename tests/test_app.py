@@ -19,5 +19,5 @@ def test_app_renders_the_committed_ranking() -> None:
     assert at.title[0].value == "College Football Rankings"
     table = at.dataframe[0].value
     assert len(table) > 100
-    assert list(table.columns)[:3] == ["#", "Team", "Record (FBS)"]
+    assert list(table.columns)[:3] == ["#", "Team", "Record"]
     assert table["Points"].is_monotonic_decreasing

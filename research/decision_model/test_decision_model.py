@@ -5,7 +5,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import pytest
 
-from college_football_rankings.rankings import Game, win_probability
+from college_football_rankings.rankings import Game
 from research.decision_model.evaluate import load_committee, load_playoff_fields
 from research.decision_model.model import (
     DecisionClient,
@@ -14,6 +14,7 @@ from research.decision_model.model import (
     swiss_matching,
     team_states,
 )
+from research.evaluation import win_probability
 from research.probit import (
     Observation,
     bootstrap_intervals,

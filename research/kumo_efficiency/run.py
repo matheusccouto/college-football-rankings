@@ -127,8 +127,10 @@ DEEP_FEATURES = _BASE + tuple(
     if name not in _BASE
 )
 # The best honest ridge from development, and the table the ceiling uses.
-# Ridge liked every feature and every row; Kumo did not, which is itself
-# one of the round's findings.
+# Ridge liked this wider table and every row, where Kumo wanted fewer of
+# both, which is itself one of the round's findings. Wider is not
+# everything: the extra box and play-by-play families and recent form
+# (BOX_EXTRA, PBP_EXTRA, FORM) lost in screens and never joined it.
 DEEP = Design(
     "deep",
     DEEP_FEATURES,

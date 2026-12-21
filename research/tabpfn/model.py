@@ -11,7 +11,7 @@ the unadjusted records and margins of opponents in their other games.
 No iterative rating, Elo, Massey rating or other schedule-strength
 adjustment enters the matrix. Deciding what a result is worth is the
 model's job, because it is competing with the algorithm that does that
-adjustment in the product.
+adjustment in the product at the time.
 """
 
 import hashlib
@@ -185,7 +185,7 @@ def _probabilities(
         raise RuntimeError(msg)
     client = importlib.import_module("tabpfn_client")
     client.init()
-    classifier = client.TabPFNClassifier()
+    classifier = client.TabPFNClassifier(model_path="v4_default")
     rows, labels = training
     classifier.fit(np.array(rows), np.array(labels))
     raw = classifier.predict_proba(np.array(queries))
