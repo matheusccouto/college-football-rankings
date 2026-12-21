@@ -1,36 +1,37 @@
-"""Games, the 2020 iterative ranker, and honest scoring of any ratings.
+"""Games and the ranking: one ridge regression over FBS and FCS results.
 
-FBS against FBS only, everywhere. Experiments under ``research/`` import
-this module instead of carrying their own data or evaluation code.
+The product shows a ranking, so it carries no probability machinery at
+all: no scale fitted on earlier seasons, no sigma, no win probability.
+A scale cannot change an order, and the page never promised one. Scoring
+and the 2020 iterative algorithm the graph replaced live in
+``research/``, where they are still the yardstick and the history.
 """
 
 import argparse
 import csv
 import gzip
 import json
-import math
 import os
 import sys
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import TYPE_CHECKING
 
 import httpx
+import numpy as np
 
-if TYPE_CHECKING:
-    from collections.abc import Callable
-
-# Margin spread given the spread (Sides & Harvill, arXiv:2212.08116) and a
-# fixed home field, shared by every method anyone scores here.
-SIGMA = 15.5
 HOME_FIELD = 2.5
-TOLERANCE = 1e-6
+# Blowouts stop counting here. Without a cap, running up the score on a
+# weak FCS team buys rating the rest of the schedule never confirms.
+CAP = 45.0
+# Where an FCS team starts, in points below an average FBS team. Its own
+# games move it from there, which is the point of giving it a node.
+FCS_START = -26.0
 
 
 @dataclass(frozen=True)
 class Game:
-    """One completed FBS against FBS game."""
+    """One completed game. Divisions default to FBS for synthetic games."""
 
     game_id: str
     season: int
@@ -42,6 +43,8 @@ class Game:
     away_team: str
     home_points: int
     away_points: int
+    home_division: str = "fbs"
+    away_division: str = "fbs"
 
     @property
     def home_margin(self) -> int:
@@ -68,13 +71,15 @@ class Game:
         return f"{'P' if self.season_type == 'postseason' else 'W'}{self.week}"
 
 
-def _game(row: dict[str, object]) -> Game | None:
-    """Build a game from normalized keys, or skip incomplete and FCS rows."""
+def _game(row: dict[str, object], *, include_fcs: bool) -> Game | None:
+    """Build a game from normalized keys, or skip rows we do not rank from."""
+    divisions = tuple(
+        str(row.get(f"{side}classification", row.get(f"{side}division"))).lower()
+        for side in ("home", "away")
+    )
     if str(row.get("completed")).lower() != "true":
         return None
-    if str(row.get("homeclassification", row.get("homedivision"))).lower() != "fbs":
-        return None
-    if str(row.get("awayclassification", row.get("awaydivision"))).lower() != "fbs":
+    if not set(divisions) <= ({"fbs", "fcs"} if include_fcs else {"fbs"}):
         return None
     if row.get("homepoints") in (None, "") or row.get("awaypoints") in (None, ""):
         return None
@@ -89,29 +94,48 @@ def _game(row: dict[str, object]) -> Game | None:
         away_team=str(row["awayteam"]),
         home_points=int(float(str(row["homepoints"]))),
         away_points=int(float(str(row["awaypoints"]))),
+        home_division=divisions[0],
+        away_division=divisions[1],
     )
 
 
-def _normalized(rows: list[dict[str, object]]) -> list[Game]:
-    games = [
-        game
+def _normalized(
+    rows: list[dict[str, object]], *, include_fcs: bool = False
+) -> list[Game]:
+    games = {
+        game.game_id: game
         for row in rows
-        if (game := _game({k.lower().replace("_", ""): v for k, v in row.items()}))
-    ]
-    return sorted(games, key=lambda game: (game.start_date, game.game_id))
+        if (
+            game := _game(
+                {k.lower().replace("_", ""): v for k, v in row.items()},
+                include_fcs=include_fcs,
+            )
+        )
+    }
+    return sorted(games.values(), key=lambda game: (game.start_date, game.game_id))
 
 
-def load_csv(path: Path) -> list[Game]:
-    """Load completed FBS games from a SportsDataverse schedules CSV."""
+def load_csv(path: Path, *, include_fcs: bool = False) -> list[Game]:
+    """Load completed games from a SportsDataverse schedules CSV.
+
+    FBS against FBS by default, because the frozen experiments in
+    ``research/`` were scored that way and their numbers should not move
+    under them. The product asks for FCS games too.
+    """
     if path.suffix == ".gz":
         with gzip.open(path, "rt", newline="") as handle:
-            return _normalized(list(csv.DictReader(handle)))
+            return _normalized(list(csv.DictReader(handle)), include_fcs=include_fcs)
     with path.open(newline="") as handle:
-        return _normalized(list(csv.DictReader(handle)))
+        return _normalized(list(csv.DictReader(handle)), include_fcs=include_fcs)
 
 
-def fetch_cfbd(season: int) -> list[Game]:
-    """Fetch one season from CFBD, using ``CFBD_KEY``."""
+def fetch_cfbd(season: int, *, include_fcs: bool = False) -> list[Game]:
+    """Fetch one season from CFBD, using ``CFBD_KEY``.
+
+    Untested against the live API, since nobody here has a key yet. A game
+    between divisions can arrive from both division queries, so the
+    normalizer keeps one copy per game id.
+    """
     key = os.environ.get("CFBD_KEY", "")
     if not key:
         msg = "CFBD_KEY is not set; get a free key at collegefootballdata.com/key"
@@ -122,14 +146,19 @@ def fetch_cfbd(season: int) -> list[Game]:
         headers={"Authorization": f"Bearer {key}"},
         timeout=60.0,
     ) as client:
-        for season_type in ("regular", "postseason"):
-            response = client.get(
-                "/games",
-                params={"year": season, "seasonType": season_type, "division": "fbs"},
-            )
-            response.raise_for_status()
-            rows.extend(response.json())
-    return _normalized(rows)
+        for division in ("fbs", "fcs") if include_fcs else ("fbs",):
+            for season_type in ("regular", "postseason"):
+                response = client.get(
+                    "/games",
+                    params={
+                        "year": season,
+                        "seasonType": season_type,
+                        "division": division,
+                    },
+                )
+                response.raise_for_status()
+                rows.extend(response.json())
+    return _normalized(rows, include_fcs=include_fcs)
 
 
 def games_by_team(games: list[Game]) -> dict[str, list[Game]]:
@@ -147,7 +176,7 @@ def teams_in(games: list[Game]) -> list[str]:
 
 
 def records(games: list[Game]) -> dict[str, str]:
-    """Win-loss record over FBS games alone, so FCS wins do not count."""
+    """Win-loss record over the games given. The product gives every game."""
     result = {}
     for team, schedule in games_by_team(games).items():
         wins = sum(1 for game in schedule if game.margin_for(team) > 0)
@@ -162,146 +191,56 @@ def split_at_week(games: list[Game], week: int) -> tuple[list[Game], list[Game]]
     return seen, [g for g in games if g.game_id not in ids]
 
 
-def power(games: list[Game], *, consider_margin: bool = False) -> dict[str, float]:
-    """Iterate the 2020 algorithm to equilibrium, power in 0-1.
+def ratings(games: list[Game]) -> dict[str, float]:
+    """Rate every FBS team, in points, with zero at an average FBS team.
 
-    Beating a strong opponent earns more than beating a weak one, and
-    losing to a weak one costs more. Everyone starts at 0.5; the 2020
-    version started random, and the equilibrium does not care.
+    Each game is one equation saying the home team is about this many
+    points better than the away team, and ridge regression finds the
+    strengths that disagree with the season least. Schedule strength is
+    not an input anywhere; it falls out of solving every game at once,
+    because a margin against a strong opponent can only be explained by
+    being strong yourself.
+
+    FCS teams get their own strengths and their own games, starting well
+    below average, so beating a good FCS team is not the same observation
+    as beating a bad one. That was the largest lever after the estimator
+    itself. Only FBS teams come back.
+
+    Three constants survive from the tuned version in ``research/``: home
+    field, the blowout cap, and where FCS teams start. Every team is also
+    pulled toward its starting point with the weight of one game, so a
+    single result cannot buy a full-strength rating. The README says what
+    the rest was worth and what dropping it cost.
     """
-    by_team = games_by_team(games)
-    current = dict.fromkeys(by_team, 0.5)
-    for _ in range(1000):
-        future = {}
-        for team, schedule in by_team.items():
-            total = 0.0
-            for game in schedule:
-                margin = float(game.margin_for(team))
-                if not consider_margin:
-                    margin = max(-1.0, min(1.0, margin))
-                opponent = current[game.opponent_of(team)]
-                total += (opponent if margin > 0 else 1 - opponent) * margin
-            future[team] = total
-        low, high = min(future.values()), max(future.values())
-        future = (
-            dict.fromkeys(future, 0.5)
-            if high == low
-            else {t: (v - low) / (high - low) for t, v in future.items()}
-        )
-        moved = max(abs(future[t] - current[t]) for t in current)
-        current = future
-        if moved < TOLERANCE:
-            return current
-    msg = "not enough games played to find equilibrium"
-    raise RuntimeError(msg)
-
-
-def average_margin(games: list[Game]) -> dict[str, float]:
-    """Return the dumb baseline: mean margin, no schedule credit."""
-    return {
-        team: sum(g.margin_for(team) for g in schedule) / len(schedule)
-        for team, schedule in games_by_team(games).items()
+    divisions = {}
+    for game in games:
+        divisions[game.home_team] = game.home_division
+        divisions[game.away_team] = game.away_division
+    teams = sorted(divisions)
+    index = {team: i for i, team in enumerate(teams)}
+    matrix = np.eye(len(teams))
+    vector = np.array([FCS_START if divisions[t] == "fcs" else 0.0 for t in teams])
+    for game in games:
+        home, away = index[game.home_team], index[game.away_team]
+        margin = max(-CAP, min(CAP, float(game.home_margin)))
+        margin -= 0.0 if game.neutral_site else HOME_FIELD
+        matrix[home, home] += 1
+        matrix[away, away] += 1
+        matrix[home, away] -= 1
+        matrix[away, home] -= 1
+        vector[home] += margin
+        vector[away] -= margin
+    values = np.linalg.solve(matrix, vector)
+    fbs = {
+        team: float(values[index[team]]) for team in teams if divisions[team] == "fbs"
     }
-
-
-def win_probability(spread: float) -> float:
-    """Win probability implied by a spread in points."""
-    return 0.5 * (1.0 + math.erf(spread / SIGMA / math.sqrt(2.0)))
-
-
-@dataclass(frozen=True)
-class Prediction:
-    """One game's predicted home spread and what happened."""
-
-    game_id: str
-    spread: float
-    margin: int
-
-    @property
-    def log_loss(self) -> float:
-        """Log loss of this game."""
-        p = min(max(win_probability(self.spread), 1e-9), 1 - 1e-9)
-        y = 1.0 if self.margin > 0 else 0.0 if self.margin < 0 else 0.5
-        return -y * math.log(p) - (1 - y) * math.log(1 - p)
-
-
-def predict(games: list[Game], ratings: dict[str, float]) -> list[Prediction]:
-    """Predict games whose teams both have a rating."""
-    return [
-        Prediction(
-            g.game_id,
-            ratings[g.home_team]
-            - ratings[g.away_team]
-            + (0.0 if g.neutral_site else HOME_FIELD),
-            g.home_margin,
-        )
-        for g in games
-        if g.home_team in ratings and g.away_team in ratings
-    ]
-
-
-def metrics(predictions: list[Prediction]) -> dict[str, float]:
-    """Log loss, Brier, accuracy and margin MAE."""
-    n = len(predictions)
-    won = [1.0 if p.margin > 0 else 0.0 if p.margin < 0 else 0.5 for p in predictions]
-    return {
-        "n": float(n),
-        "log_loss": sum(p.log_loss for p in predictions) / n,
-        "brier": sum(
-            (win_probability(p.spread) - y) ** 2
-            for p, y in zip(predictions, won, strict=True)
-        )
-        / n,
-        "accuracy": sum(
-            1.0 for p in predictions if p.margin and (p.spread > 0) == (p.margin > 0)
-        )
-        / n,
-        "margin_mae": sum(abs(p.spread - p.margin) for p in predictions) / n,
-    }
-
-
-def nested_scaled_ratings(
-    games: list[Game],
-    week: int,
-    build: Callable[[list[Game]], dict[str, float]],
-) -> dict[str, float]:
-    """Ratings in points, with the scale fitted only on unseen games.
-
-    Ratings from four weeks before ``week`` get scored on the weeks in
-    between, and that scale then touches the cutoff ratings. Fitting it
-    in sample sends every method into the future overconfident; an
-    earlier backtest did exactly that and manufactured a win.
-    """
-    earlier, _ = split_at_week(games, week - 4)
-    calibration = [
-        g for g in games if g.season_type == "regular" and week - 4 < g.week <= week
-    ]
-    values = build(earlier)
-
-    def loss(scale: float) -> float:
-        scaled = {t: scale * v for t, v in values.items()}
-        items = predict(calibration, scaled)
-        return sum(p.log_loss for p in items) / len(items)
-
-    low, high = 0.0, 200.0
-    for _ in range(200):  # golden section
-        ratio = (math.sqrt(5) - 1) / 2
-        a, b = high - ratio * (high - low), low + ratio * (high - low)
-        low, high = (low, b) if loss(a) < loss(b) else (a, high)
-    scale = (low + high) / 2
-    ratings = {t: scale * v for t, v in build(games).items()}
-    mean = sum(ratings.values()) / len(ratings)
-    return {t: v - mean for t, v in ratings.items()}
+    mean = sum(fbs.values()) / len(fbs)
+    return {team: value - mean for team, value in fbs.items()}
 
 
 def artifact(games: list[Game]) -> dict[str, object]:
-    """Build the ranking the app reads: iterative power with margin, in points."""
-    last_regular = max(g.week for g in games if g.season_type == "regular")
-    points = nested_scaled_ratings(
-        games,
-        last_regular,
-        lambda subset: power(subset, consider_margin=True),
-    )
+    """Build the ranking the app reads, from every game played so far."""
+    points = ratings(games)
     order = sorted(points, key=lambda t: points[t], reverse=True)
     record = records(games)
     return {
@@ -328,9 +267,9 @@ def main() -> None:
     parser.add_argument("--season", type=int, help="fetch this season from CFBD")
     args = parser.parse_args()
     if args.csv:
-        games = load_csv(args.csv)
+        games = load_csv(args.csv, include_fcs=True)
     elif args.season:
-        games = fetch_cfbd(args.season)
+        games = fetch_cfbd(args.season, include_fcs=True)
     else:
         parser.error("give --csv or --season")
     out = Path("artifacts/ranking.json")

@@ -1,836 +1,836 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-20T13:37:54+00:00",
-  "games": 783,
+  "generated_at": "2026-12-21T00:44:15+00:00",
+  "games": 1584,
   "last_game_date": "2026-12-19",
   "teams": [
     {
       "rank": 1,
       "team": "Georgia",
-      "record": "11-1",
-      "points": 24.29
+      "record": "12-1",
+      "points": 27.55
     },
     {
       "rank": 2,
       "team": "Notre Dame",
       "record": "11-1",
-      "points": 21.73
+      "points": 23.91
     },
     {
       "rank": 3,
-      "team": "Wake Forest",
-      "record": "11-1",
-      "points": 18.86
+      "team": "Texas",
+      "record": "11-3",
+      "points": 21.63
     },
     {
       "rank": 4,
-      "team": "Texas",
-      "record": "11-3",
-      "points": 17.1
+      "team": "Alabama",
+      "record": "10-3",
+      "points": 19.93
     },
     {
       "rank": 5,
-      "team": "Miami",
-      "record": "10-2",
-      "points": 16.62
+      "team": "Utah",
+      "record": "13-0",
+      "points": 19.68
     },
     {
       "rank": 6,
-      "team": "Alabama",
-      "record": "9-3",
-      "points": 13.73
+      "team": "Wake Forest",
+      "record": "12-1",
+      "points": 19.62
     },
     {
       "rank": 7,
-      "team": "Utah",
-      "record": "12-0",
-      "points": 13.71
+      "team": "Ohio State",
+      "record": "8-4",
+      "points": 19.28
     },
     {
       "rank": 8,
-      "team": "Tennessee",
-      "record": "9-3",
-      "points": 12.43
+      "team": "LSU",
+      "record": "7-5",
+      "points": 18.67
     },
     {
       "rank": 9,
-      "team": "Liberty",
-      "record": "10-2",
-      "points": 11.83
+      "team": "Miami",
+      "record": "11-2",
+      "points": 18.43
     },
     {
       "rank": 10,
-      "team": "Indiana",
+      "team": "Tennessee",
       "record": "10-3",
-      "points": 11.78
+      "points": 18.37
     },
     {
       "rank": 11,
-      "team": "Ohio State",
-      "record": "8-4",
-      "points": 11.44
+      "team": "Iowa",
+      "record": "11-2",
+      "points": 16.58
     },
     {
       "rank": 12,
-      "team": "LSU",
-      "record": "6-5",
-      "points": 11.36
+      "team": "Ole Miss",
+      "record": "8-4",
+      "points": 15.36
     },
     {
       "rank": 13,
-      "team": "Iowa",
-      "record": "10-2",
-      "points": 11.26
+      "team": "Indiana",
+      "record": "11-3",
+      "points": 15.34
     },
     {
       "rank": 14,
-      "team": "USC",
-      "record": "9-3",
-      "points": 11.07
+      "team": "Texas Tech",
+      "record": "11-2",
+      "points": 15.2
     },
     {
       "rank": 15,
-      "team": "Texas Tech",
-      "record": "10-2",
-      "points": 10.19
+      "team": "BYU",
+      "record": "11-2",
+      "points": 14.56
     },
     {
       "rank": 16,
-      "team": "Georgia Southern",
+      "team": "Oregon",
       "record": "8-4",
-      "points": 9.55
+      "points": 14.18
     },
     {
       "rank": 17,
-      "team": "UCLA",
-      "record": "10-3",
-      "points": 9.37
+      "team": "Arizona",
+      "record": "9-3",
+      "points": 13.15
     },
     {
       "rank": 18,
-      "team": "Ole Miss",
-      "record": "7-4",
-      "points": 9.16
+      "team": "USC",
+      "record": "9-3",
+      "points": 13.01
     },
     {
       "rank": 19,
       "team": "Louisville",
-      "record": "7-4",
-      "points": 8.64
+      "record": "8-4",
+      "points": 12.89
     },
     {
       "rank": 20,
-      "team": "BYU",
-      "record": "10-2",
-      "points": 8.59
+      "team": "Florida",
+      "record": "8-4",
+      "points": 11.69
     },
     {
       "rank": 21,
-      "team": "James Madison",
-      "record": "8-3",
-      "points": 8.48
+      "team": "Northwestern",
+      "record": "7-5",
+      "points": 11.66
     },
     {
       "rank": 22,
-      "team": "New Mexico",
-      "record": "10-2",
-      "points": 8.37
+      "team": "Nebraska",
+      "record": "7-5",
+      "points": 11.59
     },
     {
       "rank": 23,
       "team": "Wisconsin",
-      "record": "7-4",
-      "points": 8.2
+      "record": "8-4",
+      "points": 11.08
     },
     {
       "rank": 24,
-      "team": "Arizona",
-      "record": "8-3",
-      "points": 7.72
+      "team": "Baylor",
+      "record": "6-6",
+      "points": 11.07
     },
     {
       "rank": 25,
-      "team": "Penn State",
-      "record": "7-5",
-      "points": 7.56
+      "team": "Auburn",
+      "record": "8-4",
+      "points": 10.99
     },
     {
       "rank": 26,
-      "team": "Boise State",
+      "team": "UCLA",
       "record": "10-3",
-      "points": 7.35
+      "points": 10.91
     },
     {
       "rank": 27,
-      "team": "Oregon",
-      "record": "7-4",
-      "points": 7.25
+      "team": "Missouri",
+      "record": "7-5",
+      "points": 10.89
     },
     {
       "rank": 28,
-      "team": "Duke",
-      "record": "6-5",
-      "points": 6.6
+      "team": "Oklahoma",
+      "record": "8-4",
+      "points": 10.87
     },
     {
       "rank": 29,
-      "team": "Missouri",
-      "record": "6-5",
-      "points": 6.45
+      "team": "Houston",
+      "record": "9-3",
+      "points": 10.72
     },
     {
       "rank": 30,
-      "team": "Northwestern",
-      "record": "6-5",
-      "points": 6.16
+      "team": "Oklahoma State",
+      "record": "8-4",
+      "points": 10.62
     },
     {
       "rank": 31,
-      "team": "North Dakota State",
-      "record": "9-3",
-      "points": 6.03
+      "team": "Boise State",
+      "record": "11-3",
+      "points": 8.83
     },
     {
       "rank": 32,
-      "team": "Nebraska",
-      "record": "6-5",
-      "points": 5.94
+      "team": "Kentucky",
+      "record": "8-4",
+      "points": 8.49
     },
     {
       "rank": 33,
-      "team": "Memphis",
-      "record": "7-4",
-      "points": 5.28
+      "team": "Duke",
+      "record": "7-5",
+      "points": 8.13
     },
     {
       "rank": 34,
-      "team": "Oklahoma State",
-      "record": "7-4",
-      "points": 5.19
+      "team": "Penn State",
+      "record": "7-5",
+      "points": 8.01
     },
     {
       "rank": 35,
-      "team": "Florida",
-      "record": "7-4",
-      "points": 4.86
+      "team": "Oregon State",
+      "record": "7-5",
+      "points": 8.0
     },
     {
       "rank": 36,
-      "team": "Baylor",
-      "record": "5-6",
-      "points": 4.76
+      "team": "New Mexico",
+      "record": "11-2",
+      "points": 7.43
     },
     {
       "rank": 37,
-      "team": "Houston",
-      "record": "8-3",
-      "points": 4.66
+      "team": "Georgia Southern",
+      "record": "9-4",
+      "points": 7.1
     },
     {
       "rank": 38,
-      "team": "North Texas",
-      "record": "8-5",
-      "points": 4.46
+      "team": "North Carolina",
+      "record": "6-6",
+      "points": 7.08
     },
     {
       "rank": 39,
-      "team": "Tulsa",
+      "team": "Texas State",
       "record": "7-5",
-      "points": 4.36
+      "points": 6.83
     },
     {
       "rank": 40,
-      "team": "Toledo",
-      "record": "10-2",
-      "points": 4.16
+      "team": "Washington",
+      "record": "8-4",
+      "points": 6.66
     },
     {
       "rank": 41,
-      "team": "SMU",
-      "record": "6-5",
-      "points": 3.91
+      "team": "Liberty",
+      "record": "11-2",
+      "points": 6.41
     },
     {
       "rank": 42,
-      "team": "Virginia",
-      "record": "6-5",
-      "points": 3.72
+      "team": "James Madison",
+      "record": "9-3",
+      "points": 6.25
     },
     {
       "rank": 43,
-      "team": "UConn",
-      "record": "7-5",
-      "points": 3.7
+      "team": "Texas A&M",
+      "record": "4-8",
+      "points": 6.09
     },
     {
       "rank": 44,
-      "team": "Oklahoma",
-      "record": "8-4",
-      "points": 3.65
+      "team": "South Carolina",
+      "record": "6-6",
+      "points": 6.05
     },
     {
       "rank": 45,
-      "team": "Louisiana",
-      "record": "8-3",
-      "points": 3.23
+      "team": "Kansas",
+      "record": "4-8",
+      "points": 5.88
     },
     {
       "rank": 46,
-      "team": "Texas State",
-      "record": "6-5",
-      "points": 3.23
+      "team": "TCU",
+      "record": "5-7",
+      "points": 4.9
     },
     {
       "rank": 47,
-      "team": "North Carolina",
-      "record": "5-6",
-      "points": 2.66
+      "team": "Illinois",
+      "record": "6-6",
+      "points": 4.56
     },
     {
       "rank": 48,
-      "team": "UTSA",
-      "record": "10-2",
-      "points": 2.62
+      "team": "Iowa State",
+      "record": "6-6",
+      "points": 4.39
     },
     {
       "rank": 49,
-      "team": "Washington",
-      "record": "7-4",
-      "points": 2.61
+      "team": "Virginia",
+      "record": "7-5",
+      "points": 4.15
     },
     {
       "rank": 50,
-      "team": "Auburn",
-      "record": "7-4",
-      "points": 2.61
+      "team": "SMU",
+      "record": "7-5",
+      "points": 3.42
     },
     {
       "rank": 51,
-      "team": "Oregon State",
-      "record": "6-5",
-      "points": 2.6
+      "team": "North Texas",
+      "record": "9-5",
+      "points": 3.39
     },
     {
       "rank": 52,
-      "team": "Jacksonville State",
-      "record": "9-3",
-      "points": 2.35
+      "team": "North Dakota State",
+      "record": "10-3",
+      "points": 2.93
     },
     {
       "rank": 53,
-      "team": "Louisiana Tech",
-      "record": "8-4",
-      "points": 2.19
+      "team": "Tulsa",
+      "record": "8-5",
+      "points": 2.9
     },
     {
       "rank": 54,
-      "team": "Army",
-      "record": "6-5",
-      "points": 1.72
+      "team": "Fresno State",
+      "record": "7-6",
+      "points": 1.94
     },
     {
       "rank": 55,
-      "team": "Air Force",
-      "record": "8-3",
-      "points": 1.62
+      "team": "UCF",
+      "record": "6-6",
+      "points": 1.81
     },
     {
       "rank": 56,
       "team": "Clemson",
-      "record": "7-4",
-      "points": 1.51
+      "record": "8-4",
+      "points": 1.78
     },
     {
       "rank": 57,
-      "team": "Kentucky",
-      "record": "7-4",
-      "points": 1.49
+      "team": "Memphis",
+      "record": "8-4",
+      "points": 1.77
     },
     {
       "rank": 58,
-      "team": "Fresno State",
-      "record": "7-6",
-      "points": 1.32
+      "team": "Arkansas",
+      "record": "4-8",
+      "points": 1.41
     },
     {
       "rank": 59,
-      "team": "Western Michigan",
-      "record": "7-4",
-      "points": 1.2
+      "team": "Louisiana Tech",
+      "record": "9-4",
+      "points": 1.36
     },
     {
       "rank": 60,
-      "team": "South Carolina",
-      "record": "5-6",
-      "points": 1.13
+      "team": "Mississippi State",
+      "record": "5-7",
+      "points": 1.15
     },
     {
       "rank": 61,
-      "team": "Kansas",
-      "record": "3-8",
-      "points": 1.1
+      "team": "West Virginia",
+      "record": "5-7",
+      "points": 1.13
     },
     {
       "rank": 62,
-      "team": "UNLV",
-      "record": "8-4",
-      "points": 0.59
+      "team": "UConn",
+      "record": "8-5",
+      "points": 1.11
     },
     {
       "rank": 63,
-      "team": "South Florida",
-      "record": "6-5",
-      "points": 0.49
+      "team": "Cincinnati",
+      "record": "6-7",
+      "points": 1.11
     },
     {
       "rank": 64,
-      "team": "Buffalo",
-      "record": "7-5",
-      "points": 0.44
+      "team": "Michigan",
+      "record": "6-6",
+      "points": 0.95
     },
     {
       "rank": 65,
-      "team": "TCU",
-      "record": "4-7",
-      "points": 0.2
+      "team": "UTSA",
+      "record": "11-2",
+      "points": 0.91
     },
     {
       "rank": 66,
-      "team": "Illinois",
-      "record": "5-6",
-      "points": 0.19
+      "team": "Air Force",
+      "record": "9-3",
+      "points": 0.78
     },
     {
       "rank": 67,
-      "team": "Pittsburgh",
-      "record": "5-6",
-      "points": -0.37
+      "team": "Arizona State",
+      "record": "6-6",
+      "points": 0.52
     },
     {
       "rank": 68,
-      "team": "Texas A&M",
-      "record": "3-8",
-      "points": -0.53
+      "team": "Florida State",
+      "record": "5-7",
+      "points": 0.28
     },
     {
       "rank": 69,
-      "team": "Florida Atlantic",
-      "record": "7-5",
-      "points": -0.7
+      "team": "Colorado",
+      "record": "5-7",
+      "points": 0.01
     },
     {
       "rank": 70,
-      "team": "Navy",
-      "record": "4-7",
-      "points": -0.74
+      "team": "Louisiana",
+      "record": "9-3",
+      "points": 0.01
     },
     {
       "rank": 71,
-      "team": "Florida State",
-      "record": "4-7",
-      "points": -1.11
+      "team": "Army",
+      "record": "7-5",
+      "points": -0.53
     },
     {
       "rank": 72,
-      "team": "Ohio",
-      "record": "7-4",
-      "points": -1.12
+      "team": "Minnesota",
+      "record": "6-6",
+      "points": -0.61
     },
     {
       "rank": 73,
-      "team": "Arkansas",
-      "record": "3-8",
-      "points": -1.31
+      "team": "Jacksonville State",
+      "record": "10-3",
+      "points": -0.67
     },
     {
       "rank": 74,
-      "team": "Iowa State",
-      "record": "5-6",
-      "points": -1.36
+      "team": "Vanderbilt",
+      "record": "4-8",
+      "points": -0.96
     },
     {
       "rank": 75,
-      "team": "Georgia State",
-      "record": "4-7",
-      "points": -1.43
+      "team": "Michigan State",
+      "record": "4-8",
+      "points": -1.06
     },
     {
       "rank": 76,
-      "team": "Miami (OH)",
-      "record": "7-4",
-      "points": -1.67
+      "team": "Pittsburgh",
+      "record": "6-6",
+      "points": -1.1
     },
     {
       "rank": 77,
-      "team": "Kennesaw State",
-      "record": "5-7",
-      "points": -1.79
+      "team": "Toledo",
+      "record": "11-2",
+      "points": -1.37
     },
     {
       "rank": 78,
-      "team": "Stanford",
-      "record": "6-5",
-      "points": -2.03
+      "team": "Kansas State",
+      "record": "4-8",
+      "points": -2.02
     },
     {
       "rank": 79,
-      "team": "UCF",
-      "record": "5-6",
-      "points": -2.06
+      "team": "Western Michigan",
+      "record": "8-4",
+      "points": -2.3
     },
     {
       "rank": 80,
-      "team": "Delaware",
-      "record": "5-6",
-      "points": -2.23
+      "team": "Purdue",
+      "record": "3-9",
+      "points": -2.54
     },
     {
       "rank": 81,
-      "team": "Florida International",
-      "record": "4-7",
-      "points": -2.38
+      "team": "Syracuse",
+      "record": "5-7",
+      "points": -2.57
     },
     {
       "rank": 82,
-      "team": "Nevada",
-      "record": "5-6",
-      "points": -2.39
+      "team": "UNLV",
+      "record": "8-4",
+      "points": -3.02
     },
     {
       "rank": 83,
-      "team": "Utah State",
-      "record": "5-6",
-      "points": -2.55
+      "team": "Florida Atlantic",
+      "record": "8-5",
+      "points": -3.16
     },
     {
       "rank": 84,
-      "team": "Virginia Tech",
-      "record": "5-6",
-      "points": -2.65
+      "team": "Utah State",
+      "record": "5-7",
+      "points": -3.39
     },
     {
       "rank": 85,
-      "team": "Syracuse",
-      "record": "4-7",
-      "points": -2.81
+      "team": "Maryland",
+      "record": "4-8",
+      "points": -3.62
     },
     {
       "rank": 86,
-      "team": "UAB",
-      "record": "5-6",
-      "points": -2.93
+      "team": "Navy",
+      "record": "5-7",
+      "points": -3.73
     },
     {
       "rank": 87,
-      "team": "Central Michigan",
-      "record": "5-6",
-      "points": -2.96
+      "team": "NC State",
+      "record": "5-7",
+      "points": -3.75
     },
     {
       "rank": 88,
-      "team": "App State",
-      "record": "6-5",
-      "points": -3.03
+      "team": "South Florida",
+      "record": "7-5",
+      "points": -3.8
     },
     {
       "rank": 89,
-      "team": "Michigan",
-      "record": "6-6",
-      "points": -3.08
+      "team": "Georgia State",
+      "record": "5-7",
+      "points": -4.28
     },
     {
       "rank": 90,
-      "team": "East Carolina",
-      "record": "6-5",
-      "points": -3.09
+      "team": "Virginia Tech",
+      "record": "6-6",
+      "points": -4.47
     },
     {
       "rank": 91,
-      "team": "Michigan State",
-      "record": "4-8",
-      "points": -3.23
+      "team": "San Diego State",
+      "record": "6-7",
+      "points": -4.81
     },
     {
       "rank": 92,
-      "team": "Mississippi State",
-      "record": "4-7",
-      "points": -3.27
+      "team": "Washington State",
+      "record": "3-9",
+      "points": -5.06
     },
     {
       "rank": 93,
-      "team": "West Virginia",
-      "record": "4-7",
-      "points": -3.28
+      "team": "Miami (OH)",
+      "record": "8-4",
+      "points": -6.16
     },
     {
       "rank": 94,
-      "team": "Wyoming",
-      "record": "6-5",
-      "points": -3.38
+      "team": "Georgia Tech",
+      "record": "3-9",
+      "points": -6.35
     },
     {
       "rank": 95,
-      "team": "Cincinnati",
+      "team": "Nevada",
       "record": "5-7",
-      "points": -3.58
+      "points": -6.54
     },
     {
       "rank": 96,
-      "team": "Arizona State",
-      "record": "5-6",
-      "points": -3.71
+      "team": "Stanford",
+      "record": "7-5",
+      "points": -6.62
     },
     {
       "rank": 97,
-      "team": "South Alabama",
-      "record": "6-6",
-      "points": -3.74
+      "team": "Kennesaw State",
+      "record": "6-7",
+      "points": -6.71
     },
     {
       "rank": 98,
-      "team": "NC State",
-      "record": "4-7",
-      "points": -3.92
+      "team": "Delaware",
+      "record": "6-6",
+      "points": -6.79
     },
     {
       "rank": 99,
-      "team": "Boston College",
-      "record": "4-7",
-      "points": -4.33
+      "team": "Ohio",
+      "record": "8-4",
+      "points": -6.87
     },
     {
       "rank": 100,
-      "team": "Middle Tennessee",
-      "record": "6-5",
-      "points": -4.41
+      "team": "UAB",
+      "record": "6-6",
+      "points": -7.19
     },
     {
       "rank": 101,
-      "team": "Vanderbilt",
-      "record": "3-8",
-      "points": -4.45
+      "team": "Rutgers",
+      "record": "3-9",
+      "points": -7.5
     },
     {
       "rank": 102,
-      "team": "Purdue",
-      "record": "2-9",
-      "points": -4.54
+      "team": "Wyoming",
+      "record": "7-5",
+      "points": -7.84
     },
     {
       "rank": 103,
-      "team": "Maryland",
-      "record": "3-8",
-      "points": -4.71
+      "team": "Buffalo",
+      "record": "9-5",
+      "points": -8.09
     },
     {
       "rank": 104,
-      "team": "Marshall",
-      "record": "6-5",
-      "points": -4.71
+      "team": "South Alabama",
+      "record": "7-6",
+      "points": -8.29
     },
     {
       "rank": 105,
-      "team": "Colorado",
-      "record": "4-7",
-      "points": -4.72
+      "team": "Boston College",
+      "record": "5-7",
+      "points": -8.42
     },
     {
       "rank": 106,
-      "team": "Massachusetts",
-      "record": "4-6",
-      "points": -4.75
-    },
-    {
-      "rank": 107,
-      "team": "San Jos\u00e9 State",
-      "record": "4-8",
-      "points": -4.78
-    },
-    {
-      "rank": 108,
-      "team": "Kansas State",
-      "record": "3-8",
-      "points": -5.15
-    },
-    {
-      "rank": 109,
-      "team": "Tulane",
-      "record": "6-6",
-      "points": -5.15
-    },
-    {
-      "rank": 110,
-      "team": "Hawai'i",
-      "record": "4-8",
-      "points": -5.85
-    },
-    {
-      "rank": 111,
-      "team": "Temple",
-      "record": "2-9",
-      "points": -6.2
-    },
-    {
-      "rank": 112,
-      "team": "Arkansas State",
-      "record": "4-7",
-      "points": -6.22
-    },
-    {
-      "rank": 113,
-      "team": "Coastal Carolina",
-      "record": "3-8",
-      "points": -6.25
-    },
-    {
-      "rank": 114,
-      "team": "Minnesota",
-      "record": "5-6",
-      "points": -6.4
-    },
-    {
-      "rank": 115,
-      "team": "Georgia Tech",
-      "record": "2-9",
-      "points": -6.41
-    },
-    {
-      "rank": 116,
-      "team": "San Diego State",
-      "record": "5-7",
-      "points": -6.92
-    },
-    {
-      "rank": 117,
-      "team": "Rice",
-      "record": "1-10",
-      "points": -8.17
-    },
-    {
-      "rank": 118,
-      "team": "Eastern Michigan",
-      "record": "4-7",
-      "points": -8.3
-    },
-    {
-      "rank": 119,
-      "team": "Western Kentucky",
-      "record": "3-8",
-      "points": -8.41
-    },
-    {
-      "rank": 120,
-      "team": "Rutgers",
-      "record": "2-9",
+      "team": "East Carolina",
+      "record": "7-5",
       "points": -8.68
     },
     {
-      "rank": 121,
+      "rank": 107,
+      "team": "Tulane",
+      "record": "6-6",
+      "points": -8.88
+    },
+    {
+      "rank": 108,
+      "team": "App State",
+      "record": "7-5",
+      "points": -9.44
+    },
+    {
+      "rank": 109,
+      "team": "San Jos\u00e9 State",
+      "record": "5-8",
+      "points": -9.59
+    },
+    {
+      "rank": 110,
+      "team": "Middle Tennessee",
+      "record": "7-5",
+      "points": -9.63
+    },
+    {
+      "rank": 111,
+      "team": "Coastal Carolina",
+      "record": "4-8",
+      "points": -9.85
+    },
+    {
+      "rank": 112,
+      "team": "Florida International",
+      "record": "5-7",
+      "points": -9.98
+    },
+    {
+      "rank": 113,
+      "team": "Central Michigan",
+      "record": "6-6",
+      "points": -10.18
+    },
+    {
+      "rank": 114,
       "team": "California",
-      "record": "3-8",
-      "points": -8.77
+      "record": "4-8",
+      "points": -10.64
+    },
+    {
+      "rank": 115,
+      "team": "Temple",
+      "record": "3-9",
+      "points": -10.8
+    },
+    {
+      "rank": 116,
+      "team": "Arkansas State",
+      "record": "5-7",
+      "points": -10.84
+    },
+    {
+      "rank": 117,
+      "team": "Hawai'i",
+      "record": "4-8",
+      "points": -11.09
+    },
+    {
+      "rank": 118,
+      "team": "Colorado State",
+      "record": "3-9",
+      "points": -11.8
+    },
+    {
+      "rank": 119,
+      "team": "Rice",
+      "record": "2-10",
+      "points": -12.24
+    },
+    {
+      "rank": 120,
+      "team": "Massachusetts",
+      "record": "6-6",
+      "points": -12.26
+    },
+    {
+      "rank": 121,
+      "team": "Western Kentucky",
+      "record": "4-8",
+      "points": -13.09
     },
     {
       "rank": 122,
-      "team": "Troy",
-      "record": "3-8",
-      "points": -9.12
+      "team": "Missouri State",
+      "record": "4-8",
+      "points": -13.16
     },
     {
       "rank": 123,
-      "team": "Washington State",
-      "record": "2-9",
-      "points": -9.23
+      "team": "Marshall",
+      "record": "7-5",
+      "points": -13.57
     },
     {
       "rank": 124,
-      "team": "New Mexico State",
-      "record": "2-9",
-      "points": -9.43
+      "team": "Southern Miss",
+      "record": "4-8",
+      "points": -13.62
     },
     {
       "rank": 125,
-      "team": "Missouri State",
-      "record": "3-8",
-      "points": -9.91
+      "team": "Troy",
+      "record": "4-8",
+      "points": -14.0
     },
     {
       "rank": 126,
-      "team": "Bowling Green",
-      "record": "3-8",
-      "points": -10.03
+      "team": "New Mexico State",
+      "record": "3-9",
+      "points": -14.38
     },
     {
       "rank": 127,
-      "team": "Ball State",
-      "record": "2-9",
-      "points": -10.87
+      "team": "Eastern Michigan",
+      "record": "5-7",
+      "points": -14.9
     },
     {
       "rank": 128,
-      "team": "Southern Miss",
-      "record": "3-8",
-      "points": -10.93
+      "team": "Old Dominion",
+      "record": "3-9",
+      "points": -15.16
     },
     {
       "rank": 129,
-      "team": "Old Dominion",
-      "record": "2-9",
-      "points": -11.11
+      "team": "Bowling Green",
+      "record": "3-9",
+      "points": -15.59
     },
     {
       "rank": 130,
-      "team": "Charlotte",
-      "record": "1-10",
-      "points": -12.97
+      "team": "Ball State",
+      "record": "3-9",
+      "points": -16.93
     },
     {
       "rank": 131,
       "team": "Sam Houston",
-      "record": "0-11",
-      "points": -13.3
+      "record": "1-11",
+      "points": -18.21
     },
     {
       "rank": 132,
-      "team": "UL Monroe",
-      "record": "2-9",
-      "points": -14.22
+      "team": "Northern Illinois",
+      "record": "1-11",
+      "points": -18.87
     },
     {
       "rank": 133,
-      "team": "Northern Illinois",
-      "record": "1-10",
-      "points": -15.26
+      "team": "Akron",
+      "record": "2-10",
+      "points": -19.44
     },
     {
       "rank": 134,
-      "team": "Akron",
-      "record": "1-10",
-      "points": -15.38
+      "team": "Charlotte",
+      "record": "1-11",
+      "points": -19.52
     },
     {
       "rank": 135,
       "team": "Kent State",
-      "record": "2-9",
-      "points": -16.19
+      "record": "3-9",
+      "points": -19.78
     },
     {
       "rank": 136,
-      "team": "Colorado State",
-      "record": "2-9",
-      "points": -17.03
+      "team": "UL Monroe",
+      "record": "2-10",
+      "points": -20.3
     },
     {
       "rank": 137,
-      "team": "Sacramento State",
-      "record": "1-10",
-      "points": -19.32
+      "team": "UTEP",
+      "record": "1-11",
+      "points": -22.88
     },
     {
       "rank": 138,
-      "team": "UTEP",
-      "record": "0-11",
-      "points": -21.57
+      "team": "Sacramento State",
+      "record": "2-10",
+      "points": -23.85
     }
   ]
 }
