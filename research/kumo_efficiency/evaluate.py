@@ -16,11 +16,13 @@ import numpy as np
 from college_football_rankings.rankings import (
     HOME_FIELD,
     Game,
+)
+from research.evaluation import (
     Prediction,
+    log_loss_difference,
     metrics,
     predict,
 )
-from research.evaluation import log_loss_difference
 from research.kumo_efficiency.model import (
     Data,
     Design,

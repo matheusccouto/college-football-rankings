@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from college_football_rankings.rankings import SIGMA
+from research.evaluation import SIGMA
 
 PRIOR_SD = 25.0
 WEIGHT = 0.5  # every pair is asked in both orders

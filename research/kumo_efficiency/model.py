@@ -191,7 +191,11 @@ def load_box(data_dir: Path, season: int) -> dict[str, dict[str, dict[str, float
     path = data_dir / "box" / f"team_box_{season}.csv.gz"
     result: dict[str, dict[str, dict[str, float]]] = {}
     if not path.exists():
-        return result
+        msg = (
+            f"{path} is missing; download it from the espn_cfb_team_box "
+            "release of sportsdataverse/sportsdataverse-data (see the README)"
+        )
+        raise FileNotFoundError(msg)
     with gzip.open(path, "rt", newline="") as handle:
         for row in csv.DictReader(handle):
             line = _box_row(row)
@@ -205,12 +209,22 @@ def load_pbp(data_dir: Path, season: int) -> dict[str, dict[str, dict[str, float
     path = data_dir / "pbp" / f"team_game_{season}.csv"
     result: dict[str, dict[str, dict[str, float]]] = {}
     if not path.exists():
-        return result
+        msg = (
+            f"{path} is missing; download play_by_play_{season}.parquet "
+            "from the espn_cfb_pbp release of "
+            "sportsdataverse/sportsdataverse-data, then run pbp.py "
+            "(see the README)"
+        )
+        raise FileNotFoundError(msg)
     with path.open(newline="") as handle:
         for row in csv.DictReader(handle):
             game_id, side = row.pop("game_id"), row.pop("home_away")
+            # The box score also has ints and fumbles, and the two sources
+            # merge into one set of sums. Unprefixed, whichever merged last
+            # silently won.
             result.setdefault(game_id, {})[side] = {
-                key: float(value) for key, value in row.items()
+                f"pbp_{key}" if key in ("ints", "fumbles") else key: float(value)
+                for key, value in row.items()
             }
     return result
 
@@ -421,10 +435,10 @@ class Data:
 
     data_dir: Path
     seasons: dict[int, Season] = field(default_factory=dict)
-    _box: dict[int, dict[str, dict[str, dict[str, float]]]] = field(
+    box_cache: dict[int, dict[str, dict[str, dict[str, float]]]] = field(
         default_factory=dict
     )
-    _pbp: dict[int, dict[str, dict[str, dict[str, float]]]] = field(
+    pbp_cache: dict[int, dict[str, dict[str, dict[str, float]]]] = field(
         default_factory=dict
     )
     _states: dict[tuple[int, int], dict[str, dict[str, float]]] = field(
@@ -443,15 +457,15 @@ class Data:
 
     def box(self, season: int) -> dict[str, dict[str, dict[str, float]]]:
         """Box lines for one season, loaded once."""
-        if season not in self._box:
-            self._box[season] = load_box(self.data_dir, season)
-        return self._box[season]
+        if season not in self.box_cache:
+            self.box_cache[season] = load_box(self.data_dir, season)
+        return self.box_cache[season]
 
     def pbp(self, season: int) -> dict[str, dict[str, dict[str, float]]]:
         """Play aggregates for one season, loaded once."""
-        if season not in self._pbp:
-            self._pbp[season] = load_pbp(self.data_dir, season)
-        return self._pbp[season]
+        if season not in self.pbp_cache:
+            self.pbp_cache[season] = load_pbp(self.data_dir, season)
+        return self.pbp_cache[season]
 
     def states(self, season: int, week: int) -> dict[str, dict[str, float]]:
         """Every FBS team's raw state after ``week`` of ``season``.

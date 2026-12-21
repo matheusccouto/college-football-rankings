@@ -9,8 +9,10 @@ Confirmation and the test have not run, because the monthly Prior Labs limit sto
 
 ## Protocol, declared before exploring
 
-Development is weeks 8 and 12 of 2018, 2019 and 2021, six cuts and 1,484 games.
-Confirmation on 2022/23 and the test on 2024/25 were declared up front and remain untouched, including by local controls, since the API returned HTTP 429 on the 5M monthly limit partway through December.
+Development is weeks 8 and 12 of 2018, 2019 and 2021, six cuts and 1,484 cut-game rows.
+Confirmation on 2022/23 and the test on 2024/25 were declared up front, and this experiment's frozen designs have not run on either, local controls included, since the API returned HTTP 429 on the 5M monthly limit partway through December.
+Those seasons are not virgin in this repo, though, and the January numbers should be read that way: the graph's constants were selected on 2018-2023 cuts, ranking_strategies already tested 2024/25 once, and kumo_efficiency later used 2018-2023 as its confirmation.
+What stays clean is the designs themselves, which froze before anyone scored them there.
 2020 is never a cutoff.
 No third-party rating, poll, betting line or committee rank enters anything, the iterative algorithm is never an input, and program identity never crosses a season.
 The competitor boundary moves only where the question forces it: the pure arm sees no rating of any kind, while the hybrid takes the graph as its starting point because correcting it is the whole design, and conference information never goes past a same-conference flag on a game.
@@ -79,7 +81,7 @@ Twelve hybrid TabPFN designs were measured alongside roughly 80 local evaluation
 
 That leaves a narrower honest claim than the round went looking for.
 The graph's residuals do seem to carry a little learnable structure, at least on development, but a heavily penalized linear model extracts it at least as well as a foundation model, for free and in milliseconds.
-Even the ridge interval covers zero, so the correction itself is a suggestion, not a result, until untouched cuts say otherwise.
+Even the ridge interval covers zero, so the correction itself is a suggestion, not a result, until cuts this experiment has not scored say otherwise.
 
 ## Kumo Tabular does not stand in for TabPFN here
 

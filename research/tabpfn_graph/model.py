@@ -34,8 +34,8 @@ from college_football_rankings.rankings import (
     Game,
     games_by_team,
     split_at_week,
-    win_probability,
 )
+from research.evaluation import win_probability
 from research.ranking_strategies.evaluate import Method, scored_games
 from research.ranking_strategies.model import (
     FCS_LAMBDA,
@@ -147,10 +147,8 @@ class TabPFN:
         )
         client = importlib.import_module("tabpfn_client")
         client.init()
-        regressor = (
-            client.TabPFNRegressor(categorical_features_indices=categorical)
-            if categorical is not None
-            else client.TabPFNRegressor()
+        regressor = client.TabPFNRegressor(
+            model_path="v4_default", categorical_features_indices=categorical
         )
         regressor.fit(rows, matrix.targets)
         values = np.asarray(regressor.predict(queries), dtype=float)

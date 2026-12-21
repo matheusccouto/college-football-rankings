@@ -11,12 +11,12 @@ license = "MIT"
 requires-python = ">=3.14"
 dependencies = [
     "httpx>=0.28",
+    "numpy>=2.0",
     "streamlit>=1.68.0",
 ]
 
 [dependency-groups]
 research = [
-    "numpy>=2.0",
     "perpetual>=2.6.2",
     "tabpfn-client>=0.11.5",
 ]

@@ -3,8 +3,7 @@
 A ridge regression over one graph of every FBS and FCS game beats the 2020 iterative algorithm in its most honest form, and this time the interval clears zero.
 On the frozen 2024/25 test the full graph scores 0.564 log loss against 0.581 for the iterative algorithm with its scale fitted on earlier seasons, a difference of -0.0168 with a game-clustered interval from -0.0283 to -0.0056.
 That is roughly three times the TabPFN gap, from numpy and no API, and most of it is not cleverness: plain Massey already takes most of the ground, because least squares adjusts for schedule strength better than the iterative min-max equilibrium does.
-The product has not changed.
-Whether it should is Matheus's call, and the interesting version of that question is the labeled program-prior arm below.
+The product has since changed to a simpler version of this graph, without the program prior, and the root README says what the simplification cost. This folder keeps the tuned version and its evidence exactly as they were.
 
 ## Protocol, locked before exploring
 
@@ -24,7 +23,7 @@ Team identity crosses seasons in one labeled arm only, and conference identity n
 
 ## What the families gave on validation
 
-Pooled log loss over the ten selection cuts, 2,430 games, with the representative methods rerun by the committed code ([results.json](results.json)).
+Pooled log loss over the ten selection cuts, 2,430 cut-game rows, since a game counts once per cutoff before it, with the representative methods rerun by the committed code ([results.json](results.json)).
 
 | Method | Log loss | Week 8 | Week 12 |
 | --- | ---: | ---: | ---: |
@@ -112,7 +111,7 @@ uv run --group research python -m research.ranking_strategies.evaluate --estimat
 ```
 
 Schedules come from SportsDataverse (CC-BY), 2014 onward: `gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2014.csv.gz'`.
-Unlike the earlier experiments, this one needs the FCS rows in those files, which the shared loader drops, so `model.py` parses them itself.
+Unlike the earlier experiments, this one needs the FCS rows in those files plus conference labels, so `model.py` parses them itself rather than asking the shared loader, which returns FBS games unless the product asks it for more.
 Raw data stays out of git; the committed artifact is derived numbers and ratings.
-The second command is the estimator check above: validation only, no season past 2023 loaded, and it merges its arms into the committed results without touching the frozen test.
-TabPFN answers cache in `.cache/ranking_strategies/`; a cold run costs about 1.5M cells across the sixteen cutoffs that validation and its scales need, and needs `TABPFN_TOKEN`.
+The first command is local and free, and it leaves the estimator arms out on purpose. The second command is the estimator check above: validation only, no season past 2023 loaded, and it merges its arms into the committed results without touching the frozen test.
+TabPFN answers cache in `.cache/ranking_strategies/`, which stays out of git; a cold run costs about 1.5M cells across the sixteen cutoffs that validation and its scales need, and needs `TABPFN_TOKEN`.

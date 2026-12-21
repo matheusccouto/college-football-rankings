@@ -11,20 +11,22 @@ import numpy as np
 
 from college_football_rankings.rankings import (
     Game,
-    average_margin,
     load_csv,
-    metrics,
-    nested_scaled_ratings,
-    power,
-    predict,
     split_at_week,
+)
+from research.baselines import (
+    average_margin,
+    power,
 )
 from research.evaluation import (
     load_committee,
     load_playoff_fields,
     log_loss_difference,
+    metrics,
+    nested_scaled_ratings,
     ordering_accuracy,
     positions,
+    predict,
     spearman,
 )
 from research.tabpfn.model import FEATURES, ROUNDS, rank

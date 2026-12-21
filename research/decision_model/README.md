@@ -79,7 +79,7 @@ That's one cutoff, so it proves little on its own, but reputation clearly isn't 
 - Anonymous means no talent or reputation prior, which costs the most early in a season.
 - Strength is one number, so matchup effects vanish. Fit residuals ran about 0.06 in probability, order inconsistency about 0.11.
 - Sigma and home field are fixed for everyone, so a team that plays unusually tight games gets no credit for it.
-- FBS against FBS only, everywhere. The record column won't match an official record that includes FCS opponents.
+- FBS against FBS only, throughout this experiment. Its record column won't match an official record that includes FCS opponents, unlike the product, which uses FCS games now.
 - Training contamination, and it only helps the model. The backtest runs 2024 and 2025 seasons through a 2026 model, and an exact log of weeks, venues and margins is a fingerprint even without names, so read a tie as an upper bound on the model. Only future seasons settle this.
 - A weak prior compresses the extremes. Georgia at +29.8 is what the graph supports, not necessarily what the model implied pair by pair.
 
@@ -91,7 +91,7 @@ uv run --group research python -m research.decision_model.evaluate backtest --da
 uv run --group research python -m research.decision_model.evaluate committee --data-dir data
 ```
 
-Answers cache in `.cache/` by model, pair, direction, cutoff and prompt hash, so a rerun over the committed cuts needs no API key and makes no request.
+Answers cache in `.cache/` by model, pair, direction, cutoff and prompt hash, so a rerun over the committed cuts needs no API key and makes no request, on a machine that has that cache. The cache stays out of git, so a fresh clone has to ask the model again.
 New cuts need `OPENROUTER_API_KEY` (Gemini on the free AI Studio tier), and `ranking --season 2026` fetches from CFBD with `CFBD_KEY` instead of a local CSV.
 A full ranking is about 2,800 questions and 1.4M tokens: free, but slow, since 50k tokens per minute binds. The client paces against a rolling minute and aborts if a response comes back outside the BYOK tier.
 Don't edit the prompt wording in `model.py`, since its hash is part of every cache key.
