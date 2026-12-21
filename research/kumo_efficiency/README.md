@@ -38,8 +38,8 @@ Rates sum numerators and denominators before dividing, and a stat missing from s
 ## What happened
 
 Kumo did not reach the target, and it did not beat the graph either.
-On development (2010-2017, 16 cuts, 3,787 games) the frozen Kumo design scored 0.5564 against the graph's 0.5559, a difference of +0.0005 with interval [-0.0050, +0.0061].
-On confirmation (2018, 2019, 2021, 2022, 2023, 10 cuts, 2,430 games, run once after freezing) Kumo scored 0.5606 against the graph's 0.5531, +0.0075 [+0.0006, +0.0148].
+On development (2010-2017, 16 cuts, 3,787 cut-game rows, since a game counts once per cutoff before it) the frozen Kumo design scored 0.5564 against the graph's 0.5559, a difference of +0.0005 with interval [-0.0050, +0.0061].
+On confirmation (2018, 2019, 2021, 2022, 2023, 10 cuts, 2,430 cut-game rows, run once after freezing) Kumo scored 0.5606 against the graph's 0.5531, +0.0075 [+0.0006, +0.0148].
 The program-prior arm stayed ahead in both splits, 0.5502 and 0.5513.
 The gap to the target was never close: 0.015 below the graph would have meant roughly 0.541 on development, and nothing measured in this round, ceiling diagnostic included, came within 0.009 of that.
 
@@ -74,7 +74,7 @@ That is selection noise doing what it does, and it is why the headline numbers c
 Differences instead of both teams, win classification through the shared probit, side-swapped rows, near cuts only, very early cuts, recent form, FCS extras, short training windows, unfiltered garbage time, and the full extra-feature table all lost or gained less than they cost.
 Kumo large and medium, and SDM's internal column-shuffle ensembling, bought no consistent gain at three to five times the CPU.
 Removing opponent context was disastrous, which confirms the bottleneck is still schedule adjustment rather than efficiency measurement.
-Kumo also shrank hard: its honest scale landed near 1.4, and wider tables made the shrinkage worse, while ridge preferred every feature and every row.
+Kumo also shrank hard: its honest scale landed near 1.4, and wider tables made the shrinkage worse, while ridge preferred its wider deep table and every row. Wider was not everything, since the extra box and play-by-play families and recent form lost in screens and never joined that table.
 
 ## The Associated Press as yardstick
 
@@ -105,6 +105,15 @@ PYTHONPATH=.:src <kumo-env>/bin/python -m research.kumo_efficiency.run --data-di
 PYTHONPATH=.:src <kumo-env>/bin/python -m research.kumo_efficiency.run --data-dir <data> --split confirmation
 ```
 
-Raw schedules, box scores, play-by-play and polls come from the official SportsDataverse GitHub releases and stay out of git.
+Raw data comes from the official SportsDataverse GitHub releases and stays out of git: schedules from `cfb_schedules` into the data directory itself, box scores from `espn_cfb_team_box` into `box/team_box_<season>.csv.gz`, raw plays from `espn_cfb_pbp` into `pbp/play_by_play_<season>.parquet` for `pbp.py` to aggregate, and polls from `cfb_poll_analytics` into `cfb_poll_analytics_<season>.csv`.
+
+```bash
+gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2016.csv.gz' -D <data>
+gh release download espn_cfb_team_box -R sportsdataverse/sportsdataverse-data -p 'team_box_2016.csv.gz' -D <data>/box
+gh release download espn_cfb_pbp -R sportsdataverse/sportsdataverse-data -p 'play_by_play_2016.parquet' -D <data>/pbp
+gh release download cfb_poll_analytics -R sportsdataverse/sportsdataverse-data -p 'cfb_poll_analytics_2016.csv' -D <data>
+```
+
+A missing box or play-by-play file is an error naming the release it comes from, rather than a season that silently has no efficiency.
 2024/25 remain untouched, and the loader refuses them rather than trusting anyone to remember.
-What stays Matheus's call: whether efficiency belongs in the graph experiment as a proper arm, since the ceiling suggests a small real gain there, and whether the product should change at all, which this round gives no new reason to do.
+What stays Matheus's call: whether efficiency belongs in the graph experiment as a proper arm, since the ceiling suggests a small real gain there. The product did change afterwards, on the graph's own evidence rather than this round's; the root README has that account.

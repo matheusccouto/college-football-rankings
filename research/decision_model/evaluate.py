@@ -1,7 +1,7 @@
 """Regenerate the experiment's three artifacts; commands in the README.
 
 Answers come from ``.cache/`` when they exist, so a rerun over the committed
-cuts needs no API key and makes no request.
+cuts needs no API key and makes no request, on a machine that has the cache.
 """
 
 import argparse
@@ -15,19 +15,15 @@ import numpy as np
 
 from college_football_rankings.rankings import (
     HOME_FIELD,
-    SIGMA,
     Game,
-    Prediction,
-    average_margin,
     fetch_cfbd,
     load_csv,
-    metrics,
-    nested_scaled_ratings,
-    power,
-    predict,
     records,
     split_at_week,
-    win_probability,
+)
+from research.baselines import (
+    average_margin,
+    power,
 )
 from research.decision_model.model import (
     MODEL,
@@ -36,12 +32,18 @@ from research.decision_model.model import (
     rank,
 )
 from research.evaluation import (
+    SIGMA,
+    Prediction,
     load_committee,
     load_playoff_fields,
     log_loss_difference,
+    metrics,
+    nested_scaled_ratings,
     ordering_accuracy,
     positions,
+    predict,
     spearman,
+    win_probability,
 )
 from research.probit import bootstrap_intervals, fit, pair_bundles
 

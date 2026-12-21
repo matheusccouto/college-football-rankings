@@ -13,7 +13,7 @@ That last step matches the decision model experiment on purpose, so the two diff
 The boundary that matters is what enters the matrix.
 Raw facts do: records, margins, points for and against, recent form, margin spread, and the unadjusted records and margins of opponents in their other games.
 Judgment does not.
-There is no iterative rating here, no Elo, no Massey rating and no schedule-strength adjustment under another name, because the model is competing with the algorithm that makes that adjustment in the product.
+There is no iterative rating here, no Elo, no Massey rating and no schedule-strength adjustment under another name, because the model was competing with the algorithm that then made that adjustment in the product.
 Names, conferences, polls, betting lines and committee ranks stay out too.
 
 A richer matrix with conditional margins and opponent scoring did not help on a 2023 validation cutoff, so the simpler 18 columns stayed and the test cuts ran once.
@@ -69,7 +69,7 @@ Raw margins against a soft schedule still buy more here than they should.
 - Opponent records and margins are raw aggregates, but a strict reader could call any opponent context the first step of schedule adjustment. We kept it because the decision model saw the same facts in its game logs, and the gain plainly lives in those columns: without them the logistic control falls below the iterative algorithm. No rating enters the matrix, and the raw opponent context does.
 - 2020 stays in the training seasons despite its broken schedule. Dropping it is defensible; we did not test both ways, because picking the better one on the test cuts would have been selection.
 - Contamination is much smaller than with an LLM, since TabPFN did not read the internet, but its pretraining is not ours to inspect.
-- Strength is one number, sigma and home field are fixed, and FBS against FBS only, as everywhere in this repo.
+- Strength is one number, sigma and home field are fixed, and FBS against FBS only, throughout this experiment.
 
 ## Regenerating
 
@@ -78,7 +78,7 @@ uv run --group research python -m research.tabpfn.evaluate backtest --data-dir d
 uv run --group research python -m research.tabpfn.evaluate committee --data-dir data
 ```
 
-Probabilities cache in `.cache/tabpfn/` by cutoff, so a rerun over the committed cuts needs no key.
+Probabilities cache in `.cache/tabpfn/` by cutoff, so a rerun over the committed cuts needs no key, on a machine that has that cache; it stays out of git, so a fresh clone pays for the calls again. The client now pins `model_path="v4_default"`, because the committed runs took the server default of their day and a rerun should not quietly change models.
 New cuts need `TABPFN_TOKEN`.
 Each cut is roughly 5,300 to 6,500 training rows plus about 3,300 queries over 18 columns, around 160k cells, so the whole experiment fits comfortably in a daily budget.
 Schedules come from SportsDataverse (CC-BY), 2014 onward: `gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2014.csv.gz'`.

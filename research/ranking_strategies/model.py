@@ -493,7 +493,7 @@ def _tabpfn(data: SupervisedData, cutoff: str) -> np.ndarray:
         raise RuntimeError(msg)
     client = importlib.import_module("tabpfn_client")
     client.init()
-    regressor = client.TabPFNRegressor()
+    regressor = client.TabPFNRegressor(model_path="v4_default")
     regressor.fit(data.rows, data.targets)
     values = np.asarray(regressor.predict(data.queries), dtype=float)
     cache.parent.mkdir(parents=True, exist_ok=True)
