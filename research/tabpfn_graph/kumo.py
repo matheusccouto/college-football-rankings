@@ -9,7 +9,7 @@ The answer, in ``kumo.json``, is that it cannot resolve the graph: the large
 model scores 0.620 where TabPFN scores 0.537, because its ratings come out
 half as spread as the graph's.
 
-The confirmation and test cuts stay untouched here too.
+This experiment has not scored the confirmation or test cuts here either.
 Development is hard-coded, since a viability check has no business spending
 virgin splits.
 
@@ -17,7 +17,8 @@ SDM and torch are not project dependencies, so this runs in its own
 environment (``pip install structured-data-models pandas``, Python 3.12,
 CPU torch is enough) with the repo on the path.
 Weights come from ``nvidia/Kumo-Tabular`` on Hugging Face on first use, and
-predicted margins cache in ``.cache/kumo/`` so a rerun needs no model at all.
+predicted margins cache in ``.cache/kumo/``, so a rerun needs no model at
+all on a machine that has the cache.
 """
 
 import argparse
@@ -30,7 +31,10 @@ from typing import Any
 
 import numpy as np
 
-from college_football_rankings.rankings import metrics, predict
+from research.evaluation import (
+    metrics,
+    predict,
+)
 from research.ranking_strategies.evaluate import scored_games
 from research.ranking_strategies.model import Season, load_season
 from research.tabpfn_graph.evaluate import DEVELOPMENT
@@ -150,8 +154,8 @@ def run(data_dir: Path, cache_dir: Path, sizes: tuple[str, ...]) -> dict[str, ob
             "nvidia/Kumo-Tabular v1.0.1, CPU) in the frozen pure design of "
             "this folder, library defaults throughout, on the six "
             "development cuts only. The graph scores 0.5352 and TabPFN "
-            "0.5365 on the same games; see results.json. Confirmation and "
-            "test remain untouched."
+            "0.5365 on the same games; see results.json. This experiment has "
+            "not scored confirmation or the test."
         ),
         "seasons": list(DEVELOPMENT),
         "arms": arms,

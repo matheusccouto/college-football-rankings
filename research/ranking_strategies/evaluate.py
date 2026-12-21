@@ -22,17 +22,17 @@ import numpy as np
 from college_football_rankings.rankings import (
     Game,
     games_by_team,
-    metrics,
-    power,
-    predict,
     split_at_week,
 )
+from research.baselines import power
 from research.evaluation import (
     load_committee,
     load_playoff_fields,
     log_loss_difference,
+    metrics,
     ordering_accuracy,
     positions,
+    predict,
 )
 from research.ranking_strategies.model import (
     Season,
@@ -259,7 +259,11 @@ def run(data_dir: Path) -> dict[str, object]:
     seasons = {s: load_season(data_dir, s) for s in range(FIRST_SEASON, 2026)}
     all_methods = methods(seasons)
     validation = {}
+    # The estimator check is its own command below, because it needs a
+    # TabPFN token and spends cells. This run stays local and free.
     for name, method in all_methods.items():
+        if name in ESTIMATOR_METHODS:
+            continue
         validation[name] = _summary(seasons, method, VALIDATION)
         sys.stdout.write(f"validation {name}: {validation[name]['pooled']}\n")
     final, pooled = {}, {}

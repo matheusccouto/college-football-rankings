@@ -20,8 +20,12 @@ from pathlib import Path
 
 import numpy as np
 
-from college_football_rankings.rankings import metrics, predict
-from research.evaluation import log_loss_difference, spearman
+from research.evaluation import (
+    log_loss_difference,
+    metrics,
+    predict,
+    spearman,
+)
 from research.ranking_strategies.evaluate import scored_games
 from research.ranking_strategies.model import Season, load_season
 from research.tabpfn_graph.model import (
