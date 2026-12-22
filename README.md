@@ -1,8 +1,9 @@
 # College Football Rankings
 
-A ranking from this season's game results alone. No poll, no team name, and no credit for last season.
+A ranking from this season's game results alone. No poll enters it, no team name, and no credit for last season.
 
-The published ranking covers 2026 through December 19, with Georgia (+27.6), Notre Dame (+23.9) and Texas (+21.6) on top.
+The page at [collegefootball.streamlit.app](https://collegefootball.streamlit.app/) is a year, a week, and the ranking, with the AP top 25 beside it and the playoff committee's ranking too in the weeks it has published one. Both are yardsticks for comparison, never inputs.
+The published ranking covers 2026 through December 19, with Georgia, Notre Dame and Texas on top.
 
 ## How it works
 
@@ -12,8 +13,7 @@ FCS teams get their own strengths and their own games, starting 26 points below 
 
 Three constants remain: home field is 2.5 points, a blowout stops counting past 45, and FCS teams start at -26.
 Every team is also pulled toward its starting point with the weight of one game, so a single result cannot buy a full-strength rating.
-Zero points is an average FBS team, records are the real records including FCS games, and the gap between two teams says roughly how far apart they are.
-This is a ranking, not a betting line or a win probability, which is why the product carries no probability machinery at all.
+Records on the page are the real records including FCS games, and the points themselves stay off it: this is a ranking, not a betting line or a win probability, which is why the product carries no probability machinery at all.
 
 ## What we cut, and what it cost
 
@@ -71,8 +71,8 @@ uv run streamlit run src/college_football_rankings/app.py
 
 `--season 2026` fetches from CFBD instead, using `CFBD_KEY` (a free key from collegefootballdata.com/key). That path now asks for both divisions and keeps one copy per game, but nobody here has a key yet, so it has not run against the live API.
 The app reads the committed `artifacts/ranking.json`, so serving it needs no secrets.
-It carries every season from 2010 to 2026, a snapshot per week, the AP top 25 beside each snapshot for comparison, and ESPN team IDs for logos.
-The poll never enters the graph; it is the yardstick the old page compared against, and it stays that way.
+It carries every season from 2010 to 2026, a snapshot per week, the AP and committee top 25s beside each snapshot for comparison, and ESPN team IDs for logos.
+Neither poll ever enters the graph; they are the yardsticks the old page compared against, and they stay that way.
 Raw game data stays out of git, since CFBD terms forbid redistributing it. The current ranking uses SportsDataverse data (CC-BY, upstream College Football Data and ESPN), and logos load from the ESPN CDN.
 
 ## Checks

@@ -65,8 +65,8 @@ def _comparison(
         cells = [f"<td>{_team(str(team), str(record), logos)}</td>"]
         for _, ranked in yardsticks:
             name = ranked[rank] if rank < len(ranked) else ""
-            record = str(by_team[name][1]) if name in by_team else ""
-            cells.append(f"<td>{_team(name, record, logos) if name else ''}</td>")
+            other_record = str(by_team[name][1]) if name in by_team else ""
+            cells.append(f"<td>{_team(name, other_record, logos) if name else ''}</td>")
         rows.append(f'<tr><td class="rank">{rank + 1}</td>' + "".join(cells) + "</tr>")
     heads = "".join(f"<th>{name}</th>" for name, _ in yardsticks)
     return (
@@ -93,12 +93,11 @@ def main() -> None:
     left, right = st.columns([1, 3])
     years = [int(cast("int", season["season"])) for season in seasons]
     year = left.selectbox("Select year", years)
-    season = seasons[years.index(year)]
+    season = next(item for item in seasons if item["season"] == year)
     weeks = cast("list[dict[str, object]]", season["weeks"])
     labels = [str(week["label"]) for week in weeks]
     label = right.select_slider("Select week", options=labels, value=labels[-1])
-    index = labels.index(label)
-    week = weeks[index]
+    week = next(item for item in weeks if item["label"] == label)
     teams = cast("list[list[object]]", week["teams"])
     committee = cast("list[str]", week["committee"])
     ap = cast("list[str]", week["ap"])
@@ -107,7 +106,6 @@ def main() -> None:
 
     st.header("🏆 Rankings")
     st.markdown(_comparison(teams, yardsticks, logos), unsafe_allow_html=True)
-    st.caption("Results only. Committee and AP shown for comparison.")
 
 
 if __name__ == "__main__":
