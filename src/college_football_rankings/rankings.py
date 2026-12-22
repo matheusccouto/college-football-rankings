@@ -16,6 +16,7 @@ import sys
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import cast
 
 import httpx
 import numpy as np
@@ -27,6 +28,9 @@ CAP = 45.0
 # Where an FCS team starts, in points below an average FBS team. Its own
 # games move it from there, which is the point of giving it a node.
 FCS_START = -26.0
+# SportsDataverse season types, as the poll file spells them.
+REGULAR = 2
+POSTSEASON = 3
 
 
 @dataclass(frozen=True)
@@ -45,6 +49,8 @@ class Game:
     away_points: int
     home_division: str = "fbs"
     away_division: str = "fbs"
+    home_id: str = ""
+    away_id: str = ""
 
     @property
     def home_margin(self) -> int:
@@ -96,6 +102,8 @@ def _game(row: dict[str, object], *, include_fcs: bool) -> Game | None:
         away_points=int(float(str(row["awaypoints"]))),
         home_division=divisions[0],
         away_division=divisions[1],
+        home_id=str(row.get("homeid", "")),
+        away_id=str(row.get("awayid", "")),
     )
 
 
@@ -238,61 +246,104 @@ def ratings(games: list[Game]) -> dict[str, float]:
     return {team: value - mean for team, value in fbs.items()}
 
 
-def _snapshot(games: list[Game]) -> list[dict[str, object]]:
-    """One week's ranking rows, best first."""
+def _snapshot(games: list[Game]) -> list[list[object]]:
+    """One week's ranking rows, best first: team, record, points."""
     points = ratings(games)
     record = records(games)
     return [
-        {
-            "rank": rank,
-            "team": team,
-            "record": record[team],
-            "points": round(points[team], 2),
-        }
-        for rank, team in enumerate(
-            sorted(points, key=lambda team: points[team], reverse=True),
-            start=1,
-        )
+        [team, record[team], round(points[team], 2)]
+        for team in sorted(points, key=lambda team: points[team], reverse=True)
     ]
 
 
-def artifact(games: list[Game]) -> dict[str, object]:
-    """Build what the app reads: a ranking per week, plus schedules.
+def load_ap(path: Path, names: dict[str, str]) -> dict[tuple[int, int], list[str]]:
+    """AP top 25 by (season type, week), as schedule team names.
 
-    The old page let you move through the season and look at a team's
-    schedule, so the artifact carries a snapshot after every week and
-    each FBS team's games. The app still calls nothing; moving the week
-    slider only picks a snapshot that was computed here.
+    The poll is a yardstick on the page, never an input to the graph.
+    SportsDataverse publishes it in ``cfb_poll_analytics`` files, keyed
+    by the same ESPN team IDs the schedules carry.
     """
+    polls: dict[tuple[int, int], list[tuple[int, str]]] = {}
+    if not path.exists():
+        return {}
+    with path.open(newline="") as handle:
+        for row in csv.DictReader(handle):
+            team = names.get(row["team_id"])
+            if row["poll"] != "ap" or not row["rank"] or team is None:
+                continue
+            key = (int(row["season_type"]), int(row["week"]))
+            polls.setdefault(key, []).append((int(row["rank"]), team))
+    return {
+        key: [team for _, team in sorted(ranked)][:25] for key, ranked in polls.items()
+    }
+
+
+def _ap_for(
+    polls: dict[tuple[int, int], list[str]], label: str, week: int
+) -> list[str]:
+    """Return the poll that reflects games through this snapshot.
+
+    Poll week ``W`` is published before week ``W`` games, so a cut
+    after week ``W`` compares against poll ``W + 1``, or the latest
+    poll available when the next one has not come out yet. A
+    postseason cut takes the final poll when there is one.
+    """
+    if label.startswith("Post"):
+        final = [poll for (kind, _), poll in polls.items() if kind == POSTSEASON]
+        if final:
+            return final[-1]
+    available = [w for kind, w in polls if kind == REGULAR and w <= week + 1]
+    return polls[(REGULAR, max(available))] if available else []
+
+
+def artifact(
+    games: list[Game],
+    polls: dict[tuple[int, int], list[str]] | None = None,
+) -> dict[str, object]:
+    """Build what the app reads for one season.
+
+    A ranking snapshot after every week, the AP top 25 beside it for
+    comparison, each FBS team's schedule, and ESPN team IDs for logos.
+    The app still calls nothing; moving the selectors only picks a
+    snapshot that was computed here.
+    """
+    polls = polls or {}
     regular = [game for game in games if game.season_type == "regular"]
     postseason = [game for game in games if game.season_type == "postseason"]
-    cutoffs: list[tuple[str, list[Game]]] = [
-        (str(week), [game for game in regular if game.week <= week])
+    cutoffs: list[tuple[str, int, list[Game]]] = [
+        (str(week), week, [game for game in regular if game.week <= week])
         for week in sorted({game.week for game in regular})
     ] + [
         (
             f"Post {week}",
+            week,
             regular + [game for game in postseason if game.week <= week],
         )
         for week in sorted({game.week for game in postseason})
     ]
 
-    snapshots = [_snapshot(seen) for _, seen in cutoffs]
     weeks: list[dict[str, object]] = [
-        {"label": label, "teams": teams}
-        for (label, _), teams in zip(cutoffs, snapshots, strict=True)
+        {
+            "label": label,
+            "teams": _snapshot(seen),
+            "ap": _ap_for(polls, label, week),
+        }
+        for label, week, seen in cutoffs
     ]
     # A game belongs to the first snapshot that can see it, which is how
     # the app knows what a schedule looked like in the selected week.
     first_seen: dict[str, int] = {}
-    for index, (_, seen) in enumerate(cutoffs):
+    for index, (_, _, seen) in enumerate(cutoffs):
         for game in seen:
             first_seen.setdefault(game.game_id, index)
 
-    final = snapshots[-1]
-    fbs = {str(row["team"]) for row in final}
-    schedules: dict[str, list[dict[str, object]]] = {team: [] for team in fbs}
+    final = cast("list[list[object]]", weeks[-1]["teams"])
+    fbs = {str(row[0]) for row in final}
+    schedules: dict[str, list[list[object]]] = {team: [] for team in fbs}
+    logos: dict[str, str] = {}
     for game in games:
+        logos[game.home_team] = game.home_id
+        logos[game.away_team] = game.away_id
         for team, opponent in (
             (game.home_team, game.away_team),
             (game.away_team, game.home_team),
@@ -301,39 +352,59 @@ def artifact(games: list[Game]) -> dict[str, object]:
                 own = game.home_points if team == game.home_team else game.away_points
                 other = game.away_points if team == game.home_team else game.home_points
                 schedules[team].append(
-                    {
-                        "week": first_seen[game.game_id],
-                        "opponent": opponent,
-                        "score": f"{own} x {other}",
-                    },
+                    [first_seen[game.game_id], opponent, f"{own} x {other}"]
                 )
     return {
         "season": games[0].season,
-        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "games": len(games),
         "last_game_date": max(game.start_date for game in games)[:10],
-        "teams": final,
+        "logos": {team: logos[team] for team in sorted(logos) if logos[team]},
         "weeks": weeks,
         "schedules": dict(sorted(schedules.items())),
     }
 
 
+def _season_artifact(data_dir: Path, season: int) -> dict[str, object]:
+    """One season from a SportsDataverse data directory."""
+    schedule = data_dir / f"cfb_schedules_{season}.csv.gz"
+    games = load_csv(schedule, include_fcs=True)
+    names: dict[str, str] = {}
+    for game in games:
+        names[game.home_id] = game.home_team
+        names[game.away_id] = game.away_team
+    polls = load_ap(data_dir / f"cfb_poll_analytics_{season}.csv", names)
+    return artifact(games, polls)
+
+
 def main() -> None:
-    """Write ``artifacts/ranking.json`` from CFBD or a local CSV."""
+    """Write ``artifacts/ranking.json`` from local data or CFBD."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--csv", type=Path, help="SportsDataverse schedules CSV")
     parser.add_argument("--season", type=int, help="fetch this season from CFBD")
+    parser.add_argument("--data-dir", type=Path, help="SportsDataverse data directory")
+    parser.add_argument("--first-season", type=int, default=2010)
+    parser.add_argument("--last-season", type=int, default=2026)
     args = parser.parse_args()
-    if args.csv:
-        games = load_csv(args.csv, include_fcs=True)
+    if args.data_dir:
+        seasons = [
+            _season_artifact(args.data_dir, season)
+            for season in range(args.last_season, args.first_season - 1, -1)
+        ]
+    elif args.csv:
+        seasons = [artifact(load_csv(args.csv, include_fcs=True))]
     elif args.season:
-        games = fetch_cfbd(args.season, include_fcs=True)
+        seasons = [artifact(fetch_cfbd(args.season, include_fcs=True))]
     else:
-        parser.error("give --csv or --season")
+        parser.error("give --data-dir, --csv or --season")
     out = Path("artifacts/ranking.json")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(artifact(games), indent=2) + "\n")
-    sys.stdout.write(f"wrote {out} ({len(games)} games)\n")
+    payload = {
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "seasons": seasons,
+    }
+    out.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+    total = sum(int(str(season["games"])) for season in seasons)
+    sys.stdout.write(f"wrote {out} ({len(seasons)} seasons, {total} games)\n")
 
 
 if __name__ == "__main__":

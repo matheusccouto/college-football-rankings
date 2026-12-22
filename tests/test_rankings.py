@@ -112,12 +112,13 @@ def test_csv_loader_keeps_the_experiments_on_fbs_unless_asked(tmp_path: Path) ->
 def test_artifact_carries_a_snapshot_per_week_and_schedules() -> None:
     """The page moves through the season without recomputing anything."""
     games = [*SEASON, game("A", "B", 7, 1, season_type="postseason")]
-    built = artifact(games)
+    built = artifact(games, {(2, 2): ["A", "B"], (3, 1): ["A"]})
     weeks = built["weeks"]
     assert isinstance(weeks, list)
     assert [week["label"] for week in weeks] == ["1", "2", "3", "4", "5", "Post 1"]
-    assert built["teams"] == weeks[-1]["teams"]
+    assert weeks[0]["ap"] == ["A", "B"]  # poll after week 1
+    assert weeks[-1]["ap"] == ["A"]  # final poll
     schedules = built["schedules"]
     assert isinstance(schedules, dict)
-    assert schedules["A"][0] == {"week": 0, "opponent": "B", "score": "30 x 20"}
-    assert schedules["A"][-1]["week"] == 5
+    assert schedules["A"][0] == [0, "B", "30 x 20"]
+    assert schedules["A"][-1][0] == 5
