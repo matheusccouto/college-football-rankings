@@ -64,14 +64,16 @@ The 2020 iterative algorithm ranked this page for six years, and it took a real 
 
 ```bash
 uv sync
-gh release download cfb_schedules -R sportsdataverse/sportsdataverse-data -p 'cfb_schedules_2026.csv.gz'
-uv run python -m college_football_rankings.rankings --csv cfb_schedules_2026.csv.gz
+# SportsDataverse schedules and poll files, one pair per season, in data/
+uv run python -m college_football_rankings.rankings --data-dir data
 uv run streamlit run src/college_football_rankings/app.py
 ```
 
 `--season 2026` fetches from CFBD instead, using `CFBD_KEY` (a free key from collegefootballdata.com/key). That path now asks for both divisions and keeps one copy per game, but nobody here has a key yet, so it has not run against the live API.
 The app reads the committed `artifacts/ranking.json`, so serving it needs no secrets.
-Raw game data stays out of git, since CFBD terms forbid redistributing it. The current ranking uses SportsDataverse data (CC-BY, upstream College Football Data and ESPN).
+It carries every season from 2010 to 2026, a snapshot per week, the AP top 25 beside each snapshot for comparison, and ESPN team IDs for logos.
+The poll never enters the graph; it is the yardstick the old page compared against, and it stays that way.
+Raw game data stays out of git, since CFBD terms forbid redistributing it. The current ranking uses SportsDataverse data (CC-BY, upstream College Football Data and ESPN), and logos load from the ESPN CDN.
 
 ## Checks
 
