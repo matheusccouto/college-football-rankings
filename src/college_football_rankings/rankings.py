@@ -27,9 +27,8 @@ CAP = 45.0
 # Where an FCS team starts, in points below an average FBS team. Its own
 # games move it from there, which is the point of giving it a node.
 FCS_START = -26.0
-# SportsDataverse season types, as the poll file spells them.
+# The poll file spells the regular season as season type 2.
 REGULAR = 2
-POSTSEASON = 3
 
 
 @dataclass(frozen=True)
@@ -76,31 +75,37 @@ class Game:
         return f"{'P' if self.season_type == 'postseason' else 'W'}{self.week}"
 
 
+def _whole(row: dict[str, object], key: str) -> int:
+    """Read a number that may arrive spelled as a float, like ``2025.0``."""
+    return int(float(str(row[key])))
+
+
 def _game(row: dict[str, object], *, include_fcs: bool) -> Game | None:
     """Build a game from normalized keys, or skip rows we do not rank from."""
-    divisions = tuple(
+    home_division, away_division = (
         str(row.get(f"{side}classification", row.get(f"{side}division"))).lower()
         for side in ("home", "away")
     )
     if str(row.get("completed")).lower() != "true":
         return None
-    if not set(divisions) <= ({"fbs", "fcs"} if include_fcs else {"fbs"}):
+    allowed = {"fbs", "fcs"} if include_fcs else {"fbs"}
+    if not {home_division, away_division} <= allowed:
         return None
     if row.get("homepoints") in (None, "") or row.get("awaypoints") in (None, ""):
         return None
     return Game(
         game_id=str(row.get("id", row.get("gameid"))),
-        season=int(float(str(row["season"]))),
-        week=int(float(str(row["week"]))),
+        season=_whole(row, "season"),
+        week=_whole(row, "week"),
         season_type=str(row["seasontype"]),
         start_date=str(row["startdate"]),
         neutral_site=str(row.get("neutralsite")).lower() == "true",
         home_team=str(row["hometeam"]),
         away_team=str(row["awayteam"]),
-        home_points=int(float(str(row["homepoints"]))),
-        away_points=int(float(str(row["awaypoints"]))),
-        home_division=divisions[0],
-        away_division=divisions[1],
+        home_points=_whole(row, "homepoints"),
+        away_points=_whole(row, "awaypoints"),
+        home_division=home_division,
+        away_division=away_division,
         home_id=str(row.get("homeid", "")),
         away_id=str(row.get("awayid", "")),
     )
@@ -109,16 +114,12 @@ def _game(row: dict[str, object], *, include_fcs: bool) -> Game | None:
 def _normalized(
     rows: list[dict[str, object]], *, include_fcs: bool = False
 ) -> list[Game]:
-    games = {
-        game.game_id: game
-        for row in rows
-        if (
-            game := _game(
-                {k.lower().replace("_", ""): v for k, v in row.items()},
-                include_fcs=include_fcs,
-            )
-        )
-    }
+    games: dict[str, Game] = {}
+    for row in rows:
+        normalized = {key.lower().replace("_", ""): value for key, value in row.items()}
+        game = _game(normalized, include_fcs=include_fcs)
+        if game:
+            games[game.game_id] = game
     return sorted(games.values(), key=lambda game: (game.start_date, game.game_id))
 
 
@@ -259,7 +260,7 @@ def _snapshot(games: list[Game]) -> list[list[object]]:
     ]
 
 
-def load_poll(
+def _load_poll(
     path: Path, names: dict[str, str], poll: str
 ) -> dict[tuple[int, int], list[str]]:
     """One poll's top 25 by (season type, week), as schedule team names.
@@ -285,7 +286,7 @@ def load_poll(
 
 
 def _poll_for(
-    polls: dict[tuple[int, int], list[str]], label: str, week: int
+    polls: dict[tuple[int, int], list[str]], week: int, *, postseason: bool
 ) -> list[str]:
     """Return the poll that reflects games through this snapshot.
 
@@ -297,10 +298,19 @@ def _poll_for(
     when the source carries it, else the last regular-season one,
     which for the committee is the selection ranking itself.
     """
-    if label.startswith("Post"):
+    if postseason:
         return polls[max(polls)] if polls else []
     available = [w for kind, w in polls if kind == REGULAR and w <= week + 1]
     return polls[(REGULAR, max(available))] if available else []
+
+
+def _team_ids(games: list[Game]) -> dict[str, str]:
+    """ESPN team ID per team name, empty when the source carried none."""
+    ids: dict[str, str] = {}
+    for game in games:
+        ids[game.home_team] = game.home_id
+        ids[game.away_team] = game.away_id
+    return ids
 
 
 def artifact(
@@ -321,13 +331,14 @@ def artifact(
     committee = committee or {}
     regular = [game for game in games if game.season_type == "regular"]
     postseason = [game for game in games if game.season_type == "postseason"]
-    cutoffs: list[tuple[str, int, list[Game]]] = [
-        (str(week), week, [game for game in regular if game.week <= week])
+    cutoffs: list[tuple[str, int, bool, list[Game]]] = [
+        (str(week), week, False, [game for game in regular if game.week <= week])
         for week in sorted({game.week for game in regular})
     ] + [
         (
             f"Post {week}",
             week,
+            True,
             regular + [game for game in postseason if game.week <= week],
         )
         for week in sorted({game.week for game in postseason})
@@ -337,20 +348,20 @@ def artifact(
         {
             "label": label,
             "teams": _snapshot(seen),
-            "ap": _poll_for(ap, label, week),
-            "committee": _poll_for(committee, label, week),
+            "ap": _poll_for(ap, week, postseason=is_postseason),
+            "committee": _poll_for(committee, week, postseason=is_postseason),
         }
-        for label, week, seen in cutoffs
+        for label, week, is_postseason, seen in cutoffs
     ]
-    logos: dict[str, str] = {}
-    for game in games:
-        logos[game.home_team] = game.home_id
-        logos[game.away_team] = game.away_id
     return {
         "season": games[0].season,
         "games": len(games),
         "last_game_date": max(game.start_date for game in games)[:10],
-        "logos": {team: logos[team] for team in sorted(logos) if logos[team]},
+        "logos": {
+            team: team_id
+            for team, team_id in sorted(_team_ids(games).items())
+            if team_id
+        },
         "weeks": weeks,
     }
 
@@ -359,15 +370,12 @@ def _season_artifact(data_dir: Path, season: int) -> dict[str, object]:
     """One season from a SportsDataverse data directory."""
     schedule = data_dir / f"cfb_schedules_{season}.csv.gz"
     games = load_csv(schedule, include_fcs=True)
-    names: dict[str, str] = {}
-    for game in games:
-        names[game.home_id] = game.home_team
-        names[game.away_id] = game.away_team
+    names = {team_id: team for team, team_id in _team_ids(games).items()}
     poll_file = data_dir / f"cfb_poll_analytics_{season}.csv"
     return artifact(
         games,
-        load_poll(poll_file, names, "ap"),
-        load_poll(poll_file, names, "cfp"),
+        _load_poll(poll_file, names, "ap"),
+        _load_poll(poll_file, names, "cfp"),
     )
 
 
