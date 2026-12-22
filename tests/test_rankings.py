@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from college_football_rankings.rankings import (
     Game,
+    artifact,
     load_csv,
     ratings,
     records,
@@ -106,3 +107,17 @@ def test_csv_loader_keeps_the_experiments_on_fbs_unless_asked(tmp_path: Path) ->
     )
     assert teams_in(load_csv(path)) == ["A", "B"]
     assert teams_in(load_csv(path, include_fcs=True)) == ["A", "B", "C"]
+
+
+def test_artifact_carries_a_snapshot_per_week_and_schedules() -> None:
+    """The page moves through the season without recomputing anything."""
+    games = [*SEASON, game("A", "B", 7, 1, season_type="postseason")]
+    built = artifact(games)
+    weeks = built["weeks"]
+    assert isinstance(weeks, list)
+    assert [week["label"] for week in weeks] == ["1", "2", "3", "4", "5", "Post 1"]
+    assert built["teams"] == weeks[-1]["teams"]
+    schedules = built["schedules"]
+    assert isinstance(schedules, dict)
+    assert schedules["A"][0] == {"week": 0, "opponent": "B", "score": "30 x 20"}
+    assert schedules["A"][-1]["week"] == 5

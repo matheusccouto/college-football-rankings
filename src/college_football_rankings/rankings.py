@@ -238,25 +238,83 @@ def ratings(games: list[Game]) -> dict[str, float]:
     return {team: value - mean for team, value in fbs.items()}
 
 
-def artifact(games: list[Game]) -> dict[str, object]:
-    """Build the ranking the app reads, from every game played so far."""
+def _snapshot(games: list[Game]) -> list[dict[str, object]]:
+    """One week's ranking rows, best first."""
     points = ratings(games)
-    order = sorted(points, key=lambda t: points[t], reverse=True)
     record = records(games)
+    return [
+        {
+            "rank": rank,
+            "team": team,
+            "record": record[team],
+            "points": round(points[team], 2),
+        }
+        for rank, team in enumerate(
+            sorted(points, key=lambda team: points[team], reverse=True),
+            start=1,
+        )
+    ]
+
+
+def artifact(games: list[Game]) -> dict[str, object]:
+    """Build what the app reads: a ranking per week, plus schedules.
+
+    The old page let you move through the season and look at a team's
+    schedule, so the artifact carries a snapshot after every week and
+    each FBS team's games. The app still calls nothing; moving the week
+    slider only picks a snapshot that was computed here.
+    """
+    regular = [game for game in games if game.season_type == "regular"]
+    postseason = [game for game in games if game.season_type == "postseason"]
+    cutoffs: list[tuple[str, list[Game]]] = [
+        (str(week), [game for game in regular if game.week <= week])
+        for week in sorted({game.week for game in regular})
+    ] + [
+        (
+            f"Post {week}",
+            regular + [game for game in postseason if game.week <= week],
+        )
+        for week in sorted({game.week for game in postseason})
+    ]
+
+    snapshots = [_snapshot(seen) for _, seen in cutoffs]
+    weeks: list[dict[str, object]] = [
+        {"label": label, "teams": teams}
+        for (label, _), teams in zip(cutoffs, snapshots, strict=True)
+    ]
+    # A game belongs to the first snapshot that can see it, which is how
+    # the app knows what a schedule looked like in the selected week.
+    first_seen: dict[str, int] = {}
+    for index, (_, seen) in enumerate(cutoffs):
+        for game in seen:
+            first_seen.setdefault(game.game_id, index)
+
+    final = snapshots[-1]
+    fbs = {str(row["team"]) for row in final}
+    schedules: dict[str, list[dict[str, object]]] = {team: [] for team in fbs}
+    for game in games:
+        for team, opponent in (
+            (game.home_team, game.away_team),
+            (game.away_team, game.home_team),
+        ):
+            if team in schedules:
+                own = game.home_points if team == game.home_team else game.away_points
+                other = game.away_points if team == game.home_team else game.home_points
+                schedules[team].append(
+                    {
+                        "week": first_seen[game.game_id],
+                        "opponent": opponent,
+                        "score": f"{own} x {other}",
+                    },
+                )
     return {
         "season": games[0].season,
         "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "games": len(games),
-        "last_game_date": max(g.start_date for g in games)[:10],
-        "teams": [
-            {
-                "rank": i + 1,
-                "team": team,
-                "record": record[team],
-                "points": round(points[team], 2),
-            }
-            for i, team in enumerate(order)
-        ],
+        "last_game_date": max(game.start_date for game in games)[:10],
+        "teams": final,
+        "weeks": weeks,
+        "schedules": dict(sorted(schedules.items())),
     }
 
 
