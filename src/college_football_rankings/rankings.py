@@ -16,7 +16,6 @@ import sys
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import cast
 
 import httpx
 import numpy as np
@@ -247,21 +246,28 @@ def ratings(games: list[Game]) -> dict[str, float]:
 
 
 def _snapshot(games: list[Game]) -> list[list[object]]:
-    """One week's ranking rows, best first: team, record, points."""
+    """One week's ranking rows, best first: team and record.
+
+    Points stay out of the artifact. The page shows an order, and an
+    order is all the rating is for there.
+    """
     points = ratings(games)
     record = records(games)
     return [
-        [team, record[team], round(points[team], 2)]
+        [team, record[team]]
         for team in sorted(points, key=lambda team: points[team], reverse=True)
     ]
 
 
-def load_ap(path: Path, names: dict[str, str]) -> dict[tuple[int, int], list[str]]:
-    """AP top 25 by (season type, week), as schedule team names.
+def load_poll(
+    path: Path, names: dict[str, str], poll: str
+) -> dict[tuple[int, int], list[str]]:
+    """One poll's top 25 by (season type, week), as schedule team names.
 
-    The poll is a yardstick on the page, never an input to the graph.
-    SportsDataverse publishes it in ``cfb_poll_analytics`` files, keyed
-    by the same ESPN team IDs the schedules carry.
+    ``ap`` is the AP poll and ``cfp`` the playoff committee, which
+    SportsDataverse carries from 2014, the committee's first season.
+    Both are yardsticks on the page, never inputs to the graph. The
+    files are keyed by the same ESPN team IDs the schedules carry.
     """
     polls: dict[tuple[int, int], list[tuple[int, str]]] = {}
     if not path.exists():
@@ -269,7 +275,7 @@ def load_ap(path: Path, names: dict[str, str]) -> dict[tuple[int, int], list[str
     with path.open(newline="") as handle:
         for row in csv.DictReader(handle):
             team = names.get(row["team_id"])
-            if row["poll"] != "ap" or not row["rank"] or team is None:
+            if row["poll"] != poll or not row["rank"] or team is None:
                 continue
             key = (int(row["season_type"]), int(row["week"]))
             polls.setdefault(key, []).append((int(row["rank"]), team))
@@ -278,36 +284,41 @@ def load_ap(path: Path, names: dict[str, str]) -> dict[tuple[int, int], list[str
     }
 
 
-def _ap_for(
+def _poll_for(
     polls: dict[tuple[int, int], list[str]], label: str, week: int
 ) -> list[str]:
     """Return the poll that reflects games through this snapshot.
 
     Poll week ``W`` is published before week ``W`` games, so a cut
     after week ``W`` compares against poll ``W + 1``, or the latest
-    poll available when the next one has not come out yet. A
-    postseason cut takes the final poll when there is one.
+    poll available when the next one has not come out yet, and none at
+    all before the first one, which is the committee most of the
+    season. A postseason cut takes the final poll: the postseason one
+    when the source carries it, else the last regular-season one,
+    which for the committee is the selection ranking itself.
     """
     if label.startswith("Post"):
-        final = [poll for (kind, _), poll in polls.items() if kind == POSTSEASON]
-        if final:
-            return final[-1]
+        return polls[max(polls)] if polls else []
     available = [w for kind, w in polls if kind == REGULAR and w <= week + 1]
     return polls[(REGULAR, max(available))] if available else []
 
 
 def artifact(
     games: list[Game],
-    polls: dict[tuple[int, int], list[str]] | None = None,
+    ap: dict[tuple[int, int], list[str]] | None = None,
+    committee: dict[tuple[int, int], list[str]] | None = None,
 ) -> dict[str, object]:
     """Build what the app reads for one season.
 
-    A ranking snapshot after every week, the AP top 25 beside it for
-    comparison, each FBS team's schedule, and ESPN team IDs for logos.
-    The app still calls nothing; moving the selectors only picks a
-    snapshot that was computed here.
+    A ranking snapshot after every week, the AP and committee top 25s
+    beside it for comparison, and ESPN team IDs for logos. The
+    committee list is empty in weeks before its first ranking of the
+    season, which is how the page knows to show two columns instead
+    of three. The app still calls nothing; moving the selectors only
+    picks a snapshot that was computed here.
     """
-    polls = polls or {}
+    ap = ap or {}
+    committee = committee or {}
     regular = [game for game in games if game.season_type == "regular"]
     postseason = [game for game in games if game.season_type == "postseason"]
     cutoffs: list[tuple[str, int, list[Game]]] = [
@@ -326,41 +337,21 @@ def artifact(
         {
             "label": label,
             "teams": _snapshot(seen),
-            "ap": _ap_for(polls, label, week),
+            "ap": _poll_for(ap, label, week),
+            "committee": _poll_for(committee, label, week),
         }
         for label, week, seen in cutoffs
     ]
-    # A game belongs to the first snapshot that can see it, which is how
-    # the app knows what a schedule looked like in the selected week.
-    first_seen: dict[str, int] = {}
-    for index, (_, _, seen) in enumerate(cutoffs):
-        for game in seen:
-            first_seen.setdefault(game.game_id, index)
-
-    final = cast("list[list[object]]", weeks[-1]["teams"])
-    fbs = {str(row[0]) for row in final}
-    schedules: dict[str, list[list[object]]] = {team: [] for team in fbs}
     logos: dict[str, str] = {}
     for game in games:
         logos[game.home_team] = game.home_id
         logos[game.away_team] = game.away_id
-        for team, opponent in (
-            (game.home_team, game.away_team),
-            (game.away_team, game.home_team),
-        ):
-            if team in schedules:
-                own = game.home_points if team == game.home_team else game.away_points
-                other = game.away_points if team == game.home_team else game.home_points
-                schedules[team].append(
-                    [first_seen[game.game_id], opponent, f"{own} x {other}"]
-                )
     return {
         "season": games[0].season,
         "games": len(games),
         "last_game_date": max(game.start_date for game in games)[:10],
         "logos": {team: logos[team] for team in sorted(logos) if logos[team]},
         "weeks": weeks,
-        "schedules": dict(sorted(schedules.items())),
     }
 
 
@@ -372,8 +363,12 @@ def _season_artifact(data_dir: Path, season: int) -> dict[str, object]:
     for game in games:
         names[game.home_id] = game.home_team
         names[game.away_id] = game.away_team
-    polls = load_ap(data_dir / f"cfb_poll_analytics_{season}.csv", names)
-    return artifact(games, polls)
+    poll_file = data_dir / f"cfb_poll_analytics_{season}.csv"
+    return artifact(
+        games,
+        load_poll(poll_file, names, "ap"),
+        load_poll(poll_file, names, "cfp"),
+    )
 
 
 def main() -> None:
