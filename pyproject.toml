@@ -49,3 +49,8 @@ ignore = [
 
 [tool.ty.rules]
 all = "error"
+
+[tool.uv]
+# tabpfn-client caps pyarrow at 25.0.1, which bundles a vulnerable brotli
+# (CVE-2026-111497). Force the patched pyarrow until the cap lifts.
+override-dependencies = ["pyarrow>=26.0.1,<27"]
